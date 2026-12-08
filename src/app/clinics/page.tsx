@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/clinics' },
 };
 
-const DISTRICT_ORDER = ['강남구', '서초구', '송파구', '중구', '마포구'];
+const DISTRICT_ORDER = ['강남구', '송파구', '서초구', '중구', '마포구'];
 
 function groupByDistrict(clinics: readonly Clinic[]): { district: string; clinics: Clinic[] }[] {
   const districts = Array.from(new Set(clinics.map((c) => c.address.district)));

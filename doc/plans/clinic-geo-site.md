@@ -188,7 +188,7 @@ Your next move: 계획 승인 후 실행을 요청하면 `/super-run doc/plans/c
   Recommended task executor category: QA automation
   Commit: 승인되지 않음
 
-- [ ] 9. GEO 검증 스크립트 (HTML 수집, 메타, JSON-LD 대조, HTML 유효성)
+- [x] 9. GEO 검증 스크립트 (HTML 수집, 메타, JSON-LD 대조, HTML 유효성)
   What to do / Must NOT do: `scripts/verify-geo.mjs <BASE_URL> [--out file.md]`: User-Agent `upfall-clinic-finder-verify/1.0`로 `fetch`(JS 실행 없음). 검사: `/sitemap.xml` 200 + `<loc>` 12개 = 기대 URL 집합; `/robots.txt` 200 + `Sitemap:` 줄; sitemap 각 URL 200; 페이지별 `<title>`, `meta description` 존재 + 전 페이지 간 고유; `link rel=canonical` = `BASE_URL + path`(쿼리 없음); `meta robots` noindex + `X-Robots-Tag` 헤더; 가상기관 문구 포함; 상세 10개: JSON-LD 파싱 → `@type MedicalClinic`, name/address/geo/openingHoursSpecification/url 을 `data/clinics.json` 레코드와 대조, 그리고 같은 값이 `<main>` 텍스트에 표시되는지(이름, address.display, 평일/토 시간 문자열) 대조; 상세 HTML에 `/` 또는 `/clinics` 내부 링크 존재; `/clinics/c99` 와 `/api/clinics/C99` 404; `/api/clinics?lat=91&lng=127&radiusKm=3` 400 + 스택 문자열 없음. 각 항목 PASS/FAIL 표를 markdown으로 출력, FAIL 있으면 exit 1. `html-validate` 를 수집한 HTML 문자열에 적용(설정 `html-validate:recommended`, 프레임워크 산출물 특성상 필요한 규칙 완화는 근거 주석과 함께 `.htmlvalidate.json`에 기록)하고 결과 요약 포함. `scripts/extract-main-text.mjs <URL>`: HTML에서 `<main>` 내부 텍스트만 추출(script/style 제거), LLM 본문 전용 확인 입력용. Must NOT: JS 렌더링 브라우저로 HTML 수집(초기 HTML 검증 목적 위반).
   Closes: GAP-10(HTML, 스키마 구조, 메타 검증), GAP-7, GAP-8
   Parallelization: Wave 5 | Blocked by: T3, T4, T5, T6 | Blocks: T12
@@ -208,7 +208,7 @@ Your next move: 계획 승인 후 실행을 요청하면 `/super-run doc/plans/c
   Recommended task executor category: delivery
   Commit: 이 todo에서 승인 요청
 
-- [ ] 11. Vercel HTTPS 배포, 환경변수, 로그/롤백 리허설
+- [x] 11. Vercel HTTPS 배포, 환경변수, 로그/롤백 리허설
   What to do / Must NOT do: 사용자에게 `vercel login` 직접 실행 요청(대화형 인증; 에이전트가 대신 입력하지 않음). 이후 `vercel whoami` 확인. `vercel link --yes --project upfall-clinic-finder`, Git 연동 `vercel git connect`(Private 저장소 연동 권한은 Vercel GitHub App 설치가 필요하면 사용자에게 안내). 환경변수 Production: `SITE_URL`(최종 프로덕션 도메인, `https://upfall-clinic-finder.vercel.app` 가 다르면 실제 값), `SITE_INDEXABLE=false`(지도 변수는 T7 수행 시에만). 프로덕션 배포(`git push` 트리거 또는 `vercel --prod`), 배포 후 SITE_URL이 실제 도메인과 다르면 수정 후 재배포. 익명 접근 확인(`curl -sI` 200, Deployment Protection이 프로덕션을 막지 않는지). 로그 확인 리허설: `/api/clinics?lat=91&lng=127&radiusKm=3` 호출 후 `vercel logs <deployment-url>`(CLI 버전의 실제 플래그는 `vercel logs --help`로 확인)에서 info 로그 한 줄 관찰. 롤백 리허설(사용자 승인 후): T11 안에서 두 번째 프로덕션 배포를 직접 만든 뒤(승인 후 `vercel redeploy <첫 배포 URL>` 를 프로덕션 대상으로 실행하거나 빈 커밋 푸시; 정확한 플래그는 `vercel redeploy --help` 로 확인) `vercel rollback <이전 배포 URL>` → 확인 → `vercel promote <최신 배포 URL>` 로 복귀, 각 단계 출력 기록. Must NOT: 토큰을 파일/문서에 기록, 프로덕션 보호 해제 외 계정 설정 변경.
   Closes: GAP-9
   Parallelization: Wave 5 | Blocked by: T10, 사용자 `vercel login` | Blocks: T12 (롤백 리허설은 두 번째 프로덕션 배포가 생긴 뒤, T12 전에 수행)
