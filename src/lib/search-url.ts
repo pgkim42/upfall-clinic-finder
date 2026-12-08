@@ -1,0 +1,157 @@
+import type { Clinic, Specialty } from '@/lib/clinics';
+import type { ResolvedOrigin, SearchResult } from '@/lib/search';
+import type { SearchQuery } from '@/lib/search-query';
+
+// 서버 페이지와 클라이언트가 함께 쓰는 순수 함수 모음이다.
+// 데이터 파일을 끌어오는 값(import)은 쓰지 않아 클라이언트 번들이 커지지 않는다.
+
+export const PRESET_IDS = ['gangnam', 'seoul-station', 'hongdae'] as const;
+export type PresetId = (typeof PRESET_IDS)[number];
+export type OriginChoice = PresetId | 'current';
+
+export const RADIUS_OPTIONS = [1, 3, 5, 10] as const;
+export type RadiusKm = (typeof RADIUS_OPTIONS)[number];
+
+export type FormState = {
+  origin: OriginChoice;
+  radiusKm: RadiusKm;
+  specialty: Specialty | null;
+  saturdayOnly: boolean;
+};
+
+export const DEFAULT_FORM: FormState & { origin: PresetId } = {
+  origin: 'gangnam',
+  radiusKm: 3,
+  specialty: null,
+  saturdayOnly: false,
+};
+
+export type ResultDto = {
+  id: string;
+  slug: string;
+  name: string;
+  specialty: Specialty;
+  address: { display: string; district: string; city: string };
+  latitude: number;
+  longitude: number;
+  distanceKm: number;
+  openingHours: Clinic['openingHours'];
+  saturdayOpen: boolean;
+  parking: boolean;
+  url: string;
+};
+
+export type SearchDto = {
+  origin: ResolvedOrigin;
+  filters: { radiusKm: RadiusKm; specialty: Specialty | null; saturdayOnly: boolean };
+  count: number;
+  results: ResultDto[];
+};
+
+export type IssueDto = { field: string; message: string };
+
+// GET /api/clinics 의 results 항목과 같은 모양이다.
+export function toResultDto({ clinic, distanceKm }: SearchResult): ResultDto {
+  return {
+    id: clinic.id,
+    slug: clinic.slug,
+    name: clinic.name,
+    specialty: clinic.specialty,
+    address: {
+      display: clinic.address.display,
+      district: clinic.address.district,
+      city: clinic.address.city,
+    },
+    latitude: clinic.latitude,
+    longitude: clinic.longitude,
+    distanceKm,
+    openingHours: clinic.openingHours,
+    saturdayOpen: clinic.openingHours.saturday !== null,
+    parking: clinic.parking,
+    url: `/clinics/${clinic.slug}`,
+  };
+}
+
+// GET /api/clinics 200 본문과 같은 모양이다.
+export function toSearchDto(
+  query: SearchQuery,
+  search: { origin: ResolvedOrigin; results: SearchResult[] },
+): SearchDto {
+  return {
+    origin: search.origin,
+    filters: {
+      radiusKm: query.radiusKm,
+      specialty: query.specialty,
+      saturdayOnly: query.saturdayOnly,
+    },
+    count: search.results.length,
+    results: search.results.map(toResultDto),
+  };
+}
+
+// 서버가 검증한 검색 조건을 폼 값으로 바꾼다. 좌표 기준은 폼에서 '현재 위치'로 다룬다.
+export function formFromQuery(query: SearchQuery): FormState {
+  return {
+    origin: query.origin.type === 'preset' ? (query.origin.preset.id as PresetId) : 'current',
+    radiusKm: query.radiusKm,
+    specialty: query.specialty,
+    saturdayOnly: query.saturdayOnly,
+  };
+}
+
+function sharedFilters(form: FormState): string[] {
+  const parts = [`radiusKm=${form.radiusKm}`];
+  if (form.specialty) parts.push(`specialty=${encodeURIComponent(form.specialty)}`);
+  if (form.saturdayOnly) parts.push('saturday=true');
+  return parts;
+}
+
+// 공유 링크 경로. 좌표는 절대 넣지 않는다.
+export function formToShareQuery(form: FormState): string {
+  const origin = form.origin === 'current' ? 'origin=current' : `preset=${form.origin}`;
+  return `/?${[origin, ...sharedFilters(form)].join('&')}`;
+}
+
+// /api/clinics 요청 파라미터. 현재 위치는 좌표가 있을 때만 lat/lng 로 보낸다.
+export function formToApiParams(
+  form: FormState,
+  coords?: { latitude: number; longitude: number },
+): URLSearchParams {
+  const params = new URLSearchParams();
+  if (form.origin === 'current') {
+    if (!coords) throw new Error('현재 위치 검색에는 좌표가 필요합니다.');
+    params.set('lat', String(coords.latitude));
+    params.set('lng', String(coords.longitude));
+  } else {
+    params.set('preset', form.origin);
+  }
+  params.set('radiusKm', String(form.radiusKm));
+  if (form.specialty) params.set('specialty', form.specialty);
+  if (form.saturdayOnly) params.set('saturday', 'true');
+  return params;
+}
+
+function isPresetId(value: string | null): value is PresetId {
+  return value !== null && (PRESET_IDS as readonly string[]).includes(value);
+}
+
+// 검증을 통과하지 못했거나 첫 화면용인 URL 에서 폼 초기값을 관대하게 읽는다.
+// 알 수 없는 값은 기본값으로 대체한다.
+export function formFromSearchParams(
+  params: URLSearchParams,
+  specialties: readonly Specialty[],
+): FormState {
+  const presetParam = params.get('preset');
+  const origin: OriginChoice =
+    presetParam === 'current' || (presetParam === null && params.get('origin') === 'current')
+      ? 'current'
+      : isPresetId(presetParam)
+        ? presetParam
+        : DEFAULT_FORM.origin;
+  const radius = Number(params.get('radiusKm'));
+  const radiusKm = (RADIUS_OPTIONS as readonly number[]).includes(radius)
+    ? (radius as RadiusKm)
+    : DEFAULT_FORM.radiusKm;
+  const specialty = specialties.find((s) => s === params.get('specialty')) ?? null;
+  return { origin, radiusKm, specialty, saturdayOnly: params.get('saturday') === 'true' };
+}
