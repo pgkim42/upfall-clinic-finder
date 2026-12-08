@@ -4,8 +4,8 @@ Upfall 개발자 채용 과제 제출물입니다. 공통 데이터 10개 지점
 
 - 접속 URL: https://upfall-clinic-finder-ebon.vercel.app
 - 저장소(공개): https://github.com/pgkim42/upfall-clinic-finder
-- 제출 커밋: 이 README 를 담은 `main` 의 마지막 커밋입니다(커밋은 자기 SHA 를 담을 수 없어 SHA 는 제출 메일에 적습니다. `git log -1 --format=%H origin/main` 으로 확인). 앱 코드를 검증한 배포 커밋은 [이전 SHA 생략] 이고, 두 커밋 사이의 차이가 문서뿐이라는 기록은 `doc/verification/README.md` 에 있습니다.
-- 접근: 저장소는 공개라 별도 초대 없이 볼 수 있습니다. 작업 중에는 비공개였고 제출하면서 공개로 바꿨습니다(공개 전 전체 커밋 이력 비밀값 검사 0건).
+- 제출 커밋: 이 README 를 담은 `main` 의 마지막 커밋입니다(커밋은 자기 SHA 를 담을 수 없어 SHA 는 제출 메일에 적습니다. `git log -1 --format=%H origin/main` 으로 확인). 앱 코드를 검증한 배포 커밋은 [이전 SHA 생략] 이고, 첫 제출 커밋 [이전 SHA 생략] 까지는 그 뒤 차이가 문서뿐입니다. 제출 뒤 보완에서 바뀐 앱 코드와 그 확인 방법은 `doc/verification/README.md` 에 있습니다.
+- 저장소 공개: 작업 중에는 비공개(지원자 선택)였고 제출하면서 공개로 바꿨습니다(공개 전 전체 커밋 이력 비밀값 검사 0건).
 
 이 사이트의 모든 기관, 주소, 운영정보는 과제용 가상 데이터입니다. 모든 페이지에 가상기관 안내를 표시하고 `noindex` 를 유지합니다(운영 전환 방법은 아래 "GEO 적용과 noindex 운영 전환").
 
@@ -40,7 +40,7 @@ E2E 를 처음 돌릴 때 브라우저가 없으면 `pnpm exec playwright instal
 
 | 변수 | 용도 | Production 값 | 비고 |
 |---|---|---|---|
-| `SITE_URL` | canonical, sitemap, robots, JSON-LD 의 기준 주소 | `https://upfall-clinic-finder-ebon.vercel.app` | 비우면 `VERCEL_PROJECT_PRODUCTION_URL`, 그것도 없으면 `http://localhost:3000`. `.env.example` 의 값은 예시이며 실제 배정 도메인은 위와 같음 |
+| `SITE_URL` | canonical, sitemap, robots, JSON-LD 의 기준 주소 | `https://upfall-clinic-finder-ebon.vercel.app` | 비우면 `VERCEL_PROJECT_PRODUCTION_URL`, 그것도 없으면 `http://localhost:3000`. `.env.example` 에는 이 배포의 실제 배정 도메인이 들어 있으며, 다른 Vercel 프로젝트로 배포하면 그 프로젝트의 도메인으로 바꿈 |
 | `SITE_INDEXABLE` | 검색엔진 노출 여부 | `false` | `true` 일 때만 noindex 메타와 `X-Robots-Tag` 가 빠짐. Preview 도 `false` |
 | `NEXT_PUBLIC_MAP_TILE_URL` | 지도 타일 주소(선택) | 설정하지 않음 | 비우면 코드 기본값 OpenStreetMap 표준 타일 주소. API 키 불필요 |
 
@@ -61,7 +61,7 @@ CI(`.github/workflows/ci.yml`)는 푸시마다 `pnpm install --frozen-lockfile`,
 ```
 data/clinics.json            단일 원본(지점 10개, 기준 위치 3개, 가상기관 안내문)
 data/cases.json              공통 검색, 예외, GEO 질문 사례 (과제 제공)
-src/lib/clinics.ts           데이터 로드와 zod 검증(형식 오류면 빌드와 서버가 즉시 실패)
+src/lib/clinics.ts           데이터 로드와 zod 검증(형식 오류면 빌드와 서버가 즉시 실패). 원본 JSON 을 읽는 유일한 앱 모듈
 src/lib/geo.ts               Haversine 거리 (지구 반경 6,371km)
 src/lib/search.ts            필터, 거리순(동률은 ID 오름차순) 정렬, 주변 지점
 src/lib/search-query.ts      쿼리 파라미터 검증과 변환(서버 API 와 서버 렌더가 같이 씀)
@@ -174,6 +174,8 @@ src/lib/clinics.ts ──► src/lib/search-query.ts ─► src/lib/search.ts (g
 #### `GET /api/clinics/{id}`
 
 지점 ID(`C01`-`C10`, 대문자)로 전체 레코드를 반환합니다: `{ "clinic": { ... FAQ 3개 포함 }, "url": "/clinics/c01" }`.
+
+식별자 구분: 상세 API 는 데이터의 `id`(`/api/clinics/C01`), 화면 상세 경로는 `slug`(`/clinics/c01`)를 씁니다. API 에 slug 를 넣으면(`/api/clinics/c01`) 404 입니다.
 
 #### 오류
 
@@ -289,31 +291,31 @@ curl -s "$P/api/clinics/C99"
 | 프런트 디자인 | 정보 위계·일관성 | 충족: `DESIGN.md`(토큰, 컴포넌트, 상태표), 승인 시안 `doc/design/screenshots/`, 시안과 구현 비교 `doc/verification/design-parity.md`, 대비 계산 `doc/verification/computed-contrast.txt` | `node scripts/design-tokens/contrast.mjs doc/design/mockups/mockup.css scripts/design-tokens/pairs.json` 및 위 문서 열람 |
 | 프런트 디자인 | 키보드·라벨 | 충족(자동 검사 범위 한정): `tests/e2e/a11y-keyboard.spec.ts` "폼 컨트롤이 접근 가능한 이름으로 찾아진다", "키보드만으로 서울역 5km 검색 후 첫 상세 링크까지 이동한다", `tests/e2e/design.spec.ts` 포커스 윤곽선과 44px 검사. 한계는 `doc/verification/wcag.md` 의 UNVERIFIED 항목(폼 밖 포커스 윤곽선, 글자 간격 등)이며 스크린 리더 확인은 하지 않음 | `pnpm test:e2e`, `doc/verification/wcag.md` 표 |
 | 백엔드·데이터 | 서버 처리·입력 검증 | 충족: `src/lib/search-query.ts`(zod, 범위, 열거, 중복, 조합 검증), `src/app/api/clinics/route.ts`, `src/lib/api-response.ts`(500 도 고정 문구). 로그에 좌표 원값 없음(`tests/api/clinics.test.ts` "S5: 400 로그에는 원본 좌표 값이 남지 않는다") | S5 curl 예제(400), `pnpm test` |
-| 백엔드·데이터 | 데이터 일관성·구조 | 충족: `data/clinics.json` 단일 원본, `src/lib/clinics.ts` 스키마 검증. API, 화면, JSON-LD, sitemap 이 같은 원본 사용. 변경 리허설 `doc/verification/change-rehearsal.md` (한 파일 수정으로 네 곳이 함께 바뀜). JSON-LD 대 데이터 대조 `doc/verification/geo-prod.md` 검사 18-22 | `node scripts/verify-geo.mjs https://upfall-clinic-finder-ebon.vercel.app` |
+| 백엔드·데이터 | 데이터 일관성·구조 | 충족: `data/clinics.json` 단일 원본, `src/lib/clinics.ts` 스키마 검증. 원본 JSON 을 읽는 앱 코드는 `src/lib/clinics.ts` 하나이고, 진료과와 기준 위치 ID 도 하드코딩 없이 데이터에서 온다(스키마의 브랜드 타입). API, 화면, JSON-LD, sitemap 이 같은 원본 사용. 변경 리허설 `doc/verification/change-rehearsal.md` (한 파일 수정으로 네 곳이 함께 바뀜). JSON-LD 대 데이터 대조 `doc/verification/geo-prod.md` 검사 18-22 | `grep -rn "data/clinics.json" src` (import 는 clinics.ts 한 곳), `node scripts/verify-geo.mjs https://upfall-clinic-finder-ebon.vercel.app` |
 | 인프라·배포 | HTTPS 서비스 | 충족: https://upfall-clinic-finder-ebon.vercel.app (200, HSTS 헤더). `doc/verification/deploy.md`, 배포본 E2E `doc/verification/e2e-prod.txt`(82 통과, 4 건너뜀, 최종 배포 커밋 [이전 SHA 생략]) | `curl -sI https://upfall-clinic-finder-ebon.vercel.app/` |
 | 인프라·배포 | 배포 재현 | 충족: `vercel.json`, `.env.example`, `package.json` 스크립트, `.github/workflows/ci.yml`, 이 README 의 "배포" 절. 첫 배포와 git 자동 배포 이력은 `doc/verification/deploy.md` | README "실행"과 "배포"를 순서대로 따라 하기 |
 | 인프라·배포 | 비밀값·로그·복구 | 충족: 비밀값 없음(`.env.example` 은 변수명과 예시, 추적 파일 비밀값 패턴 검사 0건: `doc/verification/repo.md`). 로그 확인과 롤백, promote 실행 기록 `doc/verification/deploy.md` | `vercel logs -e production -s 10m -n 20`, `vercel rollback`, `vercel promote` |
 | GEO·검증 | 초기 HTML | 충족: `src/app/clinics/[slug]/page.tsx`(SSG), `tests/e2e/no-js.spec.ts`, `doc/verification/detail-html.md`, `doc/verification/geo-prod.md` 검사 24-26 | `curl -s https://upfall-clinic-finder-ebon.vercel.app/clinics/c02` 에서 "토요일은 운영하지 않습니다" 확인 |
 | GEO·검증 | JSON-LD | 충족: `src/lib/jsonld.ts`, `tests/unit/jsonld.test.ts`, `scripts/verify-geo.mjs`(이름, 주소, 좌표, 시간, URL 대조), Schema Markup Validator 10페이지 오류 0 경고 0 `doc/verification/schema-validator.md`([이전 SHA 생략] 기준. 이후 배포 재검사는 검사기 차단으로 못 했고 JSON-LD 무변경 근거 포함) | `node scripts/verify-geo.mjs <URL>`, `doc/verification/schema-validator.md` |
 | GEO·검증 | 메타·발견 경로 | 충족: `src/app/layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`. https://upfall-clinic-finder-ebon.vercel.app/sitemap.xml (200), https://upfall-clinic-finder-ebon.vercel.app/robots.txt (200). `doc/verification/geo-prod.md` 검사 1-15 | `curl -s https://upfall-clinic-finder-ebon.vercel.app/sitemap.xml` 에서 `<loc>` 12개 |
-| GEO·검증 | 근거 검증 | 충족: G1-G5 답과 근거 URL `doc/verification/geo-answers.md`, 본문만 준 LLM 확인 `doc/verification/llm-body-check.md`(5건 기대 사실 일치, 인용 본문 포함). 한계: 모델 ID 는 헬퍼가 돌려주지 않아 기록하지 못함 | `node scripts/extract-main-text.mjs <상세 URL>` 로 본문 추출 후 질문 재현 |
+| GEO·검증 | 근거 검증 | 충족: G1-G5 답과 근거 URL `doc/verification/geo-answers.md`, 본문만 준 LLM 확인 `doc/verification/llm-body-check.md`(5건 기대 사실 일치, 인용 본문 포함, 모델 `anthropic/claude-opus-5-5` 기록) | `node scripts/extract-main-text.mjs <상세 URL>` 로 본문 추출 후 질문 재현 |
 | AI 활용·인수 | 단계별 활용 | 충족: `AI_WORKFLOW.md` 의 단계별 표(설계, 디자인, 구현, 배포, 검증), `AI 활용 기록`, `doc/decisions.md` | 문서 열람 |
-| AI 활용·인수 | 수정 근거 | 충족: `AI 활용 기록` 의 계획 단계 5건과 실행 단계 11건(AI 제안, 문제, 수정, 근거), 대표 사례는 `AI_WORKFLOW.md` 의 "검토 후 수정한 사례" | `AI 활용 기록` 의 근거 열 파일을 열어 대조 |
+| AI 활용·인수 | 수정 근거 | 충족: `AI 활용 기록` 의 계획 단계 5건, 실행 단계 11건, 최종 검증 1건, 제출 후 점검 3건(AI 제안, 문제, 수정, 근거), 대표 사례는 `AI_WORKFLOW.md` 의 "검토 후 수정한 사례" | `AI 활용 기록` 의 근거 열 파일을 열어 대조 |
 | AI 활용·인수 | 재사용 지침 | 충족: `AI_WORKFLOW.md` 의 "재사용 가능한 작업 지침" 체크리스트 | 문서 열람 |
-| AI 활용·인수 | 리뷰·변경 | 부분 충족: 변경 리허설은 수행했고(`doc/verification/change-rehearsal.md`) 리뷰 대본과 변경 체크리스트와 Q&A 를 `doc/review-prep.md` 에 준비했음. 지원자가 직접 손으로 따라 해 본 기록과 실제 20분 리뷰는 아직 없음 | `doc/review-prep.md` 의 체크리스트를 로컬에서 따라 하기 |
+| AI 활용·인수 | 리뷰·변경 | 준비 완료: 변경 리허설로 데이터 한 곳 수정이 API, 화면, JSON-LD, sitemap 에 반영됨을 확인(`doc/verification/change-rehearsal.md`). 구조 설명 대본, 변경 체크리스트, 판단 근거 Q&A 는 `doc/review-prep.md`. 실제 확인은 제출 후 20분 리뷰에서 | `doc/review-prep.md` 2절 체크리스트를 로컬에서 따라 하기 |
 
 ## 미완료 항목과 알려진 한계
 
 - 영문 페이지: 구현하지 않았습니다(선택 기능, 필수 완성도 우선).
 - 지도: 구현했지만 보조 기능입니다. 지도 타일은 외부 서버(OpenStreetMap)에 의존하므로 타일이 막히면 지도 배경이 비고, 이 경우에도 목록과 상세 텍스트는 정상입니다. 증거는 `doc/verification/map.md`(스크린샷 4장 포함)에 있습니다.
-- 수동 확인 범위: S7(위치 거절)과 S8(API 실패)은 에이전트가 띄운 별도 Chromium 에서 390px, 1440px 로 수행한 기록입니다(`doc/verification/manual-checks.md`). 지원자 본인의 브라우저 DevTools 로 직접 재현한 기록은 아닙니다.
+- 수동 확인 범위: DATA_GUIDE 가 수동 확인 기록을 요구하는 S7(위치 거절), S8(API 실패)과 화면 상태(로딩, 오류, 결과 없음)는 에이전트가 띄운 별도 Chromium 에서 390px, 1440px 로 수행한 기록입니다(`doc/verification/manual-checks.md`). 사람이 손으로 한 확인이나 지원자 본인의 브라우저 DevTools 로 직접 재현한 기록은 아닙니다.
 - 접근성: 자동 검사로 확인하지 못한 항목(폼 밖 포커스 윤곽선, 글자 간격, 일부 링크 크기, 상태 메시지 live region 속성)은 `doc/verification/wcag.md` 에 UNVERIFIED 로 남겼습니다. 스크린 리더로 읽어 본 확인은 없습니다.
-- LLM 본문 확인: 모델 ID 를 기록하지 못했습니다(OMP `completion` 헬퍼의 default 등급, `doc/verification/llm-body-check.md`). 검색엔진 색인과 AI 노출은 확인 대상이 아닙니다.
+- LLM 본문 확인: 본문 기반 답변 확인이며 검색엔진 색인과 AI 노출은 확인 대상이 아닙니다(`doc/verification/llm-body-check.md`, 모델 `anthropic/claude-opus-5-5`).
+- 스키마 검사기 결과는 [이전 SHA 생략] 배포 기준입니다. 이후 배포의 재검사는 검사기가 Google 자동화 확인(302)으로 막아 하지 못했고, JSON-LD 무변경 근거를 `doc/verification/schema-validator.md` 에 적었습니다.
 - Google Rich Results Test 는 noindex 데모라 실행하지 않았고, schema.org 어휘 검사만 했습니다.
 - 내과 지점은 JSON-LD `medicalSpecialty` 가 없습니다(schema.org 에 대응 값이 없어 의도적으로 생략).
-- 지원자 직접 리허설: `doc/review-prep.md` 의 변경 체크리스트를 지원자가 손으로 따라 한 기록은 아직 없습니다.
 - Hobby 요금제 롤백 제약(직전 프로덕션 배포로만 이동, 롤백 뒤 `vercel promote` 필요)을 그대로 안고 있습니다.
-- 배포본 검증(`doc/verification/e2e-prod.txt`, `doc/verification/geo-prod.md`)은 최종 배포 커밋 [이전 SHA 생략] 기준입니다. 그 뒤 제출 커밋과의 차이(문서만이어야 함)는 `doc/verification/README.md` 에 따로 적습니다.
+- 배포본 검증(`doc/verification/e2e-prod.txt`, `doc/verification/geo-prod.md`)은 최종 배포 커밋 [이전 SHA 생략] 기준이고, 첫 제출 커밋 [이전 SHA 생략] 까지는 그 뒤 차이가 문서뿐입니다. 제출 뒤 보완은 앱 코드를 바꿨으므로, 이를 커밋하면 재배포하고 배포본 검증을 다시 기록해야 합니다(`doc/verification/README.md` "제출 후 보완").
 
 ## 투입 시간
 
@@ -325,8 +327,10 @@ curl -s "$P/api/clinics/C99"
 | 실행 1구간 | 2026-12-08 19:20 | 2026-12-08 20:52 | 1시간 32분 | T1-T6, T10, T14 (디자인 반려 2회와 토큰 연구 반영 포함) |
 | 실행 2구간 | 2026-12-08 20:52 | 2026-12-08 21:15 | 23분 | T8, T9, T11, T12 (배포, 로그와 롤백 리허설, E2E, GEO, 스키마, LLM 확인, 수동 확인, 변경 리허설) |
 | 실행 3구간 | 2026-12-08 21:08 | 2026-12-08 21:43 | 2구간과 겹침 | T7 지도, 최종 검토(F1-F4)와 수정, T13 제출 문서 |
+| 제출 마무리 | 2026-12-08 21:43 | 2026-12-08 22:53 | 1시간 10분 | AI 활용 기록 작성(커밋 22:08), 커밋 이력 정리, 저장소 공개 전환, 첫 제출 커밋 [이전 SHA 생략](22:53) |
+| 제출 후 보완 | 2026-12-08 22:53 | 2026-12-09 00:52 | 1시간 59분 | 반경 토큰 조정, 평가 기준별 자체 채점 검토, 데이터 로더 정리, 과제 메일과 첨부 대조 정정, LLM 확인 재실행, 로딩 상태 확인, 문서 모순 정리와 변경 리허설 재실행, 로컬 커밋 |
 
-총 투입 시간: **3시간 17분** (2026-12-08 18:26-21:43 KST 연속 시간, 휴식 미차감. 계획 54분, 실행 2시간 23분). 2구간 종료와 3구간 시작이 겹치는 이유는 `투입 시간 기록` 정정 줄에 있습니다. 계획 구간은 지원자가 확인했고, 실행 구간은 작업 중 기록한 시각과 커밋 시각입니다.
+총 투입 시간: **6시간 26분** (2026-12-08 18:26 부터 2026-12-09 00:52 KST 까지 연속 시간, 휴식 미차감). 그중 첫 제출 커밋까지는 4시간 27분(18:26-22:53)입니다. 2구간 종료와 3구간 시작이 겹치는 이유는 `투입 시간 기록` 정정 줄에 있습니다. 계획 구간의 시작은 지원자가 직접 적은 값이고 종료는 지원자가 확인했습니다. 실행 구간 이후는 작업 중 기록한 시각, 커밋 시각, 세션 기록의 메시지 시각이며, 실행 후반 일부 시각은 어림값이었다가 정정했습니다(`AI 활용 기록` "시각 정정"). 이전 판의 합계 3시간 17분은 21:43 까지만 센 값이라, 그 뒤의 제출 마무리와 보완 작업을 빠뜨렸습니다.
 
 ## 문서 색인
 

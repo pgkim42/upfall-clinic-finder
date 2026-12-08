@@ -95,6 +95,7 @@ Owner (ask 응답, 2026-12-08):
 - (2026-12-08 재확인) 호스팅 대안 Cloudflare Workers 검토 후 Vercel 유지. 버린 대안: Cloudflare Workers + @opennextjs/cloudflare 1.20.20 (peer next >=16.4.5, App Router/Route Handler/SSG/SSR 지원, `wrangler rollback` 최근 100개 버전). 버린 이유: 어댑터 변환 단계가 늘어 실패 지점 증가, 빌드 시점 SITE_URL 변수를 빌드용과 실행용으로 따로 설정해야 해 canonical 오류 위험, 무료 Worker 압축 3MiB 제한, 리뷰 설명 비용. 근거: https://opennext.js.org/cloudflare , https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/ , npm view @opennextjs/cloudflare. 계획서 변경 없음.
 - (2026-12-08 범위 수정) 디자인 확정 단계 추가 승인(사용자 "일단 넣어봐"): T14 = DESIGN.md(토큰, 대비값, 컴포넌트 상태, 검색 화면 상태표), 상태별 정적 HTML 시안을 390/1440으로 렌더, 지원자 승인 후 T4/T5/T6 착수. 방향은 신뢰와 가독성 우선 정보 전달형(planner 근거: skill://frontend 라우터의 operational 분류), 이미지 생성 시안 대신 렌더한 HTML 시안. T8에 WCAG 2.2 AA 표와 시안 대비 비교 추가. IS-18 추가.
 - GitHub: pgkim42/upfall-clinic-finder, Private + 평가자 초대 (평가자 GitHub ID는 제출 시 사용자 제공).
+  - 제출 후 정정(2026-12-09): Private 는 지원자 선택이 맞지만 "평가자 초대"는 과제 문서(`assignment/assignment.md` 제출 항목)에 없는 단계를 비공개 저장소에서 추론해 붙인 것이다. 실제로는 제출 때 공개로 바꿔 초대하지 않았다.
 - 선택 기능: 검색 조건 URL 공유 + 지도. 영문 페이지 OUT.
 - 투입 시간 시작: 2026-12-08 18:26 KST.
 - 다음 단계: 최종 계획서 작성 + 독립 계획 검토까지만, 구현 미승인.

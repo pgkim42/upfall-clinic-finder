@@ -91,3 +91,63 @@ const txt = async (p, sel) => (await p.textContent(sel)).replace(/\s+/g, ' ').tr
   process.exit(1);
 });
 ```
+
+## 로딩 상태 확인 (제출 커밋 배포, 2026-12-09 00:15 KST)
+
+- 대상: https://upfall-clinic-finder-ebon.vercel.app, 배포 dpl_FmouZyLTr6ZPzEDVtcL7cJFKmyS7 (커밋 [이전 SHA 생략], 앱 코드는 [이전 SHA 생략] 와 같음).
+- 이유: DATA_GUIDE 는 S7, S8 과 화면 상태의 확인 기록을 요구한다. 위 기록에는 오류와 결과 없음은 있었지만 로딩 상태가 빠져 있었다.
+- 수행 방식: 위와 같은 에이전트 Chromium(사람 수동 확인 아님). `/api/clinics` 응답을 로딩 안내가 보일 때까지 붙잡아 두고(DevTools 네트워크 지연과 같은 효과), 확인 뒤 응답을 흘려보냈다. 스크린샷 `manual/loading-390.png` 는 눈으로 확인했다: 검색 버튼이 "검색 중" 과 회전 표시로 바뀌고, 결과 자리에 "검색 중입니다…" 안내와 카드 자리 표시 3개가 보인다.
+
+```
+로딩 390 안내: "검색 중입니다…\n\n강남 기준점에서 3km 이내 지점을 찾고 있습니다." | role=status | 검색 버튼 disabled: true
+로딩 390 응답 뒤 결과: ["C01","C02","C07","C06","C03"] | 남은 로딩 안내 수: 0
+로딩 1440 안내: "검색 중입니다…\n\n강남 기준점에서 3km 이내 지점을 찾고 있습니다." | role=status | 검색 버튼 disabled: true
+로딩 1440 응답 뒤 결과: ["C01","C02","C07","C06","C03"] | 남은 로딩 안내 수: 0
+```
+
+| 시나리오 | 기대 | 390 | 1440 | 스크린샷 |
+|---|---|---|---|---|
+| 로딩 | role=status 의 "검색 중입니다…" 안내, 검색 버튼 비활성, 응답 뒤 안내가 사라지고 S1 결과 | PASS | PASS | manual/loading-390.png, manual/loading-1440.png |
+
+스크립트:
+```js
+// Loading-state check on production, same agent-browser method as doc/verification/manual-checks.md.
+const { chromium } = require('/Users/pgkim/projects/upfall_candidate_assignment/node_modules/@playwright/test');
+const P = 'https://upfall-clinic-finder-ebon.vercel.app';
+const OUT = '/Users/pgkim/projects/upfall_candidate_assignment/doc/verification/manual/';
+const ids = (p) => p.$$eval('[data-clinic-id]', (e) => e.map((x) => x.dataset.clinicId));
+const txt = async (p, sel) => (await p.textContent(sel)).replace(/\s+/g, ' ').trim();
+
+(async () => {
+  const b = await chromium.launch();
+  const log = [];
+  const L = (...a) => log.push(a.join(' '));
+  for (const [w, h, tag] of [[390, 844, '390'], [1440, 900, '1440']]) {
+    const c = await b.newContext({ viewport: { width: w, height: h } });
+    const p = await c.newPage();
+    await p.goto(P + '/');
+    // Hold the API response until the loading state has been observed (same effect as DevTools throttling).
+    let release;
+    const gate = new Promise((r) => (release = r));
+    await p.route('**/api/clinics?**', async (r) => {
+      await gate;
+      await r.continue();
+    });
+    await p.getByRole('button', { name: '검색', exact: true }).click();
+    const notice = p.getByRole('status').filter({ hasText: '검색 중입니다' });
+    await notice.waitFor({ timeout: 15000 });
+    const button = p.getByRole('button', { name: /검색/ }).first();
+    L('로딩', tag, '안내:', JSON.stringify(await notice.innerText()), '| role=status | 검색 버튼 disabled:', await button.isDisabled());
+    await p.screenshot({ path: OUT + `loading-${tag}.png`, fullPage: true });
+    release();
+    await p.waitForSelector('[data-testid=results-region][data-state=results]');
+    L('로딩', tag, '응답 뒤 결과:', JSON.stringify(await ids(p)), '| 남은 로딩 안내 수:', await notice.count());
+    await c.close();
+  }
+  console.log(log.join('\n'));
+  await b.close();
+})().catch((e) => {
+  console.error('ERR', e.message);
+  process.exit(1);
+});
+```

@@ -1,14 +1,14 @@
 # AI 활용 기록
 
-설계, 디자인, 구현, 배포, 검증 전 단계에서 AI 를 어떻게 썼고 사람이 무엇을 결정했는지 적었습니다. 시각은 모두 2026-12-08 KST 입니다. 사건별 원본 기록은 `AI 활용 기록`(AI 제안과 수정), `doc/decisions.md`(결정과 버린 대안), `투입 시간 기록`(시간)에 작업하면서 그때그때 적었고, 제출 커밋에 함께 올렸습니다.
+설계, 디자인, 구현, 배포, 검증 전 단계에서 AI 를 어떻게 썼고 사람이 무엇을 결정했는지 적었습니다. 시각은 KST 이고, 날짜를 따로 적지 않은 시각은 모두 2026-12-08 입니다(제출 후 보완은 2026-12-09 새벽까지 이어져 그 행에는 날짜를 함께 적었습니다). 사건별 원본 기록은 `AI 활용 기록`(AI 제안과 수정), `doc/decisions.md`(결정과 버린 대안), `투입 시간 기록`(시간)에 작업하면서 그때그때 적었고, 첫 제출 커밋에 함께 올렸습니다. 첫 제출 뒤 보완한 내용은 각 파일 끝의 "제출 후" 절에 따로 덧붙였습니다.
 
 ## 1. 사용 도구
 
 | 구분 | 내용 |
 |---|---|
 | 하니스 | OMP (대화형 코딩 에이전트 하니스). 계획, 실행, 검토를 하나의 세션에서 진행 |
-| 모델 | 리드: anthropic/claude-opus (Claude Opus 계열). 구현과 검토 하위 에이전트: anthropic/claude-sonnet (Claude Sonnet 계열). 정확한 버전 ID 는 세션에서 기록하지 못함 |
-| LLM 본문 확인 | OMP `eval` 의 `completion` 헬퍼, default 등급. 헬퍼가 모델 ID 를 돌려주지 않아 기록하지 못했음(`doc/verification/llm-body-check.md`) |
+| 모델 | 리드: `claude-opus-5-5`. 구현, 계획 검토, 문서 하위 에이전트: `claude-sonnet-5-5`. 최종 검토 하위 에이전트(F1, F2, F4): `claude-opus-5-5`. 디자인 토큰 연구 세션도 리드 `claude-opus-5-5`, 조사 워커 `claude-sonnet-5-5`. 값은 OMP 세션 기록에 도구 호출마다 남은 모델 필드에서 확인했음 |
+| LLM 본문 확인 | OMP `eval` 의 `completion` 헬퍼, default 등급. 응답 모델 `anthropic/claude-opus-5-5`(헬퍼의 `attempts()` 가 호출마다 돌려준 값, `doc/verification/llm-body-check.md`) |
 | CLI | `gh`(저장소 생성과 푸시), `vercel`(배포, 환경변수, 로그, 롤백), `pnpm`, Playwright(E2E, 스크린샷, 수동 확인 스크립트) |
 | 검증 도구 | html-validate, validator.schema.org 의 검사 엔드포인트, 직접 만든 `scripts/verify-geo.mjs` 와 `scripts/extract-main-text.mjs` |
 | 외부 참고 | getdesign.md 의 디자인 시스템 문서(Perplexity, NerdWallet), schema.org, OpenStreetMap 타일 정책 |
@@ -25,7 +25,7 @@
 
 ## 3. 핵심 프롬프트 2개
 
-프롬프트는 원문 대신 지시의 요지(방향)로 적었습니다. 시각은 세션 기록의 메시지 시각(KST)입니다.
+프롬프트는 원문 대신 지시의 요지(방향)로 적었습니다. 시각은 세션 기록의 메시지 시각(KST)입니다. `AI 활용 기록` 의 "핵심 프롬프트 후보"는 계획 단계에 적은 목록이라 프롬프트 2(19:40)가 없습니다. 19:40 지시는 AI 활용 기록 실행 단계 19:55 행(재조사 결과를 반영한 시각)과 "시각 정정" 절에 있고, 후보 목록의 19:00 은 실제로 18:51 입니다(아래 보조 프롬프트의 18:51).
 
 **프롬프트 1 (18:33, 진행 방식 전환)**
 
@@ -37,6 +37,7 @@
 
 - 요지: 지금 시안 방향으로는 안 된다. 공개 디자인 시스템 모음(getdesign.md)에서 헬스케어, 병원 검색에 맞는 참고 사례를 추려라.
 - 상황: 1차 디자인 시안(IBM Carbon 계열)이 사내 관리 도구처럼 보인다고 판단한 때.
+- 기록 위치: `AI 활용 기록` 실행 단계의 19:55 행. 19:55 는 재조사 결과를 시안에 반영한 시각이고, 반려와 재조사 지시 시각 19:40 은 같은 파일 "시각 정정" 절에 근거(세션 기록 메시지 시각)와 함께 있습니다.
 - 효과: 1차 시안을 승인 보류하고 참고 디자인 시스템을 다시 조사했음. 조사 결과 Perplexity(검색 화면 구조)와 NerdWallet(비교 결과 카드)을 조합하는 방향으로 지원자가 결정했고, 그 뒤 토큰 연구와 3차 시안을 거쳐 승인(20:30)했음(`doc/decisions.md`, `DESIGN.md`).
 
 보조 프롬프트(다른 전환점, 요지만):
@@ -46,7 +47,7 @@
 
 ## 4. 검토 후 수정한 사례
 
-모두 `AI 활용 기록` 의 해당 시각 행에서 가져왔습니다. 원본 행에 근거 파일이 적혀 있습니다.
+모두 `AI 활용 기록` 의 해당 행에서 가져왔고, 원본 행에 근거 파일이 적혀 있습니다. 실행 단계 시각은 같은 파일 "시각 정정" 절의 실제 범위입니다(원래 행 표기는 순서대로 21:00, 21:05, 21:10, 21:35). 같은 범위 안의 순서는 원래 기록 순서를 따랐습니다.
 
 ### 계획 단계
 
@@ -59,10 +60,10 @@
 
 | 시각 | AI 제안 | 문제 | 수정 | 근거 |
 |---|---|---|---|---|
-| 21:00 | 계획 단계 추정: 프로덕션 도메인 = upfall-clinic-finder.vercel.app, `SITE_URL` 을 그 값으로 설정 | 실제 배정 도메인은 upfall-clinic-finder-ebon.vercel.app 이라 첫 배포의 sitemap, canonical 이 다른 도메인을 가리킴(배포 후 sitemap loc 확인으로 발견) | `SITE_URL` 을 실제 도메인으로 수정하고 git 배포로 반영 확인 | `doc/verification/deploy.md` |
-| 21:10 | T8 E2E: 검색 버튼 박스(위치 포함)가 로딩 전후 같아야 함 | 결과 후 포커스가 요약 제목으로 가며 스크롤되어 y 만 바뀜(테스트 결함). 같은 실행에서 select 높이 42px(44px 미달, 실제 결함) 발견 | 테스트는 크기만 비교, select 는 알약 높이 전체를 덮도록 CSS 수정 후 76 passed | `tests/e2e/design.spec.ts`, `src/app/globals.css` |
-| 21:35 | T7 하위 에이전트의 지도: 마커 class 를 `pathOptions.className` 으로, 반경 경계는 지도에 붙지 않은 `L.circle().getBounds()` | map.spec 4건 실패. 실제 DOM 확인 결과 path class 가 비어 있었고, 결과 지도는 페이지 오류(layerPointToLatLng)로 렌더 실패 | className 을 생성 옵션으로, 경계는 `LatLng.toBounds` 로 계산. E2E 82 passed, 스크린샷 육안 확인 | `src/components/map/ClinicMap.tsx`, `doc/verification/map.md` |
-| 21:05 | T9 하위 에이전트의 html-validate 설정(완화 규칙 3개) | 모든 페이지에서 오류 5건: React camelCase 속성, Suspense 자리표시 `<div hidden="">`, Turbopack `<script id="_R_">` | 리드가 원문 줄을 확인해 프레임워크 출력만 완화(attr-case, attribute-empty-style off, valid-id 는 끄지 않고 relaxed) 후 31/31 PASS, 의도적 데이터 불일치로 FAIL 2건 재현 | `.htmlvalidate.json`, `doc/verification/geo-local.md` |
+| 20:57-21:03 | 계획 단계 추정: 프로덕션 도메인 = upfall-clinic-finder.vercel.app, `SITE_URL` 을 그 값으로 설정 | 실제 배정 도메인은 upfall-clinic-finder-ebon.vercel.app 이라 첫 배포의 sitemap, canonical 이 다른 도메인을 가리킴(배포 후 sitemap loc 확인으로 발견) | `SITE_URL` 을 실제 도메인으로 수정하고 git 배포로 반영 확인 | `doc/verification/deploy.md` |
+| 20:57-21:03 | T9 하위 에이전트의 html-validate 설정(완화 규칙 3개) | 모든 페이지에서 오류 5건: React camelCase 속성, Suspense 자리표시 `<div hidden="">`, Turbopack `<script id="_R_">` | 리드가 원문 줄을 확인해 프레임워크 출력만 완화(attr-case, attribute-empty-style off, valid-id 는 끄지 않고 relaxed) 후 31/31 PASS, 의도적 데이터 불일치로 FAIL 2건 재현 | `.htmlvalidate.json`, `doc/verification/geo-local.md` |
+| 20:57-21:03 | T8 E2E: 검색 버튼 박스(위치 포함)가 로딩 전후 같아야 함 | 결과 후 포커스가 요약 제목으로 가며 스크롤되어 y 만 바뀜(테스트 결함). 같은 실행에서 select 높이 42px(44px 미달, 실제 결함) 발견 | 테스트는 크기만 비교, select 는 알약 높이 전체를 덮도록 CSS 수정 후 76 passed | `tests/e2e/design.spec.ts`, `src/app/globals.css` |
+| 21:08-21:14 | T7 하위 에이전트의 지도: 마커 class 를 `pathOptions.className` 으로, 반경 경계는 지도에 붙지 않은 `L.circle().getBounds()` | map.spec 4건 실패. 실제 DOM 확인 결과 path class 가 비어 있었고, 결과 지도는 페이지 오류(layerPointToLatLng)로 렌더 실패 | className 을 생성 옵션으로, 경계는 `LatLng.toBounds` 로 계산. E2E 82 passed, 스크린샷 육안 확인 | `src/components/map/ClinicMap.tsx`, `doc/verification/map.md` |
 
 위 표의 첫 행(계획 단계)은 구현 전에 테스트 러너 설정 오류를 잡은 사례이고, 실행 단계의 select 42px 행은 새로 만든 E2E 가 사람이 보기 전에 실제 터치 대상 결함을 찾은 사례입니다. 두 사례 모두 AI 제안을 그대로 받지 않고 독립 검토나 실행 결과로 대조해 고쳤습니다.
 

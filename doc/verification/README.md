@@ -9,9 +9,10 @@
 | 접속 URL | https://upfall-clinic-finder-ebon.vercel.app |
 | 검증한 배포 커밋 | [이전 SHA 생략] (`fix: address final review findings on map, search and API`), 배포 dpl_9wdcC2Ayq4vd3ZNp9MaCgQcRwRcD, CI success (`geo-prod.md`, `e2e-prod.txt` 머리말) |
 | 제출 커밋 | 이 파일을 담은 `main` 의 마지막 커밋 (SHA 는 제출 메일에 기재, `git log -1 --format=%H origin/main`) |
-| 두 커밋 사이의 차이 | [이전 SHA 생략] 이후 커밋은 문서만 바꿨다. 앱 코드, 데이터, 테스트, 설정 변경 0건. 재확인: `git diff --stat [이전 SHA 생략] origin/main -- src data tests scripts package.json pnpm-lock.yaml next.config.ts vercel.json .github` 결과가 비어야 한다 |
+| 두 커밋 사이의 차이 | [이전 SHA 생략] 부터 [이전 SHA 생략](첫 제출 커밋)까지는 문서만 바꿨다. 앱 코드, 데이터, 테스트, 설정 변경 0건(`git diff --stat [이전 SHA 생략] [이전 SHA 생략] -- src data tests scripts package.json pnpm-lock.yaml next.config.ts vercel.json .github` 결과가 비어 있음) |
+| 제출 후 보완 | [이전 SHA 생략] 뒤의 보완은 앱 코드를 바꿨다(`src/lib` 데이터 로더 정리, 화면 반경 토큰). 데이터 로더 정리는 변경 전후 서버를 같은 방식으로 띄워 API 21건, 페이지 17개, sitemap, robots 응답이 같음을 로컬에서 확인했다. 이 보완을 커밋하면 재배포한 뒤 `e2e-prod.txt`, `geo-prod.md` 를 다시 만들어야 한다 |
 
-배포본 검증은 세 번 했습니다: 지도 추가 전([이전 SHA 생략]), 지도 추가 후([이전 SHA 생략]), 최종 검토 수정 후([이전 SHA 생략]). 최종 배포 [이전 SHA 생략] 에서 `e2e-prod.txt`(82 통과), `geo-prod.md`(31/31), `manual-checks.md`(S7, S8, 결과 없음), `f3-manual-qa.md`(키보드와 지도 흐름), `llm-body-check.md`(5/5) 를 모두 다시 실행했습니다. `geo-answers.md` 는 데이터와 URL 이 바뀌지 않아 그대로 유효합니다. `schema-validator.md` 는 [이전 SHA 생략] 과 [이전 SHA 생략] 재검사 때 검사기가 Google 자동화 확인(302)으로 막혀 [이전 SHA 생략] 결과가 남아 있고, 그 사이 JSON-LD 무변경 근거(diff, `geo-prod.md` 31/31)와 한계를 그 파일에 적었습니다.
+배포본 검증은 세 번 했습니다: 지도 추가 전([이전 SHA 생략]), 지도 추가 후([이전 SHA 생략]), 최종 검토 수정 후([이전 SHA 생략]). 최종 배포 [이전 SHA 생략] 에서 `e2e-prod.txt`(82 통과), `geo-prod.md`(31/31), `manual-checks.md`(S7, S8, 결과 없음), `f3-manual-qa.md`(키보드와 지도 흐름), `llm-body-check.md`(5/5) 를 모두 다시 실행했습니다. `geo-answers.md` 는 데이터와 URL 이 바뀌지 않아 그대로 유효합니다. `schema-validator.md` 는 [이전 SHA 생략] 과 [이전 SHA 생략] 재검사 때 검사기가 Google 자동화 확인(302)으로 막혀 [이전 SHA 생략] 결과가 남아 있고, 그 사이 JSON-LD 무변경 근거(diff, `geo-prod.md` 31/31)와 한계를 그 파일에 적었습니다. 제출 뒤 2026-12-09 00:14-00:15 KST 에 제출 커밋 배포([이전 SHA 생략])에서 두 가지를 더 했습니다: DATA_GUIDE 가 요구하는 모델 기록을 채우려고 `llm-body-check.md` 를 모델 ID 와 함께 다시 실행했고(5/5), 빠져 있던 로딩 상태 확인을 `manual-checks.md` 에 더했습니다. 같은 시각 스키마 검사기 재시도는 또 302 로 막혔습니다.
 
 ## 요약 표: 공통 사례 S1-S8
 
@@ -19,18 +20,18 @@
 |---|---|---|---|
 | S1 | 강남 3km: C01, C02, C07, C06, C03 | PASS (API 테스트, 로컬과 배포본 E2E) | `api-tests.txt`, `e2e-prod.txt`(search.spec S1), `e2e-local.txt` |
 | S2 | 강남 3km 내과 + 토요일: C01, C03 | PASS | 같음 (search.spec S2), 공유 URL 검증 `tests/e2e/share.spec.ts` |
-| S3 | 서울역 1km 피부과: 결과 없음 | PASS (결과 없음 화면도 수동 확인) | `api-tests.txt`, `e2e-prod.txt`, `manual-checks.md` |
+| S3 | 서울역 1km 피부과: 결과 없음 | PASS (결과 없음 화면도 에이전트 브라우저로 확인) | `api-tests.txt`, `e2e-prod.txt`, `manual-checks.md` |
 | S4 | 홍대 3km 치과: C10 | PASS | `api-tests.txt`, `e2e-prod.txt` |
 | S5 | 잘못된 입력은 400, 내부 정보 미노출 | PASS (`lat=91`, `radiusKm=-1` 모두 400, 로그에 좌표 원값 없음) | `api-tests.txt`, `deploy.md`(로그 확인), `geo-prod.md` 검사 29, 30 |
 | S6 | 없는 지점은 404 | PASS (API와 페이지 모두) | `api-tests.txt`, `geo-prod.md` 검사 27, 28, `e2e-prod.txt`(no-js.spec) |
-| S7 | 위치 권한 거절 후 기준 위치로 검색 | PASS (자동 E2E 3건과 수동 확인, 390px와 1440px) | `e2e-prod.txt`(fallback.spec), `manual-checks.md` |
-| S8 | 검색 API 실패 시 오류 안내와 재시도 | PASS (자동 E2E와 수동 확인) | `e2e-prod.txt`(error.spec), `manual-checks.md` |
+| S7 | 위치 권한 거절 후 기준 위치로 검색 | PASS (자동 E2E 3건과 에이전트 브라우저 확인, 390px와 1440px) | `e2e-prod.txt`(fallback.spec), `manual-checks.md` |
+| S8 | 검색 API 실패 시 오류 안내와 재시도 | PASS (자동 E2E와 에이전트 브라우저 확인) | `e2e-prod.txt`(error.spec), `manual-checks.md` |
 
-S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 11건), S7과 S8은 자동 E2E와 수동 확인 기록 두 가지입니다. 수동 확인은 에이전트가 별도로 띄운 Chromium 으로 수행한 것이며 지원자 본인 브라우저에서의 DevTools 재현은 아닙니다(`manual-checks.md`).
+S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 12건), S7과 S8은 자동 E2E와 브라우저 확인 기록 두 가지입니다. 화면 상태(로딩, 오류, 결과 없음)도 같은 방식으로 기록했습니다. 이 브라우저 확인은 에이전트가 별도로 띄운 Chromium 으로 수행한 것이며, 사람이 손으로 한 확인이나 지원자 본인 브라우저에서의 DevTools 재현은 아닙니다(`manual-checks.md`).
 
 ## 요약 표: GEO 질문 G1-G5
 
-기준: 답과 근거 URL 은 데이터 기준(배포와 무관), LLM 확인은 최종 배포 [이전 SHA 생략] 재실행. 답, 근거 URL, 페이지에서 찾을 위치는 `geo-answers.md`, 페이지 본문만 모델에 준 확인은 `llm-body-check.md`.
+기준: 답과 근거 URL 은 데이터 기준(배포와 무관), LLM 확인은 제출 커밋 배포 [이전 SHA 생략] 에서 모델 ID 를 기록하며 재실행(2026-12-09 00:14 KST). 답, 근거 URL, 페이지에서 찾을 위치는 `geo-answers.md`, 페이지 본문만 모델에 준 확인은 `llm-body-check.md`.
 
 | ID | 질문 | 기대 사실 | 근거 URL(프로덕션) | 본문만 준 LLM 확인 |
 |---|---|---|---|---|
@@ -40,7 +41,7 @@ S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 11건), S7과 S8은 자�
 | G4 | 삼성점 진료과 | 치과 | https://upfall-clinic-finder-ebon.vercel.app/clinics/c04 | 일치, 인용 있음, 오류 없음 |
 | G5 | 서울역점 지역 | 서울특별시 중구, 과제용 가상 주소 | https://upfall-clinic-finder-ebon.vercel.app/clinics/c08 | 일치, 인용 있음, 오류 없음 |
 
-한계: 모델은 OMP `eval` 의 `completion` 헬퍼 default 등급이며 헬퍼가 모델 ID 를 돌려주지 않아 정확한 ID 는 기록하지 못했습니다. 본문 기반 답변 확인이며 검색엔진 색인이나 실제 AI 노출 검증이 아닙니다.
+모델: `anthropic/claude-opus-5-5`(OMP `eval` 의 `completion` 헬퍼가 호출마다 돌려준 실제 응답 모델). 한계: 본문 기반 답변 확인이며 검색엔진 색인이나 실제 AI 노출 검증이 아닙니다.
 
 ## 요약 표: HTML 과 스키마
 
@@ -72,9 +73,9 @@ S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 11건), S7과 S8은 자�
 | `e2e-prod.txt` | 배포본 Playwright 82 통과, 4 건너뜀 | 배포 [이전 SHA 생략] |
 | `schema-validator.md` | validator.schema.org 10페이지 결과 | 배포 [이전 SHA 생략] (최종 배포 재검사 시도 기록 포함) |
 | `geo-answers.md` | G1-G5 답과 근거 URL | 데이터 기준 (모든 배포에서 같음) |
-| `llm-body-check.md` | 페이지 본문만 준 LLM 확인, 프롬프트와 한계 | 배포 [이전 SHA 생략] ([이전 SHA 생략], [이전 SHA 생략] 에서도 5/5) |
-| `manual-checks.md` | S7, S8, 결과 없음 수동 확인과 스크립트 원문 | [이전 SHA 생략], [이전 SHA 생략], [이전 SHA 생략] |
-| `manual/` | 위 수동 확인 스크린샷 6장(`s3-empty`, `s7-denied`, `s8-error`, 390과 1440) | 같음 |
+| `llm-body-check.md` | 페이지 본문만 준 LLM 확인, 모델 ID, 프롬프트와 한계 | 배포 [이전 SHA 생략](앱 코드는 [이전 SHA 생략] 와 같음). 이전 배포 [이전 SHA 생략], [이전 SHA 생략], [이전 SHA 생략] 에서도 5/5 |
+| `manual-checks.md` | S7, S8, 결과 없음, 로딩 상태의 에이전트 브라우저 확인과 스크립트 원문(사람 수동 확인 아님) | [이전 SHA 생략], [이전 SHA 생략], [이전 SHA 생략]. 로딩 상태는 [이전 SHA 생략] |
+| `manual/` | 위 확인 스크린샷 8장(`s3-empty`, `s7-denied`, `s8-error`, `loading`, 390과 1440) | 같음 |
 | `screenshots/` | E2E 가 찍은 화면 8장(home, results, clinics, clinic-c01, 390과 1440) | 로컬 |
 | `design-parity.md` | 승인 시안과 구현 스크린샷 8쌍 비교와 차이 판정 | 로컬 |
 | `computed-contrast.txt` | 실제 빌드 페이지에서 읽은 색 대비 계산값 | 로컬 |

@@ -44,3 +44,13 @@
 | (T14 승인, 20:30 KST) 디자인 시안 3차 승인: Perplexity 구조 + NerdWallet 결과 카드 + 토큰 연구 반영, 라이트 테마만, 결과 한 열, 링크는 "상세 보기" 하나, 모바일 검색 버튼은 필터 아래 | 지원자가 doc/design/screenshots/ 16장(search 6상태, clinics, clinic-c01 x 390/1440) 확인 후 승인 | 1차 IBM 시안(반려), 2차 시안(토큰 연구 전) | DESIGN.md 7절, doc/design/screenshots/ |
 | (T4 준비) globals.css 는 승인된 mockup.css 를 토큰 블록과 공용 컴포넌트 클래스까지 그대로 옮기고, 페이지는 시안의 클래스 이름을 그대로 쓴다 | 승인 시안과 구현의 차이를 최소화(시안 대비 비교가 쉬움), CSS Modules로 다시 쪼개면 리뷰 설명과 시간 비용 증가 | 컴포넌트별 CSS Modules | DESIGN.md, doc/design/mockups/mockup.css |
 | (T7 판정, 2026-12-08 21:08 KST) 지도 착수: T12 완료(필수 검증 전부 통과), 판정 시각이 기한 2026-12-10 10:00 KST 이전이라 계획 조건 충족. leaflet 1.9.4 + react-leaflet 5.0.0 + OSM 표준 타일로 결과/상세 지도 구현. Vercel 환경변수 NEXT_PUBLIC_MAP_TILE_URL 은 추가하지 않음(코드 기본값이 같은 OSM URL 이라 불필요, 별도 승인 회피) | 계획 T7 착수 조건, 목록이 1차 정보원이고 지도는 보조 | 제외로 닫기 | doc/plans/clinic-geo-site.md T7 |
+
+## 제출 후 점검
+
+| 결정 | 이유 | 버린 대안 | 근거 |
+|---|---|---|---|
+| (리드, 2026-12-08 23:58 KST) 진료과와 기준 위치 ID 를 zod 스키마의 브랜드 타입으로 만들고 `Specialty`, `PresetId` 타입을 스키마에서 뽑는다. 원본 JSON 을 읽는 앱 코드는 `src/lib/clinics.ts` 하나로 둔다 | 진료과나 기준 위치를 추가할 때 JSON 만 고치면 되고, 검증된 데이터를 거친 값만 타입에 들어가 `as` 캐스트가 필요 없다 | 일반 `string` 타입(캐스트는 없어지지만 'current' 와 기준 위치 ID 구분 같은 타입 검사가 사라짐), 하드코딩 목록 유지(데이터와 코드 이중 관리) | `src/lib/clinics.ts`, `src/lib/search-url.ts` |
+| (리드, 2026-12-08 23:58 KST) 화면 기본 기준 위치는 데이터의 첫 기준 위치로 한다(현재 데이터에서는 강남역으로 이전과 같음) | 기본값 `'gangnam'` 리터럴을 브랜드 타입에 넣으려면 캐스트가 필요하고, 그 ID 가 데이터에서 바뀌면 조용히 400 이 된다. 첫 항목 규칙은 폼의 첫 라디오와도 같다 | `'gangnam' as PresetId` 캐스트 한 곳 유지, 데이터에 기본값 필드 추가(과제 데이터는 그대로 써야 함) | `src/lib/search-url.ts` `defaultForm`, 변경 전후 응답 비교 |
+| (리드, 2026-12-09 00:19 KST) 과제 메일과 첨부 파일 대조 정정: 계획 단계 "저장소: Private + 평가자 초대" 행의 "평가자 초대"는 지원자 결정이 아니다. 지원자가 정한 것은 Private(18:35 양식 응답)이고, 초대는 과제 문서에 없는 단계를 비공개 저장소에서 계획이 추론해 붙였다. 최종 결정은 제출 때 공개 전환, 초대 없음 | 과제 문서의 제출 항목(`assignment/assignment.md`)에 초대 절차가 없다 | 원래 행 수정(이 파일은 추가만 함) | 세션 기록의 18:35 양식 응답(visibility: private), `doc/verification/repo.md` |
+| (리드, 2026-12-09 00:19 KST) 같은 대조 정정: 계획 단계 "지도" 행의 시한 2026-12-10 10:00:00 KST 는 과제 문서가 정한 것이 아니라 마감(메일 기준 16:00)의 6시간 전으로 계획이 정한 자체 조건이다. 그 행의 근거 `assignment/assignment.md` 는 "선택 기능 가점 없음, 필수 완성도 우선" 부분에만 해당한다 | 과제가 정한 조건과 계획이 정한 조건을 구분 | 원래 행 수정 | `assignment/assignment.md` 선택 구현 문단, `doc/plans/clinic-geo-site.md` 머리 정정 블록 |
+| (리드, 2026-12-09 00:19 KST) LLM 본문 확인을 모델 ID 와 함께 다시 실행했다(`anthropic/claude-opus-5-5`, 5/5) | DATA_GUIDE 가 LLM 확인 기록에 모델을 요구하는데 이전 기록은 모델을 적지 못했다. `completion` 헬퍼의 `attempts()` 가 실제 응답 모델을 돌려준다는 것을 확인했다 | "확인 불가"로 두기 | `doc/verification/llm-body-check.md` |
