@@ -23,7 +23,7 @@ pnpm typecheck, pnpm lint: 통과 / pnpm test: 77 passed
   82 passed (17.1s)
 node scripts/verify-geo.mjs http://localhost:3000: 31/31 PASS (지도 추가 후)
 원시 hex grep (globals.css 제외): 0건 / globals.css 와 mockup.css (:root 이후) 동일
-390: 가로 넘침 0, 지도 356x278, 번호 1-5 / 1440: 가로 넘침 0, 지도 372x558, 번호 1-5
+(지도 첫 추가 때 측정, 2열 배치) 390: 지도 356x278 / 1440: 지도 372x558. 최종 검토 수정 후 재측정: 390 가로 넘침 0, 지도 356x278 / 1440 가로 넘침 0, 지도 958x398 (목록 아래), 번호 1-5
 ```
 
 ## 구현 중 발견하고 고친 결함 2건

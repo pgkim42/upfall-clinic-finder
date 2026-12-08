@@ -1,15 +1,15 @@
 # GEO 검증 리포트
 
-- 대상 배포: dpl_HkRaQwqiEGfLtTq5Y3hZAAcwPV4K = 커밋 [이전 SHA 생략] (CI 48057566456 success, 지도 포함)
+- 대상 배포: dpl_9wdcC2Ayq4vd3ZNp9MaCgQcRwRcD = 커밋 [이전 SHA 생략] (CI 48061272456 success)
 
 - BASE_URL: https://upfall-clinic-finder-ebon.vercel.app
-- 실행 시각: 2026-12-08T12:15:17.466Z
+- 실행 시각: 2026-12-08T12:37:04.382Z
 - 요약: 전체 31건, PASS 31건, FAIL 0건
 
 | # | 검사 | 결과 | 상세 |
 | --- | --- | --- | --- |
 | 1 | sitemap.xml 200 | PASS | status 200 |
-| 2 | sitemap <loc> 12개 = 기대 URL 집합 | PASS | loc 12개; 누락 []; 초과 []; 중복 [] |
+| 2 | sitemap <loc> = 기대 URL 집합 (지점 수 + 2) | PASS | loc 12개; 누락 []; 초과 []; 중복 [] |
 | 3 | robots.txt 200 | PASS | status 200 |
 | 4 | robots.txt Allow: / | PASS | Allow: / 줄 확인 |
 | 5 | robots.txt Sitemap 줄 | PASS | Sitemap: https://upfall-clinic-finder-ebon.vercel.app/sitemap.xml |

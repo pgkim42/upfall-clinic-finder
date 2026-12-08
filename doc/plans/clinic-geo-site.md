@@ -249,10 +249,10 @@ Your next move: 계획 승인 후 실행을 요청하면 `/super-run doc/plans/c
   Commit: 승인되지 않음 (T10 첫 커밋에 포함, T10에서 승인 요청)
 
 ## Final verification wave
-- [ ] F1. Plan compliance audit
-- [ ] F2. Code quality review
-- [ ] F3. Real manual QA
-- [ ] F4. Ideal-state fidelity
+- [x] F1. Plan compliance audit
+- [x] F2. Code quality review
+- [x] F3. Real manual QA
+- [x] F4. Ideal-state fidelity
 
 ## Commit strategy
 사용자는 현재 계획 작성까지만 승인했다. 커밋, 저장소 생성/푸시, 배포, 롤백 리허설, 협업자 초대는 각각 T10, T11, T13 시점에 별도 승인을 받는다. 승인되면 eval `commit` 네임스페이스로 커밋하고 Conventional Commits 형식을 따른다. 활성 GitHub 계정은 pgkim42여야 한다.

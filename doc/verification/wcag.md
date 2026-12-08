@@ -2,14 +2,16 @@
 
 ## 범위
 
-- 대상 화면: `/` (첫 화면), `/` 의 결과 상태(검색 뒤), `/clinics`, `/clinics/c01`.
+- 대상 화면: `/` (첫 화면), `/` 의 결과 상태(검색 뒤, 지도 포함), `/clinics`, `/clinics/c01`(지도 포함).
 - 폭: 390 (모바일), 1440 (데스크톱), 320 (리플로 검사).
 - 근거 자료는 이미 만들어진 것만 쓴다. 이 문서를 쓰는 동안 테스트, 빌드, 서버를 새로 돌리지 않았다.
-  - `doc/verification/e2e-local.txt`: Playwright 80건 중 76 통과, 4 건너뜀. 커밋 [이전 SHA 생략]와 작업 트리 기준.
+  - `doc/verification/e2e-local.txt`: Playwright 86건 중 82 통과, 4 건너뜀(2026-12-08 21:35 KST 실행, 작업 트리 기준). 지도 검사 `map.spec.ts` 3건이 포함된다.
   - `tests/e2e/*.spec.ts`: 아래 표에서 `파일:줄 테스트 제목` 으로 인용한다.
   - `doc/verification/computed-contrast.txt`: 실제로 빌드한 페이지에서 읽은 계산된 색과 대비.
+  - `doc/verification/map.md`: 지도의 포커스 링, 확대 축소 버튼 크기, 출처 링크 밑줄의 실측 기록(일회성 측정이며 e2e 테스트가 아니다).
+  - `doc/verification/f3-manual-qa.md`: 키보드 Tab 흐름의 일회성 측정.
   - `DESIGN.md` 2.2: `node scripts/design-tokens/contrast.mjs doc/design/mockups/mockup.css scripts/design-tokens/pairs.json` 출력, 51개 조합, 미달 0.
-- 건너뛴 4건은 프로젝트 범위 때문이다. 모바일 프로젝트의 `320px 폭` 2건(데스크톱 프로젝트에서 한 번만 실행), 모바일의 `링크 복사 성공`(데스크톱에서 통과), 데스크톱의 `모바일 390: ... 44x44 이상이다`(모바일에서 통과). 4건 모두 다른 프로젝트에서 통과했다.
+- `e2e-local.txt` 의 건너뜀 4건은 프로젝트 범위 때문이다. 모바일 프로젝트의 `320px 폭` 2건(데스크톱 프로젝트에서 한 번만 실행), 모바일의 `링크 복사 성공`(데스크톱에서 통과), 데스크톱의 `모바일 390: ... 44x44 이상이다`(모바일에서 통과). 4건 모두 다른 프로젝트에서 통과했다.
 - 결과 표기: PASS는 자동 검사 또는 계산값이 있는 경우, UNVERIFIED는 자동 검사가 없거나 검사 범위 밖인 경우, N/A는 해당 기능이 없는 경우다. 같은 기준이라도 검사 범위가 일부뿐이면 행을 나눴다.
 - 이 표의 PASS는 자동 검사 범위에 한정된다. 스크린 리더로 읽어 본 결과가 아니다.
 
@@ -21,7 +23,12 @@
 | 1.4.11 비텍스트 대비 | 컨트롤 테두리, 아이콘, 포커스 링 3:1 이상 | PASS | 계산값: 컨트롤 테두리 rgb(111, 119, 122) on 흰색 4.57(`computed-contrast.txt`). 토큰 표 비텍스트 23개 조합 최소 3.77(눌린 보조 버튼 위 테두리), 포커스 링 12.43 이상, 아이콘 최소 4.86. 빌드 페이지에서 직접 계산한 값은 컨트롤 테두리 하나이고 나머지는 `contrast.mjs` 가 mockup.css 토큰으로 계산한 값이다 |
 | 2.4.7 포커스 표시 (홈 폼 컨트롤) | 키보드 포커스가 보여야 함 | PASS | `design.spec.ts:94 폼을 Tab 으로 순회할 때 모든 포커스 요소에 2px 이상의 윤곽선이 있고 가려지지 않는다`. 모바일 390과 데스크톱 1440 모두 통과. 포커스된 요소(또는 알약 면, select를 감싼 `.pill-select`)의 `outline-style` 이 none이 아니고 `outline-width` 2px 이상이며, 방문한 요소에 `select#radius`, `select#specialty` 가 포함됨 |
 | 2.4.7 포커스 표시 (폼 밖) | 위와 같음 | UNVERIFIED | 결과 카드의 상세 보기 링크, 헤더와 푸터 링크, 브레드크럼, `/clinics` 와 `/clinics/c01` 의 링크는 윤곽선을 측정한 테스트가 없다. 전역 규칙 `:focus-visible { outline: var(--focus-ring) }` 가 `src/app/globals.css:184` 에 있으나 측정값은 없다 |
-| 2.4.11 포커스가 가려지지 않음 | 포커스 요소가 고정 요소에 가려지지 않음 | PASS | `design.spec.ts:94` 같은 테스트가 포커스 요소 중심점의 `document.elementFromPoint` 가 그 요소(또는 자손)인지 검사한다(`reachable`). 홈 폼 컨트롤 범위, 중심점 한 점 기준. `src/app/globals.css` 에서 `position: sticky`, `position: fixed` 를 grep했을 때 일치 0건. 폼 밖 요소는 측정하지 않았다 |
+| 2.4.7 포커스 표시 (지도) | 지도 컨테이너의 키보드 포커스가 보여야 함 | PASS | Leaflet 이 컨테이너를 포커스 가능하게 만든다. 캔버스가 `overflow: hidden` 이라 바깥 링이 잘려서 안쪽 링으로 바꿨다(`src/app/globals.css` 의 `.clinic-map__canvas .leaflet-container:focus-visible`: `outline: var(--focus-ring); outline-offset: -3px`). 실측 계산된 스타일: solid 3px, offset -3px, 스크린샷으로 링이 보임(`doc/verification/map.md`). 자동 테스트가 아니라 일회성 측정이다 |
+| 1.4.1 색만으로 구분하지 않음 (지도 출처 링크) | 링크가 색만으로 구분되지 않음 | PASS | 지도 출처 표기의 링크는 밑줄이 있다. 실측 `textDecorationLine=underline`(`doc/verification/map.md`, `src/app/globals.css` 의 `.leaflet-control-attribution a`). 일회성 측정이다 |
+| 2.5.8 대상 크기(최소) (지도 확대 축소 버튼) | 24x24 이상(AA), 디자인은 44x44 | PASS | 두 버튼이 44x44px 로 실측되었다(`doc/verification/map.md`, CSS `2.75rem`). 제목은 `확대`, `축소`. 지도 팝업 링크와 출처 링크, 닫기 버튼 크기는 재지 않았다 |
+| 2.1.1 키보드 (지도 내용) | 모든 기능을 키보드로 조작 | PASS | 지도의 모든 정보는 목록(결과)과 본문(상세)에 같은 내용으로 있고 같은 상세 링크가 목록에 있다. 컨테이너에 `role="region"` 과 이름이 있다(`map.spec.ts:9` 의 `getByRole('region', { name: /^지도: .* 주변 검색 결과 \d+곳$/ })`, 상세는 `map.spec.ts:26`). 마커는 키보드로 포커스되지 않는 SVG 경로라서 마커와 팝업 링크는 마우스나 터치로만 열린다. 이 한계는 목록 등가 정보로 수용했다(`DESIGN.md` 3절 ClinicMap). 키보드 흐름: 검색 뒤 첫 "상세 보기" 까지 Tab 2회, 그 사이 지도 정지 0회(`doc/verification/f3-manual-qa.md`, 390과 1440 모두). 지도는 목록 뒤에 있다. 키보드로 지도를 눌러 이동하거나 확대하는 동작은 측정하지 않았다 |
+| 1.4.11 비텍스트 대비 (지도 마커, 반경 원) | 마커와 선이 인접 색과 3:1 이상 | UNVERIFIED | 마커 채움 `accent` 와 흰 외곽선, 기준점 `ink-900`, 점선 반경 원이 OSM 타일 이미지 위에서 3:1 을 넘는지 재지 않았다. 타일은 빨강, 분홍 도로와 초록, 갈색 면을 포함하는 제3자 이미지다(`DESIGN.md` 6절). 번호와 목록이 같은 정보를 글자로 주므로 지도는 보조다 |
+| 2.4.11 포커스가 가려지지 않음 | 포커스 요소가 고정 요소에 가려지지 않음 | PASS | `design.spec.ts:94` 같은 테스트가 포커스 요소 중심점의 `document.elementFromPoint` 가 그 요소(또는 자손)인지 검사한다(`reachable`). 홈 폼 컨트롤 범위, 중심점 한 점 기준. 가릴 수 있는 고정 요소가 없다: `src` 전체에서 `position: sticky` grep 일치 0건, `position: fixed` 도 0건이다(지도 배치가 두 열 고정 안에서 목록 아래로 바뀌며 사라짐, `DESIGN.md` G8). 폼 밖 요소와 지도는 중심점 검사를 하지 않았다 |
 | 2.5.8 대상 크기(최소) + 디자인 기준 44px (폼과 결과 링크) | 24x24 이상(AA), 디자인은 44x44 | PASS | `design.spec.ts:38 모바일 390: 보이는 입력 알약, select, 버튼, 결과 링크가 44x44 이상이다`. `mobile-390` 프로젝트 통과. `label.pill`, `.pill-select`, `select`, 보이는 `button`, 결과 목록의 링크 전부 너비와 높이가 44 이상(대상 10개 초과). 이 검사에서 select가 42px로 측정되어 고쳤다(아래 발견과 수정). 데스크톱에서는 이 테스트를 건너뜀 |
 | 2.5.8 대상 크기(최소) (그 밖의 링크) | 위와 같음 | UNVERIFIED | 헤더 내비게이션, 브레드크럼, 상세 페이지의 링크 목록, 푸터 링크는 크기를 재지 않았다. 문장 속 링크는 WCAG 예외 대상이다 |
 | 2.1.1 키보드 | 모든 기능을 키보드로 조작 | PASS | `a11y-keyboard.spec.ts:26 키보드만으로 서울역 5km 검색 후 첫 상세 링크까지 이동한다`. 두 프로젝트 모두 통과. Tab으로 기준점 라디오에 도달, 방향키로 서울역 선택, 반경 select 값 5 선택, Enter로 검색, 결과 요약 제목에 포커스, Tab으로 첫 상세 보기 링크, Enter로 `/clinics/cNN` 이동. 검색 흐름 범위이며 `/clinics` 와 상세 페이지의 다른 링크는 검사하지 않았다 |
@@ -32,7 +39,7 @@
 | 1.4.1 색만으로 구분하지 않음 | 색 외 수단으로도 정보 전달 | UNVERIFIED | 자동 검사는 없다. 스크린샷을 눈으로 보면 운영 여부와 주차 가능 여부가 색 외에 아이콘(체크, 빼기)과 글자("운영", "휴무", "가능", "불가")로 함께 나온다. `DESIGN.md` 2.2 에도 같은 설계가 적혀 있다. 시각 관찰이므로 PASS로 올리지 않았다 |
 | 1.3.1 정보와 관계 / 3.3.2 라벨 | 폼 컨트롤에 접근 가능한 이름과 그룹 | PASS | `a11y-keyboard.spec.ts:17 폼 컨트롤이 접근 가능한 이름으로 찾아진다`. 두 프로젝트 통과. `getByLabel('반경')`, `'진료과'`, `'토요일 운영'` 각 1개, `role=search` 이름 `지점 검색`, `role=group` 이름 `기준 위치`가 보임. 같은 파일의 키보드 테스트에서 라디오가 `강남 기준점`, `서울역 기준점` 이름으로 찾아짐 |
 | 4.1.3 상태 메시지 (위치 거절, 링크 복사) | 포커스 이동 없이 상태를 알림 | PASS | `fallback.spec.ts:24 S7: 위치 거절 시 안내가 나오고 포커스가 첫 기준점 라디오로 간다`(안내 요소의 `role` 이 `alert` 임을 확인, 28번째 줄 부근). `share.spec.ts:64 링크 복사 성공: 상태 문구가 나오고 클립보드에 공유 주소가 들어간다`(데스크톱 통과, `getByRole('status')` 로 `링크를 복사했습니다` 확인). 스크린 리더 낭독은 확인하지 않았다 |
-| 4.1.3 상태 메시지 (결과 요약, 로딩, 오류) | 위와 같음 | UNVERIFIED | 소스에는 `aria-live="polite"`(`src/components/search/SearchResults.tsx:111`), 로딩 `role="status"`(같은 파일 80, 87줄), 오류 `role="alert"`(175, 204줄)가 있다. `error.spec.ts` 는 `data-state`, `aria-busy` 를 보지만 live region 속성과 role 은 확인하지 않는다. 결과 도착 시 포커스가 요약 제목으로 가는 것은 확인됨(`a11y-keyboard.spec.ts:26`) |
+| 4.1.3 상태 메시지 (결과 요약, 로딩, 오류) | 위와 같음 | UNVERIFIED | 소스에는 `aria-live="polite"`(`src/components/search/SearchResults.tsx:135`), 위치 확인 중과 검색 로딩 `role="status"`(같은 파일 104, 111줄), 결과 없음 `role="status"`(164줄), 입력 오류와 오류 `role="alert"`(208, 237줄)가 있다. `error.spec.ts` 는 `data-state`, `aria-busy` 를 보지만 live region 속성과 role 은 확인하지 않는다. 결과 도착 시 포커스가 요약 제목으로 가는 것은 확인됨(`a11y-keyboard.spec.ts:26`) |
 | 2.5.7 드래그 동작 | 드래그에 단일 포인터 대안 | N/A | 드래그로 하는 기능이 없다(클릭, 선택, 체크박스뿐) |
 | 3.3.8 접근 가능한 인증 | 인증에 인지 테스트 요구 금지 | N/A | 로그인과 인증 단계가 없다 |
 | 3.2.6 일관된 도움말 | 도움말 수단이 있으면 같은 위치 | N/A | 채팅, 연락처, 문의 같은 도움말 수단이 사이트에 없다 |
@@ -46,4 +53,4 @@
 
 ## 남은 UNVERIFIED 요약
 
-2.4.7(폼 밖), 2.5.8(그 밖의 링크), 2.1.2, 1.4.10(결과, `/clinics`), 1.4.12, 1.4.1, 4.1.3(결과 요약, 로딩, 오류). FAIL로 확인된 항목은 없다.
+2.4.7(폼 밖), 2.5.8(그 밖의 링크), 2.1.2, 1.4.10(결과, `/clinics`), 1.4.12, 1.4.1, 4.1.3(결과 요약, 로딩, 오류), 1.4.11(지도 마커와 반경 원의 타일 위 대비). FAIL로 확인된 항목은 없다. 지도 행의 PASS 세 건(2.4.7, 1.4.1, 2.5.8)은 `doc/verification/map.md` 에 적힌 일회성 실측에 근거하며 e2e 테스트가 지키지 않는다.

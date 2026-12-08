@@ -1,5 +1,10 @@
+# pnpm vitest run tests/unit (2026-12-08 21:42 KST, 커밋 [이전 SHA 생략] 작업 트리)
+
  RUN  v5.1.2 /Users/pgkim/projects/upfall_candidate_assignment
- Test Files  3 passed (3)
-      Tests  34 passed (34)
-   Start at  19:27:24
-   Duration  101ms (import 78%, transform 11%, tests 6%, worker 4%)
+
+
+ Test Files  4 passed (4)
+      Tests  66 passed (66)
+   Start at  21:42:06
+   Duration  107ms (import 77%, transform 12%, tests 7%, worker 4%)
+
