@@ -83,11 +83,9 @@
   --space-16: 4rem;
 
   /* 반경: 알약 999 / 컴포저와 카드 12 / 버튼과 알림 8 / 태그와 배지 4 */
-  --radius-pill: 62.5rem;
-  --radius-panel: 0.75rem;
-  --radius-card: 0.75rem;
-  --radius-button: 0.5rem;
-  --radius-tag: 0.25rem;
+  --radius-card: 0.375rem;
+  --radius-button: 0.25rem;
+  --radius-tag: 0.125rem;
 
   /* 크기 */
   --touch-min: 2.75rem;
@@ -373,7 +371,7 @@ a:hover {
   padding: var(--space-4);
   background: var(--bg-surface);
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-card);
 }
 
 /* DOM 순서: 기준 위치 → 필터 → 검색 버튼 (읽기, 키보드 순서가 "고르고 나서 검색").
@@ -476,7 +474,7 @@ a:hover {
   padding: 0 var(--space-4);
   background: var(--bg-surface);
   border: 1px solid var(--border-control);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-button);
   color: var(--text);
   font-weight: 700;
   white-space: nowrap;
@@ -538,7 +536,7 @@ a:hover {
   padding-left: var(--space-4);
   background: var(--bg-surface);
   border: 1px solid var(--border-control);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-button);
   font-weight: 700;
 }
 
@@ -565,7 +563,7 @@ a:hover {
   padding: 0 calc(var(--space-4) + var(--icon) + var(--space-1)) 0 0;
   background: transparent;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-button);
   color: var(--text);
   font: inherit;
   cursor: pointer;
@@ -984,7 +982,7 @@ a:hover {
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-panel);
+  border-radius: var(--radius-card);
   background: var(--tint-4);
 }
 
@@ -1189,12 +1187,7 @@ a:hover {
 }
 
 .prompt__icon {
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: var(--space-2);
-  background: var(--color-mint-100);
   color: var(--positive);
-  border-radius: 50%;
 }
 
 .prompt__body {

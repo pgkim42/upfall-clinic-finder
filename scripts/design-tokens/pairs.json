@@ -317,7 +317,7 @@
  {
   "role": "안내 아이콘",
   "fg": "--positive",
-  "bg": "--color-mint-100",
+  "bg": "--tint-4",
   "min": 3,
   "use": "첫 화면 안내 패널 위치 아이콘"
  },

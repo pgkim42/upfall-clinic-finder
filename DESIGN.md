@@ -32,14 +32,14 @@
 
 | 가져온 것 | 출처 | 이 문서에서의 자리 |
 |---|---|---|
-| 검색이 첫 화면의 전부인 앱 셸 구성, 큰 컴포저 하나 | Perplexity `composer` | 검색 히어로의 `.composer` (반경 12px) |
+| 검색이 첫 화면의 전부인 앱 셸 구성, 큰 컴포저 하나 | Perplexity `composer` | 검색 히어로의 `.composer` (반경 6px, G10) |
 | 검정 대신 깊은 청록 남색 잉크 #0B2833 | Perplexity `ink` | 모든 글자색 |
 | 청록 #016A71 과 청록 틴트 #DBEAEA 를 배지와 켜진 필터에만 | Perplexity `accent`, `accent-tint`, `badge-new` | 진료과 배지, 켜진 알약, 체크된 상자, 링크 |
 | 머리선과 옅은 면을 잉크 계열 옅은 회색 층으로(불투명 hex 로 고정) | Perplexity `hairline` 계열, 토큰 연구 gray-5, gray-10, gray-20 | `--tint-4`, `--tint-8`, `--line`, `--line-strong` |
 | 알약 모양 필터와 켜진 필터의 옅은 면 | Perplexity `filter-pill`, `filter-pill-active` | `.pill`, `.pill-select` |
 | 근흰 바탕 #FBFBFB 위에 흰 면 | Perplexity `canvas`, `surface` | `--color-canvas`, `--color-white` |
 | 실행 버튼의 어두운 면 | Perplexity `button-primary`(흑연) | 가져오지 않음. 검색 버튼은 청록 #016A71 면(2026-12-08 결정, 아래 결정 참고) |
-| 비교 목록 카드: 머리선 구분, 거의 정사각, 그림자 없음 | NerdWallet `product-card`, `comparison-row` | `.result` 카드 (반경 12px) |
+| 비교 목록 카드: 머리선 구분, 거의 정사각, 그림자 없음 | NerdWallet `product-card`, `comparison-row` | `.result` 카드 (반경 6px, G10) |
 | 민트 층 mint-50, mint-100, mint-200 을 긍정과 안내 면으로 | NerdWallet `mint-*`, `section-panel-mint` | 히어로와 밴드, 안내 알림, 가상 기관 배지 |
 | 진한 초록 #008254 계열을 보조 신뢰색으로 | NerdWallet `primary`, `primary-deep` | "토요일 운영", "주차 가능" 같은 가능 상태 글자와 아이콘 |
 | 라벨과 값을 한 쌍씩 놓는 사양 칸 | NerdWallet `spec-cell` | `.spec`, `.clinic-facts` |
@@ -53,7 +53,7 @@
 | NerdWallet 의 대문자 버튼 라벨과 라임 계열(`lime-*`) | 한글에 대문자가 없고, 라임은 의료 정보에 장식과 홍보 느낌을 준다 |
 | NerdWallet 의 초록 그라데이션 히어로 밴드와 Perplexity 의 청록 방사 글로우 | 그라데이션 히어로는 금지 패턴. 대신 평평한 민트 옅은 면 한 장 |
 | NerdWallet 의 초록 실행 버튼, Perplexity 의 흑연 #252525 | 실행 버튼은 청록으로 정했다(아래 결정). 초록은 상태 전용으로 남긴다 |
-| NerdWallet 의 2px 버튼 모서리 | 터치 화면에서 버튼 경계가 한눈에 보이도록 컨트롤 8px. 카드 12px 는 KRDS 10px, Perplexity 12px 와 맞춘다 |
+| NerdWallet 의 2px 버튼 모서리, Perplexity 의 알약 필터 | 2026-12-08 저녁 재검토(G10)에서 큰 모서리와 알약 모양이 기본 템플릿(AI 생성) 인상을 준다고 보고 반경을 줄였다. 카드 6px, 컨트롤 4px, 태그 2px. 2px 까지 내리면 1차 시안처럼 차가워져 컨트롤은 4px 에서 멈춘다 |
 | Perplexity 의 32px 컨트롤과 12px 글자, 왼쪽 280px 레일, 흐림 효과 상단 바 | 터치 대상 44px 바닥 기준, 본문 16px 바닥 기준, 화면이 두 개뿐이라 레일이 없고 글래스 금지 |
 | 두 참조의 그림자(NerdWallet 단계 3, Perplexity 단계 1) | 그림자 없이 머리선과 면으로만 깊이를 낸다 |
 | Perplexity ink-subtle #839297 | 호버 면 위에서 대비가 3:1 에 못 미친다(2.98). 토큰 연구 gray-50 #6F777A 로 어둡게 잡아 `ink-500` 으로 쓴다(흰 면 4.57, 연한 면 4.24 이상) |
@@ -79,7 +79,7 @@ taste-skill 과 craft-floor 에서 의도적으로 따르지 않은 것:
 
 **색과 글꼴 조회.** 실행 명령: `python3 -B "$FRONTEND_DIR/references/ui-ux-db/scripts/search.py" "healthcare clinic finder" --design-system -p "Upfall Clinic Finder"` (1차에서 한 번 실행, 파일 생성 없음). "Accessible & Ethical" 스타일(16px 이상, 키보드 이동, 포커스 상태, 44x44 터치 대상)은 그대로 채택한다. 조회가 준 primary #0891B2 는 흰 글자와 3.68:1 이라 쓰지 않고 이번에는 Perplexity 의 청록 #016A71 을 쓴다(흰 위 6.36:1). Google Fonts 추천은 웹폰트 금지라 채택하지 않는다.
 
-**하지 않은 조사 레인.** Lazyweb 과 StyleGallery 는 외부 네트워크 조회를 배정받지 않아 하지 않았다. 이미지 시안 생성은 과제 지침이 금지한다. WCAG 2.2 원문은 열지 않았고 `SKILL.md` 에 적힌 기준 값(본문 4.5:1, 비텍스트 3:1, 포커스 2.4.7과 2.4.11, 대상 크기 2.5.8, 320px 재배치 1.4.10)을 썼다.
+**하지 않은 조사 레인.** Lazyweb 과 StyleGallery 는 외부 네트워크 조회를 배정받지 않아 하지 않았다. 이미지 생성 모델로 시안을 만들지는 않았다(과제가 금지한 것은 아니며, 렌더한 HTML 시안으로 대신하기로 한 자체 선택이다). WCAG 2.2 원문은 열지 않았고 `SKILL.md` 에 적힌 기준 값(본문 4.5:1, 비텍스트 3:1, 포커스 2.4.7과 2.4.11, 대상 크기 2.5.8, 320px 재배치 1.4.10)을 썼다.
 
 ## 1. 방향
 
@@ -93,7 +93,7 @@ taste-skill 과 craft-floor 에서 의도적으로 따르지 않은 것:
 2. 깊이는 "배경색 층 + 머리선" 하나로 고정한다. 그림자, 글래스, 그라데이션, 블러를 쓰지 않는다. 카드와 알림에 한쪽만 색칠한 테두리나 강조 줄을 쓰지 않는다. 구분은 면의 색과 1px 머리선이다.
 3. 색 역할 셋. 잉크(글자), 청록(실행 버튼, 진료과 배지, 켜진 필터, 링크, 체크된 상자), 초록 계열(가능 상태와 안내 면). 오류만 빨강 계열이다. 휴무와 불가는 오류가 아니므로 중립 잉크다.
 4. 라이트 단일 테마. 다크 테마는 과제 범위에서 만들지 않는다. [결정, 지원자 승인 대상]
-5. 모서리는 알약(필터와 선택), 카드와 컴포저 12px, 컨트롤(버튼, 알림) 8px, 태그와 배지 4px 의 넷이다. 선택하는 것이 가장 둥글다.
+5. 모서리는 카드와 컴포저 6px, 컨트롤(버튼, 선택 알약, select, 알림) 4px, 태그와 배지 2px 의 셋이다. 바깥 그릇이 가장 둥글고 안쪽으로 갈수록 각진다. 알약(완전히 둥근) 모양은 쓰지 않는다(G10).
 6. 지점명은 제목(글자)이고 링크는 카드의 "상세 보기" 하나다. 같은 목적지로 가는 링크를 한 카드에 두 번 두지 않는다. 상세 화면의 관련 링크에서는 지점명에만 밑줄을 긋고 거리와 진료과 보조 문구에는 긋지 않는다.
 7. 금지: 홍보형 랜딩, 글래스, 그라데이션 히어로, 장식용 배지, 통계 타일, 후기와 평점, 이모지 아이콘, 3열 동일 카드 반복.
 8. 모든 화면 맨 위에 가상 기관 안내(DemoNotice)를 둔다.
@@ -118,7 +118,7 @@ taste-skill 과 craft-floor 에서 의도적으로 따르지 않은 것:
 | `--color-accent-900` | #01363A | 실행 버튼 눌림 (연구 teal-80) |
 | `--color-accent-tint` | #DBEAEA | 진료과 배지 바탕, 켜진 알약 바탕, 텍스트 선택 바탕 (Perplexity accent-tint) |
 | `--color-mint-50` | #EFFCF8 | 히어로와 페이지 머리 밴드, 안내 알림 바탕 (NerdWallet mint-50) |
-| `--color-mint-100` | #E3FAF2 | 가상 기관 배지 바탕, 안내 패널 아이콘 바탕 |
+| `--color-mint-100` | #E3FAF2 | 가상 기관 배지 바탕 |
 | `--color-mint-200` | #B7ECDA | 민트 면의 머리선과 안내 알림 테두리 |
 | `--color-green-700` | #008254 | 가능 상태 아이콘 (NerdWallet primary) |
 | `--color-green-800` | #006642 | 가능 상태 글자, 민트 면 위 글자 (NerdWallet primary-deep) |
@@ -209,7 +209,7 @@ node scripts/design-tokens/contrast.mjs doc/design/mockups/mockup.css scripts/de
 | 불가 아이콘 | `text-secondary` #475D65 | `tint-4` #F3F7F8 | 6.44 | 호버 알약 안 화살표 |
 | DemoNotice 아이콘 | `text-secondary` #475D65 | `tint-8` #E6EAEB | 5.74 | DemoNotice 정보 아이콘 |
 | 안내 아이콘 | `positive` #006642 | `bg-hero` #EFFCF8 | 6.70 | 안내 알림 아이콘 |
-| 안내 아이콘 | `positive` #006642 | `color-mint-100` #E3FAF2 | 6.45 | 첫 화면 안내 패널 위치 아이콘 |
+| 안내 아이콘 | `positive` #006642 | `tint-4` #F3F7F8 | 6.54 | 첫 화면 안내 패널 위치 아이콘 (G10 에서 원형 타일을 없애 패널 면 위에 바로 놓임) |
 | 오류 아이콘과 테두리 | `color-error-700` #A23544 | `color-error-50` #FBEDEF | 5.90 | 오류 알림 아이콘과 테두리 |
 | 실행 버튼 경계 | `action` #016A71 | `bg-surface` #FFFFFF | 6.36 | 흰 컴포저와 카드 위 검색 버튼 |
 | 실행 버튼 경계 | `action` #016A71 | `color-error-50` #FBEDEF | 5.59 | 오류 알림 안 다시 시도 버튼 |
@@ -261,13 +261,13 @@ node scripts/design-tokens/contrast.mjs doc/design/mockups/mockup.css scripts/de
 
 | 토큰 | 값 | 용도 |
 |---|---|---|
-| `--radius-pill` | 62.5rem | 알약 선택, 알약 select |
-| `--radius-panel` | 12px | 검색 컴포저 하나 |
-| `--radius-card` | 12px | 결과 카드, 첫 화면 안내 패널 |
-| `--radius-button` | 8px | 컨트롤: 버튼, 건너뛰기 링크, 알림 (select 알약과 입력은 알약 모양) |
-| `--radius-tag` | 4px | 태그와 배지, 체크박스 상자, 로딩 자리표시 (새로 둔 토큰: 4px 를 담는 기존 이름이 없어 추가) |
+| `--radius-card` | 6px | 결과 카드, 지점 카드, 검색 컴포저, 첫 화면 안내 패널, 지도 틀 |
+| `--radius-button` | 4px | 컨트롤: 버튼, 건너뛰기 링크, 알림, 기준 위치 선택(`.pill`), select(`.pill-select`) |
+| `--radius-tag` | 2px | 태그와 배지, 체크박스 상자, 로딩 자리표시 |
 
-원형은 결과 순번 원과 안내 패널 아이콘 둘뿐이다. 반경 규칙(KRDS 카드 10px, Perplexity 카드 12px, NerdWallet 카드 8px 를 참고, 2026-12-08 결정): 선택하는 것은 알약, 카드와 컴포저는 12, 누르는 버튼과 알림은 8, 태그는 4.
+`--radius-pill`(62.5rem)과 `--radius-panel`(12px)은 G10 에서 없앴다. 알약 모양을 쓰지 않게 되었고, 컴포저 반경이 카드와 같아져 이름 하나로 합쳤다. 클래스 이름 `.pill` 과 `.pill-select` 는 마크업과 테스트가 쓰고 있어 그대로 둔다(모양이 아니라 역할 이름).
+
+원형은 결과 순번 원 하나뿐이다. 지도 번호 마커와 같은 모양이라 둘을 맞춰 남긴다. 첫 화면 안내 패널 아이콘의 민트 원형 타일은 G10 에서 없앴다(아이콘 하나만, 색은 `positive`). 반경 규칙(2026-12-08 저녁 G10 개정, 지원자 승인 대기): 카드와 컴포저 6, 컨트롤 4, 태그 2.
 
 깊이: 배경색 층(`canvas` 페이지, `white` 카드, 민트 면)과 1px 머리선. 그림자는 쓰지 않는다.
 
@@ -330,10 +330,10 @@ node scripts/design-tokens/contrast.mjs doc/design/mockups/mockup.css scripts/de
 ### SearchComposer (`.composer`)
 
 - 구조: `<form role="search" aria-label="지점 검색">` 안에 순서대로 (1) fieldset `기준 위치`(보이는 legend)의 라디오 알약 4개: 강남 기준점, 서울역 기준점, 홍대 기준점, 현재 위치 사용(위치 SVG 아이콘 포함); (2) 검색 버튼; (3) 알약 줄(`role="group" aria-label="검색 조건"`): select 알약 `반경`(1km, 3km, 5km, 10km, 기본 3km), select 알약 `진료과`(전체, 내과, 치과, 피부과), 체크박스 알약 `토요일 운영`. 알약마다 보이는 라벨이나 글자가 있어 숨은 legend 는 쓰지 않는다. 기준 위치 아래 도움말(`aria-describedby`)은 "현재 위치를 쓰면 검색할 때 브라우저가 위치 권한을 물어봅니다." 이고 위치 거절 상태에서는 거절 알림이 대신한다.
-- 모양: 흰 면, `line-strong` 1px 테두리, 반경 12px, 안쪽 16px(768px 이상 24px). 첫 줄은 데스크톱에서 알약(왼쪽)과 검색 버튼(오른쪽, 아래 정렬), 모바일에서 알약 아래 버튼 전체 폭. 필터 줄은 머리선으로 구분되고 모바일에서 줄바꿈된다. 알약 사이 8px.
+- 모양: 흰 면, `line-strong` 1px 테두리, 반경 6px(`--radius-card`), 안쪽 16px(768px 이상 24px). 첫 줄은 데스크톱에서 알약(왼쪽)과 검색 버튼(오른쪽, 아래 정렬), 모바일에서 알약 아래 버튼 전체 폭. 필터 줄은 머리선으로 구분되고 모바일에서 줄바꿈된다. 알약 사이 8px.
 - 기본 선택: 강남 기준점, 3km, 전체, 토요일 해제.
 
-**라디오 알약과 체크박스 알약** (`.pill`): 실제 `<input>` 이 알약 전체를 투명하게 덮고 있어 키보드와 스크린 리더가 그대로 동작한다. 알약 면은 44px 높이, 흰 바탕, `ink-500` 1px 테두리, 글자 700.
+**라디오 알약과 체크박스 알약** (`.pill`): 실제 `<input>` 이 알약 전체를 투명하게 덮고 있어 키보드와 스크린 리더가 그대로 동작한다. 알약 면은 44px 높이, 흰 바탕, `ink-500` 1px 테두리, 글자 700. 모서리는 `--radius-button` 4px 이다(G10 전에는 완전히 둥근 알약). 이 문서의 "알약"은 모양이 아니라 이 선택 컨트롤의 이름이다. select 묶음(`.pill-select`)에는 `data-detect-ignore="nested-cards"` 를 단다. 4px 가 되면서 frontend detect 의 nested-cards 규칙이 이 묶음을 컴포저 안의 카드로 본다. 실제로는 라벨, select, 화살표 SVG 를 감싼 폼 컨트롤 하나이고, 규칙의 입력 상자 예외가 라벨과 SVG 가 함께 있는 묶음을 다루지 못해 생긴 오탐이다(G10).
 
 | 상태 | 모양 |
 |---|---|
@@ -373,7 +373,7 @@ node scripts/design-tokens/contrast.mjs doc/design/mockups/mockup.css scripts/de
 ### ResultCard (`.result`)
 
 - 구조(`<ol>` 의 `<li>` 안 `<article>`)와 정보 순서: (1) 순번, (2) 지점명(h3, 글자), (3) 진료과 배지, (4) 거리, (5) 사양 줄 셋: 평일 시간, 토요일, 주차, (6) `상세 보기` 링크(숨김 글자로 지점명을 덧붙임).
-- 모양: 흰 카드, `line-strong` 1px 테두리, 반경 12px, 안쪽 16px(768px 이상 24px), 그림자 없음. 순번은 `tint-8` 원 안 700 숫자. 거리는 28px 700 `ink-900` 과 "기준점에서" 14px `ink-700`. 진료과는 `accent-tint` 배지.
+- 모양: 흰 카드, `line-strong` 1px 테두리, 반경 6px(`--radius-card`), 안쪽 16px(768px 이상 24px), 그림자 없음. 순번은 `tint-8` 원 안 700 숫자. 거리는 28px 700 `ink-900` 과 "기준점에서" 14px `ink-700`. 진료과는 `accent-tint` 배지.
 - 사양 줄(`.specs`, NerdWallet spec 칸): 이름(14px 700 `ink-700`)과 값 한 쌍씩 머리선으로 나뉜다. 390px 은 세 줄 세로, 768px 이상은 세 칸 가로 한 줄에 오른쪽 끝 "상세 보기". 값은 글자와 아이콘이 함께 있다:
 
 | 항목 | 있음 | 없음 |
@@ -392,7 +392,7 @@ node scripts/design-tokens/contrast.mjs doc/design/mockups/mockup.css scripts/de
 
 | 종류 | 모양 | 문구와 행동 | role |
 |---|---|---|---|
-| 첫 화면 안내(`.prompt`) | `tint-4` 면, 민트 원 안 위치 아이콘 | 제목 "기준 위치를 고르고 검색해 보세요", 본문 "기본 조건은 강남 기준점, 반경 3km, 진료과 전체입니다. 조건을 바꾸지 않아도 바로 검색할 수 있습니다." 와 보조 버튼 "전체 지점 보기". 결과 0곳이나 오류가 아니다 | 없음 |
+| 첫 화면 안내(`.prompt`) | `tint-4` 면, 위치 아이콘(`positive`, 타일 없음, G10) | 제목 "기준 위치를 고르고 검색해 보세요", 본문 "기본 조건은 강남 기준점, 반경 3km, 진료과 전체입니다. 조건을 바꾸지 않아도 바로 검색할 수 있습니다." 와 보조 버튼 "전체 지점 보기". 결과 0곳이나 오류가 아니다 | 없음 |
 | 로딩 | 흰 바탕, 스피너. 아래에 글자 없는 자리표시 카드 3장(`aria-hidden`). 자리표시는 결과 카드와 같은 뼈대(제목 줄, 짧은 줄, 사양 칸 셋) | "검색 중입니다..." 와 "{기준 위치}에서 {n}km 이내 지점을 찾고 있습니다." 결과 영역 `aria-busy="true"` | `status` |
 | 결과 없음 | 민트 면(안내), 정보 아이콘 | "조건에 맞는 지점이 없습니다" 와 걸린 조건을 풀어 쓴 문장, 행동: 지금 반경보다 큰 반경으로 넓히기 버튼들(반경 5km로 넓히기, 반경 10km로 넓히기)과 걸려 있는 조건 해제 버튼(진료과 조건 풀기, 토요일 조건 풀기). 이미 최대 반경이면 넓히기 버튼이 없다 | `status` |
 | 위치 권한 거절 | 민트 면(안내), 빨강 아님. 컴포저 안 기준 위치 줄 아래 | "현재 위치를 사용할 수 없습니다" 와 "브라우저에서 위치 권한이 꺼져 있습니다. 기준점 중 하나를 골라 바로 검색할 수 있고, 반경과 진료과 조건은 그대로 남아 있습니다." 와 기준점 3개 검색 버튼(강남, 서울역, 홍대 기준점으로 검색) | `alert` |
@@ -451,7 +451,7 @@ node scripts/design-tokens/contrast.mjs doc/design/mockups/mockup.css scripts/de
 | 결과 | 카드 `<ol>` 바로 아래, 목록과 같은 폭 | 기준점 마커, 반경 원, 결과 지점 마커(번호는 목록 순번과 같고 1부터 5) |
 | 상세 | 본문 열에서 FAQ 뒤. 모바일에서는 관련 링크 카드 위 | 지점 마커 하나. 기준점 마커와 반경 원 없음. 팝업은 지점명을 글자로만 보이고 자기 자신으로 가는 링크를 두지 않는다 |
 
-**크기.** 높이 280px (`17.5rem`, 64rem 미만), 400px (`25rem`, 64rem 이상). 폭은 놓인 열의 전체 폭이다. 틀은 `line-strong` 1px 테두리, 반경 `--radius-panel` 12px, 바탕 `tint-4`, `overflow: hidden`. 마우스 휠 확대는 끈다(`scrollWheelZoom={false}`).
+**크기.** 높이 280px (`17.5rem`, 64rem 미만), 400px (`25rem`, 64rem 이상). 폭은 놓인 열의 전체 폭이다. 틀은 `line-strong` 1px 테두리, 반경 `--radius-card` 6px, 바탕 `tint-4`, `overflow: hidden`. 마우스 휠 확대는 끈다(`scrollWheelZoom={false}`).
 
 **마커와 원.** 모양은 이미지가 아니라 CSS 클래스와 토큰 색이다.
 
@@ -554,5 +554,6 @@ node scripts/design-tokens/contrast.mjs doc/design/mockups/mockup.css scripts/de
 | G7 | 검색 / 390 컴포저 | 모바일에서 검색 버튼이 반경, 진료과, 토요일 필터보다 위에 있어 읽기와 키보드 순서가 "검색 → 필터" | 2.4.3 포커스 순서, 입력 흐름 | 토큰 반영 후 search-initial-390.png | DOM 순서를 기준 위치 → 필터 → 검색 버튼으로 바꾸고 768px 이상에서만 grid-area로 버튼을 오른쪽 위에 배치 | 재렌더 search-initial-390.png(버튼이 필터 아래), search-initial-1440.png(버튼 오른쪽) | closed |
 | G8 | 지도 (결과 / 상세, 390 / 1440) | 지도는 20:30 KST 승인 뒤에 계획 T7(선택 기능)로 추가되었다. 처음에는 1024px 이상에서 목록 오른쪽에 붙는 두 열 고정(sticky) 배치(상세는 240px 지도)였다. 검토 F4 뒤 두 열 배치 때문에 카드가 좁아져 토요일 운영시간이 줄바꿈되는 문제를 고쳐 설계를 바로잡았다. 함께 지도의 Leaflet 기본 모양을 토큰으로 덮어쓰고 포커스 링을 안쪽으로 옮겼다 | 2.6 결과 배치 결정(한 열), 2.5 포커스 링, 2.1 토큰만 사용 | `doc/verification/map.md`, 검토 F4 | 두 열 배치와 sticky 를 걷어내 지도를 모든 폭에서 목록 아래로 옮겼다. 높이는 280px 과 400px, 상세 지도는 FAQ 뒤에 같은 높이로 두었다. 포커스 링은 `outline-offset: -3px`, Leaflet 기본값은 토큰으로 덮어썼다(3절 ClinicMap) | 실측(오케스트레이터): 390 에서 지도 356x278 가로 넘침 0, 1440 에서 지도 958x398 가로 넘침 0, 번호 1부터 5, 포커스 계산된 스타일 solid 3px 와 offset -3px, 확대 축소 버튼 44x44. 스크린샷 `doc/verification/map/` | closed (남은 한계는 6절) |
 | G9 | 검색 상태 문구 | 구현이 시안과 계약에서 달라졌다. (1) 위치 거절 본문이 "아래 기준 위치 중 하나를 선택해 검색하세요. 반경과 진료과 조건은 그대로 남아 있습니다." 이고 거절뿐 아니라 시간 초과와 미지원도 함께 안내한다. (2) 결과 없음 안내의 반경 버튼은 시안의 5km 와 10km 만이 아니라 현재 반경보다 큰 모든 값을 낸다(예: 1km 면 3km, 5km, 10km) (3) 위치 확인 중에도 새 검색을 제출할 수 있다(4절) | 계약과 구현 일치 | 검토 F4, `doc/verification/design-parity.md` 의 위치 거절과 결과 없음 행 | (1) 본문은 구현 문구가 맞다고 보고 3절 표의 문구를 시안 값으로 남긴 채 차이를 기록했다. (2) 4절 규칙(지금 반경보다 큰 반경)이 맞고 시안이 어긋난 쪽이다. (3) 4절 표를 고쳤다 | 위 parity 문서 | accepted (본문 문구는 시안 파일 갱신 없이 구현 값을 정답으로 둠) |
+| G10 | 전체 (390 / 1440) | 모든 선택 컨트롤이 알약(62.5rem), 카드와 컴포저 12px, 컨트롤 8px, 안내 아이콘이 민트 원형 타일 안에 있어 기본 템플릿(AI 생성) 인상 | redesign-skill: 모든 곳에 같은 둥근 모서리, 알약 배지, 제목 위 원형 아이콘 타일(craft-floor F9) | 지원자 지적(2026-12-08 저녁), 기준 캡처 `/tmp/unslop/before/*.png` | `--radius-pill`, `--radius-panel` 삭제, 카드 6 / 컨트롤 4 / 태그 2, 아이콘 타일 삭제 | 같은 상태와 폭의 전후 캡처, E2E 전체, 대비 검사 | 구현 완료, 지원자 승인 대기 |
 
 **지원자 승인 (2026-12-08 20:30 KST):** 3차 시안(Perplexity + NerdWallet, 토큰 연구 반영, 청록 실행 버튼, 반경 12/8/4) 승인. 함께 확정: 라이트 테마만, 결과는 모든 폭에서 한 열, 지점명은 제목 글자이고 링크는 "상세 보기" 하나, 모바일 검색 버튼은 필터 아래.
