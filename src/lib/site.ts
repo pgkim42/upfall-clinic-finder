@@ -1,4 +1,3 @@
-import data from '../../data/clinics.json';
 import { getClinics } from '@/lib/clinics';
 
 export const SITE_NAME = '업폴 데모클리닉 (가상)';
@@ -22,5 +21,3 @@ export function absoluteUrl(path: string): string {
 }
 
 export const DATA_SOURCE: string = getClinics()[0].source;
-
-export const DEMO_NOTICE: string = data.notice;

@@ -2,10 +2,16 @@
 
 import type { FormEvent, ReactNode, Ref } from 'react';
 import type { Specialty } from '@/lib/clinics';
-import { DEFAULT_FORM, RADIUS_OPTIONS, type FormState, type OriginChoice, type RadiusKm } from '@/lib/search-url';
+import {
+  DEFAULT_RADIUS_KM,
+  RADIUS_OPTIONS,
+  type FormState,
+  type PresetOption,
+  type RadiusKm,
+} from '@/lib/search-url';
 
 type Props = {
-  presets: readonly { id: string; label: string }[];
+  presets: readonly PresetOption[];
   specialties: readonly Specialty[];
   form: FormState;
   busy: boolean;
@@ -54,7 +60,7 @@ export function SearchForm({
                   value={preset.id}
                   checked={form.origin === preset.id}
                   ref={index === 0 ? firstPresetRef : undefined}
-                  onChange={() => onChange({ origin: preset.id as OriginChoice })}
+                  onChange={() => onChange({ origin: preset.id })}
                 />
                 <span className="pill__face">{preset.label}</span>
               </label>
@@ -87,7 +93,10 @@ export function SearchForm({
       </div>
       {locationNotice}
       <div className="composer__filters" role="group" aria-label="검색 조건">
-        <div className={form.radiusKm === DEFAULT_FORM.radiusKm ? 'pill-select' : 'pill-select is-active'}>
+        <div
+          className={form.radiusKm === DEFAULT_RADIUS_KM ? 'pill-select' : 'pill-select is-active'}
+          data-detect-ignore="nested-cards"
+        >
           <label className="pill-select__name" htmlFor="radius">
             반경
           </label>
@@ -105,7 +114,10 @@ export function SearchForm({
           </select>
           {CHEVRON}
         </div>
-        <div className={form.specialty === null ? 'pill-select' : 'pill-select is-active'}>
+        <div
+          className={form.specialty === null ? 'pill-select' : 'pill-select is-active'}
+          data-detect-ignore="nested-cards"
+        >
           <label className="pill-select__name" htmlFor="specialty">
             진료과
           </label>

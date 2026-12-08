@@ -1,4 +1,4 @@
-import { DEMO_NOTICE } from '@/lib/site';
+import { getNotice } from '@/lib/clinics';
 
 export function DemoNotice() {
   return (
@@ -8,7 +8,7 @@ export function DemoNotice() {
           <circle cx="12" cy="12" r="10" />
           <path d="M12 11v6M12 7.5v.01" />
         </svg>
-        <p>{DEMO_NOTICE}</p>
+        <p>{getNotice()}</p>
       </div>
     </div>
   );

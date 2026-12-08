@@ -1,16 +1,17 @@
-import type { Clinic, Specialty } from '@/lib/clinics';
+import type { Clinic, Preset, PresetId, Specialty } from '@/lib/clinics';
 import type { ResolvedOrigin, SearchResult } from '@/lib/search';
 import type { SearchQuery } from '@/lib/search-query';
 
 // 서버 페이지와 클라이언트가 함께 쓰는 순수 함수 모음이다.
 // 데이터 파일을 끌어오는 값(import)은 쓰지 않아 클라이언트 번들이 커지지 않는다.
+// 기준 위치 목록은 서버가 데이터에서 읽어 props 로 넘긴다.
 
-export const PRESET_IDS = ['gangnam', 'seoul-station', 'hongdae'] as const;
-export type PresetId = (typeof PRESET_IDS)[number];
+export type PresetOption = Pick<Preset, 'id' | 'label'>;
 export type OriginChoice = PresetId | 'current';
 
 export const RADIUS_OPTIONS = [1, 3, 5, 10] as const;
 export type RadiusKm = (typeof RADIUS_OPTIONS)[number];
+export const DEFAULT_RADIUS_KM: RadiusKm = 3;
 
 export type FormState = {
   origin: OriginChoice;
@@ -19,12 +20,11 @@ export type FormState = {
   saturdayOnly: boolean;
 };
 
-export const DEFAULT_FORM: FormState & { origin: PresetId } = {
-  origin: 'gangnam',
-  radiusKm: 3,
-  specialty: null,
-  saturdayOnly: false,
-};
+// 기본 조건: 데이터의 첫 기준 위치, 기본 반경, 진료과 전체, 토요일 조건 없음.
+// 데이터 스키마가 기준 위치를 하나 이상 요구하므로 presets[0] 은 항상 있다.
+export function defaultForm(presets: readonly PresetOption[]): FormState & { origin: PresetId } {
+  return { origin: presets[0].id, radiusKm: DEFAULT_RADIUS_KM, specialty: null, saturdayOnly: false };
+}
 
 export type ResultDto = {
   id: string;
@@ -92,7 +92,7 @@ export function toSearchDto(
 // 서버가 검증한 검색 조건을 폼 값으로 바꾼다. 좌표 기준은 폼에서 '현재 위치'로 다룬다.
 export function formFromQuery(query: SearchQuery): FormState {
   return {
-    origin: query.origin.type === 'preset' ? (query.origin.preset.id as PresetId) : 'current',
+    origin: query.origin.type === 'preset' ? query.origin.preset.id : 'current',
     radiusKm: query.radiusKm,
     specialty: query.specialty,
     saturdayOnly: query.saturdayOnly,
@@ -135,17 +135,17 @@ export function formToApiParams(
 // 알 수 없는 값은 기본값으로 대체한다.
 export function formFromSearchParams(
   params: URLSearchParams,
+  presets: readonly PresetOption[],
   specialties: readonly Specialty[],
 ): FormState {
+  const fallback = defaultForm(presets);
   const presetParam = params.get('preset');
   const origin: OriginChoice =
     presetParam === 'current' || (presetParam === null && params.get('origin') === 'current')
       ? 'current'
-      : DEFAULT_FORM.origin;
+      : fallback.origin;
   const radius = Number(params.get('radiusKm'));
-  const radiusKm = (RADIUS_OPTIONS as readonly number[]).includes(radius)
-    ? (radius as RadiusKm)
-    : DEFAULT_FORM.radiusKm;
+  const radiusKm = RADIUS_OPTIONS.find((r) => r === radius) ?? fallback.radiusKm;
   const specialty = specialties.find((s) => s === params.get('specialty')) ?? null;
   return { origin, radiusKm, specialty, saturdayOnly: params.get('saturday') === 'true' };
 }

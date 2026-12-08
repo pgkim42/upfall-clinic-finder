@@ -6,16 +6,17 @@ import { ResultCard } from './ResultCard';
 import { ShareLinkButton } from './ShareLinkButton';
 import type { SearchState } from './useClinicSearch';
 import {
-  DEFAULT_FORM,
   RADIUS_OPTIONS,
+  defaultForm,
   formToShareQuery,
   type FormState,
+  type PresetOption,
   type SearchDto,
 } from '@/lib/search-url';
 
 type Props = {
   state: SearchState;
-  presets: readonly { id: string; label: string }[];
+  presets: readonly PresetOption[];
   summaryRef: Ref<HTMLHeadingElement>;
   noticeTitleRef: Ref<HTMLParagraphElement>;
   onSearch: (form: FormState) => void;
@@ -214,7 +215,7 @@ export function SearchResults({ state, presets, summaryRef, noticeTitleRef, onSe
           titleRef={noticeTitleRef}
           testId="invalid-notice"
           actions={
-            <button className="btn btn--primary" type="button" onClick={() => onSearch(DEFAULT_FORM)}>
+            <button className="btn btn--primary" type="button" onClick={() => onSearch(defaultForm(presets))}>
               {state.source === 'link' ? '기본 조건으로 검색' : '기본 조건으로 되돌리기'}
             </button>
           }

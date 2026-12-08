@@ -2,7 +2,8 @@ import type { Clinic } from '@/lib/clinics';
 import { absoluteUrl } from '@/lib/site';
 import { formatHours, parkingLabel, saturdayLabel } from '@/lib/format';
 
-const SPECIALTY_SCHEMA_URLS: Partial<Record<Clinic['specialty'], string>> = {
+// 데이터에 새 진료과가 생겨도 여기 없는 값은 medicalSpecialty 를 생략한다(내과와 같은 처리).
+const SPECIALTY_SCHEMA_URLS: Partial<Record<string, string>> = {
   피부과: 'https://schema.org/Dermatology',
   치과: 'https://schema.org/Dentistry',
 };

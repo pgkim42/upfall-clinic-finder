@@ -1,13 +1,14 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { PresetId } from '@/lib/clinics';
 import {
-  DEFAULT_FORM,
+  defaultForm,
   formToApiParams,
   formToShareQuery,
   type FormState,
   type IssueDto,
-  type PresetId,
+  type PresetOption,
   type SearchDto,
 } from '@/lib/search-url';
 
@@ -57,7 +58,11 @@ function readIssues(body: unknown): IssueDto[] {
   });
 }
 
-export function useClinicSearch(initial: InitialSearch, initialForm: FormState) {
+export function useClinicSearch(
+  initial: InitialSearch,
+  initialForm: FormState,
+  presets: readonly PresetOption[],
+) {
   const [form, setForm] = useState<FormState>(initialForm);
   const [state, setState] = useState<SearchState>(() => initialState(initial, initialForm));
 
@@ -65,7 +70,7 @@ export function useClinicSearch(initial: InitialSearch, initialForm: FormState) 
   const controller = useRef<AbortController | null>(null);
   const lastRequest = useRef<{ form: FormState; coords?: Coords } | null>(null);
   const lastPreset = useRef<PresetId>(
-    initialForm.origin === 'current' ? DEFAULT_FORM.origin : initialForm.origin,
+    initialForm.origin === 'current' ? defaultForm(presets).origin : initialForm.origin,
   );
   const pendingFocus = useRef<FocusTarget | null>(null);
 

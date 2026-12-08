@@ -2,14 +2,14 @@
 
 import type { ReactNode } from 'react';
 import type { Specialty } from '@/lib/clinics';
-import type { FormState } from '@/lib/search-url';
+import type { FormState, PresetOption } from '@/lib/search-url';
 import { SearchForm } from './SearchForm';
 import { SearchResults } from './SearchResults';
 import { StatusNotice } from './StatusNotice';
 import { useClinicSearch, type InitialSearch } from './useClinicSearch';
 
 type Props = {
-  presets: readonly { id: string; label: string }[];
+  presets: readonly PresetOption[];
   specialties: readonly Specialty[];
   initialForm: FormState;
   initial: InitialSearch;
@@ -18,7 +18,7 @@ type Props = {
 
 export function SearchExperience({ presets, specialties, initialForm, initial, intro }: Props) {
   const { form, setForm, state, busy, search, retry, summaryRef, noticeTitleRef, firstPresetRef } =
-    useClinicSearch(initial, initialForm);
+    useClinicSearch(initial, initialForm, presets);
 
   const locationNotice =
     state.kind === 'locationDenied' ? (
@@ -32,7 +32,7 @@ export function SearchExperience({ presets, specialties, initialForm, initial, i
             key={preset.id}
             className="btn btn--secondary"
             type="button"
-            onClick={() => search({ ...form, origin: preset.id as FormState['origin'] })}
+            onClick={() => search({ ...form, origin: preset.id })}
           >
             {preset.label}으로 검색
           </button>

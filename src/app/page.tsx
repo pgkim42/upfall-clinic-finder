@@ -4,7 +4,7 @@ import type { InitialSearch } from '@/components/search/useClinicSearch';
 import { SPECIALTIES, getPresets } from '@/lib/clinics';
 import { searchClinics } from '@/lib/search';
 import { parseSearchQuery } from '@/lib/search-query';
-import { formFromQuery, formFromSearchParams, toSearchDto, DEFAULT_FORM } from '@/lib/search-url';
+import { defaultForm, formFromQuery, formFromSearchParams, toSearchDto } from '@/lib/search-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,20 +32,20 @@ function resolveInitial(params: URLSearchParams) {
   const isCurrentOrigin = presetParam === 'current' && !params.has('lat') && !params.has('lng');
 
   if (!hasCondition || isCurrentOrigin) {
-    const form = formFromSearchParams(params, SPECIALTIES);
+    const form = formFromSearchParams(params, getPresets(), SPECIALTIES);
     return { form, initial: { kind: 'idle' } satisfies InitialSearch };
   }
 
   const parsed = parseSearchQuery(params);
   if (!parsed.ok) {
     return {
-      form: DEFAULT_FORM,
+      form: defaultForm(getPresets()),
       initial: { kind: 'invalidLink', issues: parsed.issues } satisfies InitialSearch,
     };
   }
   // 좌표가 담긴 링크는 좌표를 URL 에 남기지 않는 정책에 맞춰 첫 화면으로 둔다.
   if (parsed.value.origin.type === 'coordinates') {
-    return { form: formFromSearchParams(params, SPECIALTIES), initial: { kind: 'idle' } satisfies InitialSearch };
+    return { form: formFromSearchParams(params, getPresets(), SPECIALTIES), initial: { kind: 'idle' } satisfies InitialSearch };
   }
   const data = toSearchDto(parsed.value, searchClinics(parsed.value));
   const form = formFromQuery(parsed.value);
