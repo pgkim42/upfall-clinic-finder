@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Ref } from 'react';
 import { PromptPanel, StatusNotice } from './StatusNotice';
+import { ClinicMapLazy } from '@/components/map/ClinicMapLazy';
 import { ResultCard } from './ResultCard';
 import { ShareLinkButton } from './ShareLinkButton';
 import type { SearchState } from './useClinicSearch';
@@ -117,11 +118,34 @@ export function SearchResults({ state, presets, summaryRef, noticeTitleRef, onSe
             </div>
             <ShareLinkButton key={state.runId} path={formToShareQuery(state.form)} />
           </div>
-          <ol className="result-list" data-testid="result-list">
-            {state.data.results.map((result, index) => (
-              <ResultCard key={result.id} result={result} rank={index + 1} />
-            ))}
-          </ol>
+          <div className="results-body">
+            <ol className="result-list results-body__list" data-testid="result-list">
+              {state.data.results.map((result, index) => (
+                <ResultCard key={result.id} result={result} rank={index + 1} />
+              ))}
+            </ol>
+            <div className="results-body__map">
+              <ClinicMapLazy
+                center={{
+                  lat: state.data.origin.latitude,
+                  lng: state.data.origin.longitude,
+                  label: originLabel(state.data),
+                }}
+                radiusKm={state.data.filters.radiusKm}
+                markers={state.data.results.map((result, index) => ({
+                  id: result.id,
+                  name: result.name,
+                  lat: result.latitude,
+                  lng: result.longitude,
+                  href: `/clinics/${result.slug}`,
+                  index: index + 1,
+                }))}
+                height={280}
+                ariaLabel={`지도: ${originLabel(state.data)} 주변 검색 결과 ${state.data.count}곳`}
+                note="지도 정보는 위 목록과 같습니다"
+              />
+            </div>
+          </div>
         </>
       ) : null}
 

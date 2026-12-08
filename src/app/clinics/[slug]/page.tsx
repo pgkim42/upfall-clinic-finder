@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ClinicFacts } from '@/components/ClinicFacts';
+import { ClinicMapLazy } from '@/components/map/ClinicMapLazy';
 import { FaqList } from '@/components/FaqList';
 import { OpeningHoursTable } from '@/components/OpeningHoursTable';
 import { getClinicBySlug, getClinics, getPresets, type Clinic } from '@/lib/clinics';
@@ -92,6 +93,22 @@ export default async function ClinicDetailPage({ params }: PageProps) {
         <div className="detail-layout">
           <div className="detail-main">
             <ClinicFacts clinic={clinic} />
+            <ClinicMapLazy
+              center={{ lat: clinic.latitude, lng: clinic.longitude, label: clinic.name }}
+              markers={[
+                {
+                  id: clinic.id,
+                  name: clinic.name,
+                  lat: clinic.latitude,
+                  lng: clinic.longitude,
+                  href: `/clinics/${clinic.slug}`,
+                  index: 1,
+                },
+              ]}
+              height={240}
+              ariaLabel={`지도: ${clinic.name} 위치`}
+              note="지도 정보는 위 지점 정보와 같습니다"
+            />
             <OpeningHoursTable hours={clinic.openingHours} />
             <FaqList faq={clinic.faq} />
           </div>

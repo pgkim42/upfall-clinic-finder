@@ -969,6 +969,113 @@ a:hover {
   }
 }
 
+/* 지도 */
+.results-body {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.results-body__list {
+  min-width: 0;
+}
+
+.results-body__map {
+  min-width: 0;
+}
+
+@media (min-width: 64rem) {
+  .results-body {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .results-body__map {
+    position: sticky;
+    top: var(--space-4);
+  }
+
+  .results-body__map .clinic-map__canvas {
+    height: 35rem;
+  }
+}
+
+.clinic-map {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.clinic-map__canvas {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  height: var(--map-height, 17.5rem);
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-panel);
+  background: var(--tint-4);
+}
+
+.clinic-map__canvas .leaflet-container {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 400;
+  line-height: var(--lh-small);
+  color: var(--text);
+  background: var(--tint-4);
+}
+
+.clinic-map__canvas .leaflet-container a {
+  color: var(--link);
+}
+
+.clinic-map__note {
+  margin: 0;
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--text-secondary);
+}
+
+.clinic-map__radius {
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  fill: var(--color-accent);
+  fill-opacity: 0.08;
+}
+
+.clinic-map__marker {
+  stroke: var(--color-white);
+  stroke-width: 2;
+  fill: var(--color-accent);
+  fill-opacity: 1;
+}
+
+.clinic-map__origin {
+  stroke: var(--color-white);
+  stroke-width: 3;
+  fill: var(--color-ink-900);
+  fill-opacity: 1;
+}
+
+.leaflet-tooltip.clinic-map__num {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-on-action);
+}
+
+.leaflet-tooltip.clinic-map__num::before {
+  display: none;
+}
+
 /* 알림 */
 .notice {
   display: grid;
