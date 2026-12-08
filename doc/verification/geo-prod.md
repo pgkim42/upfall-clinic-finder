@@ -1,6 +1,6 @@
 # GEO 검증 리포트
 
-- 대상 배포: dpl_9wdcC2Ayq4vd3ZNp9MaCgQcRwRcD = 커밋 [이전 SHA 생략] (CI 48061272456 success)
+- 대상 배포: dpl_9wdcC2Ayq4vd3ZNp9MaCgQcRwRcD = 커밋 [이전 SHA 생략] (CI success)
 
 - BASE_URL: https://upfall-clinic-finder-ebon.vercel.app
 - 실행 시각: 2026-12-08T12:37:04.382Z

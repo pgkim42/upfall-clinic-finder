@@ -1,5 +1,5 @@
 # BASE_URL=https://upfall-clinic-finder-ebon.vercel.app pnpm test:e2e 2026-12-08 21:37 KST
-# 프로덕션 배포 dpl_9wdcC2Ayq4vd3ZNp9MaCgQcRwRcD = 커밋 [이전 SHA 생략] (CI 48061272456 success)
+# 프로덕션 배포 dpl_9wdcC2Ayq4vd3ZNp9MaCgQcRwRcD = 커밋 [이전 SHA 생략] (CI success)
 $ playwright test
 
 Running 86 tests using 1 worker

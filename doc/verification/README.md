@@ -7,9 +7,9 @@
 | 항목 | 값 |
 |---|---|
 | 접속 URL | https://upfall-clinic-finder-ebon.vercel.app |
-| 검증한 배포 커밋 | [이전 SHA 생략] (`fix: address final review findings on map, search and API`), 배포 dpl_9wdcC2Ayq4vd3ZNp9MaCgQcRwRcD, CI 48061272456 success (`geo-prod.md`, `e2e-prod.txt` 머리말) |
+| 검증한 배포 커밋 | [이전 SHA 생략] (`fix: address final review findings on map, search and API`), 배포 dpl_9wdcC2Ayq4vd3ZNp9MaCgQcRwRcD, CI success (`geo-prod.md`, `e2e-prod.txt` 머리말) |
 | 제출 커밋 | 이 파일을 담은 `main` 의 마지막 커밋 (SHA 는 제출 메일에 기재, `git log -1 --format=%H origin/main`) |
-| 두 커밋 사이의 차이 | 제출 커밋 직전 `git status` 기준 변경 파일: DESIGN.md doc/verification/api-tests.txt doc/verification/design-parity.md doc/verification/e2e-local.txt doc/verification/e2e-prod.txt doc/verification/geo-prod.md doc/verification/llm-body-check.md doc/verification/manual/f3-detail-from-map-1440.png doc/verification/manual/f3-detail-from-map-390.png doc/verification/map.md doc/verification/schema-validator.md doc/verification/unit-tests.txt doc/verification/wcag.md AI_WORKFLOW.md README.md doc/review-prep.md doc/verification/README.md doc/verification/submission.md (모두 문서). 앱 코드, 데이터, 테스트, 설정 변경 0건. 재확인: `git diff --stat [이전 SHA 생략] origin/main -- src data tests scripts package.json pnpm-lock.yaml next.config.ts vercel.json` 결과가 비어야 한다 |
+| 두 커밋 사이의 차이 | [이전 SHA 생략] 이후 커밋은 문서만 바꿨다. 앱 코드, 데이터, 테스트, 설정 변경 0건. 재확인: `git diff --stat [이전 SHA 생략] origin/main -- src data tests scripts package.json pnpm-lock.yaml next.config.ts vercel.json .github` 결과가 비어야 한다 |
 
 배포본 검증은 세 번 했습니다: 지도 추가 전([이전 SHA 생략]), 지도 추가 후([이전 SHA 생략]), 최종 검토 수정 후([이전 SHA 생략]). 최종 배포 [이전 SHA 생략] 에서 `e2e-prod.txt`(82 통과), `geo-prod.md`(31/31), `manual-checks.md`(S7, S8, 결과 없음), `f3-manual-qa.md`(키보드와 지도 흐름), `llm-body-check.md`(5/5) 를 모두 다시 실행했습니다. `geo-answers.md` 는 데이터와 URL 이 바뀌지 않아 그대로 유효합니다. `schema-validator.md` 는 [이전 SHA 생략] 과 [이전 SHA 생략] 재검사 때 검사기가 Google 자동화 확인(302)으로 막혀 [이전 SHA 생략] 결과가 남아 있고, 그 사이 JSON-LD 무변경 근거(diff, `geo-prod.md` 31/31)와 한계를 그 파일에 적었습니다.
 
