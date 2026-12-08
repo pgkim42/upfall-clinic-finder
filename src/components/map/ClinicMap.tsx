@@ -4,14 +4,23 @@ import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import Link from 'next/link';
 import { useEffect, useMemo } from 'react';
-import { Circle, CircleMarker, MapContainer, Popup, TileLayer, Tooltip, useMap } from 'react-leaflet';
+import {
+  Circle,
+  CircleMarker,
+  MapContainer,
+  Popup,
+  TileLayer,
+  Tooltip,
+  ZoomControl,
+  useMap,
+} from 'react-leaflet';
 
 export type ClinicMapMarker = {
   id: string;
   name: string;
   lat: number;
   lng: number;
-  href: string;
+  href?: string;
   index: number;
 };
 
@@ -19,7 +28,6 @@ export type ClinicMapProps = {
   center: { lat: number; lng: number; label: string };
   radiusKm?: number;
   markers: ClinicMapMarker[];
-  height: number;
   ariaLabel: string;
 };
 
@@ -48,7 +56,7 @@ function FitBounds({ center, radiusKm, markers }: Pick<ClinicMapProps, 'center' 
   return null;
 }
 
-export default function ClinicMap({ center, radiusKm, markers, height, ariaLabel }: ClinicMapProps) {
+export default function ClinicMap({ center, radiusKm, markers, ariaLabel }: ClinicMapProps) {
   const originPosition = useMemo<[number, number]>(() => [center.lat, center.lng], [center.lat, center.lng]);
 
   return (
@@ -56,30 +64,29 @@ export default function ClinicMap({ center, radiusKm, markers, height, ariaLabel
       className="clinic-map__canvas"
       role="region"
       aria-label={ariaLabel}
-      style={{ '--map-height': `${height}px` } as React.CSSProperties}
     >
       <MapContainer
         center={originPosition}
         zoom={13}
         scrollWheelZoom={false}
+        zoomControl={false}
         style={{ height: '100%', width: '100%' }}
       >
         <TileLayer url={TILE_URL} attribution={ATTRIBUTION} />
+        <ZoomControl position="topleft" zoomInTitle="확대" zoomOutTitle="축소" />
         {radiusKm ? (
-          <Circle
-            center={originPosition}
-            radius={radiusKm * 1000}
-            className="clinic-map__radius"
-            interactive={false}
-          />
+          <>
+            <Circle
+              center={originPosition}
+              radius={radiusKm * 1000}
+              className="clinic-map__radius"
+              interactive={false}
+            />
+            <CircleMarker center={originPosition} radius={9} className="clinic-map__origin">
+              <Popup>기준점: {center.label}</Popup>
+            </CircleMarker>
+          </>
         ) : null}
-        <CircleMarker
-          center={originPosition}
-          radius={9}
-          className="clinic-map__origin"
-        >
-          <Popup>기준점: {center.label}</Popup>
-        </CircleMarker>
         {markers.map((marker) => (
           <CircleMarker
             key={marker.id}
@@ -91,7 +98,7 @@ export default function ClinicMap({ center, radiusKm, markers, height, ariaLabel
               {marker.index}
             </Tooltip>
             <Popup>
-              <Link href={marker.href}>{marker.name}</Link>
+              {marker.href ? <Link href={marker.href}>{marker.name}</Link> : marker.name}
             </Popup>
           </CircleMarker>
         ))}

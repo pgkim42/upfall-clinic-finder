@@ -93,6 +93,8 @@ export default async function ClinicDetailPage({ params }: PageProps) {
         <div className="detail-layout">
           <div className="detail-main">
             <ClinicFacts clinic={clinic} />
+            <OpeningHoursTable hours={clinic.openingHours} />
+            <FaqList faq={clinic.faq} />
             <ClinicMapLazy
               center={{ lat: clinic.latitude, lng: clinic.longitude, label: clinic.name }}
               markers={[
@@ -101,16 +103,12 @@ export default async function ClinicDetailPage({ params }: PageProps) {
                   name: clinic.name,
                   lat: clinic.latitude,
                   lng: clinic.longitude,
-                  href: `/clinics/${clinic.slug}`,
                   index: 1,
                 },
               ]}
-              height={240}
               ariaLabel={`지도: ${clinic.name} 위치`}
               note="지도 정보는 위 지점 정보와 같습니다"
             />
-            <OpeningHoursTable hours={clinic.openingHours} />
-            <FaqList faq={clinic.faq} />
           </div>
           <aside className="detail-aside" aria-label="관련 링크">
             <section className="card aside-block" aria-labelledby="near-h">

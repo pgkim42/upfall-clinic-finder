@@ -1,6 +1,7 @@
 import { jsonError, jsonOk, withErrorBoundary } from '@/lib/api-response';
 import { parseSearchQuery } from '@/lib/search-query';
 import { searchClinics } from '@/lib/search';
+import { toSearchDto } from '@/lib/search-url';
 
 export const dynamic = 'force-dynamic';
 
@@ -23,32 +24,5 @@ export const GET = withErrorBoundary(ROUTE, async (req: Request) => {
   }
 
   const query = parsed.value;
-  const { origin, results } = searchClinics(query);
-  return jsonOk({
-    origin,
-    filters: {
-      radiusKm: query.radiusKm,
-      specialty: query.specialty,
-      saturdayOnly: query.saturdayOnly,
-    },
-    count: results.length,
-    results: results.map(({ clinic, distanceKm }) => ({
-      id: clinic.id,
-      slug: clinic.slug,
-      name: clinic.name,
-      specialty: clinic.specialty,
-      address: {
-        display: clinic.address.display,
-        district: clinic.address.district,
-        city: clinic.address.city,
-      },
-      latitude: clinic.latitude,
-      longitude: clinic.longitude,
-      distanceKm,
-      openingHours: clinic.openingHours,
-      saturdayOpen: clinic.openingHours.saturday !== null,
-      parking: clinic.parking,
-      url: `/clinics/${clinic.slug}`,
-    })),
-  });
+  return jsonOk(toSearchDto(query, searchClinics(query)));
 });

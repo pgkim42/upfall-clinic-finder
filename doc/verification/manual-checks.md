@@ -1,6 +1,6 @@
 # S7, S8, 결과 없음 화면 상태 확인 (프로덕션, 2026-12-08 21:07 KST)
 
-- 대상: https://upfall-clinic-finder-ebon.vercel.app (dpl_BAgBjNNCQMZJJVpKR81JyiKEMVS7 = 커밋 [이전 SHA 생략])
+- 대상: https://upfall-clinic-finder-ebon.vercel.app. 처음 실행은 dpl_BAgBjNNCQMZJJVpKR81JyiKEMVS7 (커밋 [이전 SHA 생략]), 지도 추가 뒤 dpl_HkRaQwqiEGfLtTq5Y3hZAAcwPV4K (커밋 [이전 SHA 생략]) 에서 같은 스크립트로 다시 실행해 결과가 같음을 확인했다
 - 수행 방식: 지원자 승인(21:10 KST)에 따라 에이전트가 별도로 띄운 Chromium(Playwright, 지원자 탭 아님)으로 390px, 1440px 에서 수행했다. 스크립트 원문은 아래에 있다.
 - 계획과 다른 점: 계획은 사람이 DevTools Network "Block request URL" 로 /api/clinics 를 막는 절차였다. 여기서는 같은 효과(요청 실패)를 `page.route(..., abort('failed'))` 로 만들었고, 해제한 뒤 "다시 시도" 를 눌렀다. 위치 거절은 권한을 주지 않은 실제 브라우저 컨텍스트에서 Geolocation API 가 거절하도록 했다(모킹 아님).
 

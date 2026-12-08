@@ -198,7 +198,8 @@ export function useClinicSearch(initial: InitialSearch, initialForm: FormState) 
     void fetchResults(request, id);
   }, [fetchResults]);
 
-  const busy = state.kind === 'loading' || state.kind === 'locating';
+  // 위치 권한 창을 기다리는 동안(locating)에는 새 검색을 막지 않는다. 오래된 콜백은 requestSeq 로 버려진다.
+  const busy = state.kind === 'loading';
 
   return {
     form,

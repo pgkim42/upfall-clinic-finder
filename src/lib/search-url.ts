@@ -131,11 +131,7 @@ export function formToApiParams(
   return params;
 }
 
-function isPresetId(value: string | null): value is PresetId {
-  return value !== null && (PRESET_IDS as readonly string[]).includes(value);
-}
-
-// 검증을 통과하지 못했거나 첫 화면용인 URL 에서 폼 초기값을 관대하게 읽는다.
+// 첫 화면용 URL(preset 이 없거나 'current' 인 링크, 좌표 링크)에서 폼 초기값을 관대하게 읽는다.
 // 알 수 없는 값은 기본값으로 대체한다.
 export function formFromSearchParams(
   params: URLSearchParams,
@@ -145,9 +141,7 @@ export function formFromSearchParams(
   const origin: OriginChoice =
     presetParam === 'current' || (presetParam === null && params.get('origin') === 'current')
       ? 'current'
-      : isPresetId(presetParam)
-        ? presetParam
-        : DEFAULT_FORM.origin;
+      : DEFAULT_FORM.origin;
   const radius = Number(params.get('radiusKm'));
   const radiusKm = (RADIUS_OPTIONS as readonly number[]).includes(radius)
     ? (radius as RadiusKm)

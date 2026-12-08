@@ -123,8 +123,8 @@ const missing = expected.filter((u) => !gotNorm.includes(u));
 const extra = gotNorm.filter((u) => !expected.includes(u));
 const dup = gotNorm.filter((u, i) => gotNorm.indexOf(u) !== i);
 record(
-  'sitemap <loc> 12개 = 기대 URL 집합',
-  locs.length === 12 && !missing.length && !extra.length && !dup.length,
+  'sitemap <loc> = 기대 URL 집합 (지점 수 + 2)',
+  locs.length === expected.length && !missing.length && !extra.length && !dup.length,
   `loc ${locs.length}개; 누락 [${missing.join(', ')}]; 초과 [${extra.join(', ')}]; 중복 [${dup.join(', ')}]`,
 );
 

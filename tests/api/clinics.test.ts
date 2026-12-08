@@ -68,6 +68,21 @@ describe('GET /api/clinics', () => {
     expect(body.origin).toMatchObject({ type: 'preset', id: 'gangnam' });
   });
 
+  it('S1 응답의 최상위 키와 결과 항목 키는 계약과 정확히 같다', async () => {
+    const body = await (await search('preset=gangnam&radiusKm=3')).json();
+    expect(Object.keys(body).sort()).toEqual(['count', 'filters', 'origin', 'results']);
+    expect(body.results.length).toBeGreaterThan(0);
+    for (const r of body.results as Record<string, unknown>[]) {
+      expect(Object.keys(r).sort()).toEqual(
+        [
+          'id', 'slug', 'name', 'specialty', 'address', 'latitude', 'longitude',
+          'distanceKm', 'openingHours', 'saturdayOpen', 'parking', 'url',
+        ].sort(),
+      );
+      expect(Object.keys(r.address as object).sort()).toEqual(['city', 'display', 'district']);
+    }
+  });
+
   it('응답 헤더는 no-store와 JSON 콘텐츠 타입이다', async () => {
     const res = await search('preset=gangnam&radiusKm=3');
     expect(res.headers.get('cache-control')).toBe('no-store');
