@@ -1,0 +1,695 @@
+[
+  {
+    "kind": "quote",
+    "block": "연구 실행 요약: “연구 축 6개” [S37]",
+    "value": "연구 축 6개",
+    "source": "S37",
+    "excerpt": "연구 축 6개"
+  },
+  {
+    "kind": "quote",
+    "block": "“수집 웨이브 2회” [S37]",
+    "value": "수집 웨이브 2회",
+    "source": "S37",
+    "excerpt": "수집 웨이브 2회"
+  },
+  {
+    "kind": "quote",
+    "block": "“수집 워커 8명” [S37]",
+    "value": "수집 워커 8명",
+    "source": "S37",
+    "excerpt": "수집 워커 8명"
+  },
+  {
+    "kind": "quote",
+    "block": "“곁가지 조사 2회” [S37]",
+    "value": "곁가지 조사 2회",
+    "source": "S37",
+    "excerpt": "곁가지 조사 2회"
+  },
+  {
+    "kind": "quote",
+    "block": "“출처 33개 (웹 도메인 17개, 로컬 실행 결과와 저장소 파일 7개)” [S37]",
+    "value": "출처 33개 (웹 도메인 17개, 로컬 실행 결과와 저장소 파일 7개)",
+    "source": "S37",
+    "excerpt": "출처 33개 (웹 도메인 17개, 로컬 실행 결과와 저장소 파일 7개)"
+  },
+  {
+    "kind": "quote",
+    "block": "“실행 검증 기록 3건” [S37]",
+    "value": "실행 검증 기록 3건",
+    "source": "S37",
+    "excerpt": "실행 검증 기록 3건"
+  },
+  {
+    "kind": "quote",
+    "block": "“토론 5라운드” [S37]",
+    "value": "토론 5라운드",
+    "source": "S37",
+    "excerpt": "토론 5라운드"
+  },
+  {
+    "kind": "quote",
+    "block": "“보고서 작성 시점까지 경과 19분” [S37]",
+    "value": "보고서 작성 시점까지 경과 19분",
+    "source": "S37",
+    "excerpt": "보고서 작성 시점까지 경과 19분"
+  },
+  {
+    "kind": "quote",
+    "block": "색은 밝기 등급 하나로 관리한다. USWDS 는 두 색의 등급 차이를 매직넘버라 부르고 “A magic number of 50+” 이면 AA 대비라고 정한다 [S7].",
+    "value": "A magic number of 50+",
+    "source": "S7",
+    "excerpt": "A magic number of 50+"
+  },
+  {
+    "kind": "quote",
+    "block": "한국 정부 디자인 시스템도 같은 규칙을 쓴다: “매직넘버 50 - 명도 대비 4.5:1” [S1].",
+    "value": "매직넘버 50 - 명도 대비 4.5:1",
+    "source": "S1",
+    "excerpt": "매직넘버 50 - 명도 대비 4.5:1"
+  },
+  {
+    "kind": "quote",
+    "block": "그래서 제안 파일의 색 규칙은 한 줄이다: “글자는 60 이상, 면은 10 이하, 컨트롤 테두리와 아이콘은 50 이상만 쓴다.” [S38]",
+    "value": "글자는 60 이상, 면은 10 이하, 컨트롤 테두리와 아이콘은 50 이상만 쓴다.",
+    "source": "S38",
+    "excerpt": "글자는 60 이상, 면은 10 이하, 컨트롤 테두리와 아이콘은 50 이상만 쓴다."
+  },
+  {
+    "kind": "quote",
+    "block": "이 팔레트의 모든 원시 색 쌍으로 이 규칙을 반증해 본 결과: “규칙 위반 0건” [S39]",
+    "value": "규칙 위반 0건",
+    "source": "S39",
+    "excerpt": "규칙 위반 0건"
+  },
+  {
+    "kind": "quote",
+    "block": "강조색은 지원자 결정대로 청록이다. Perplexity 공식 CSS 에서 청록이 실제 토큰으로 확인된다: “--shiva-light-600:#016a71” [S13].",
+    "value": "--shiva-light-600:#016a71",
+    "source": "S13",
+    "excerpt": "fetched 200, 704839 bytes. 4d4;--odin-light-1000:#1c1c1c;--odin-light-2000:#252525 1ac;--shiva-light-500:#01838c;--shiva-light-600:#016a71 f54;--shiva-light-800:#0f3639;--shiva-light-900:#0b2833 e-height:1.6}.markdown-highlight{background-color:#20808d80}.dark .ma rkdown-highlight{color:#1fb8cd;background-color:#1fb8cd1a}@media pr 0a1ac;--shiva-light-500:#01838c;--shiva-light-600:#016a71;--shiva-l"
+  },
+  {
+    "kind": "quote",
+    "block": "깊이는 그림자 대신 얇은 선과 민트 면으로 만든다. NerdWallet 분석의 원칙: “Don't add drop shadows to cards” [S12].",
+    "value": "Don't add drop shadows to cards",
+    "source": "S12",
+    "excerpt": "Don't add drop shadows to cards"
+  },
+  {
+    "kind": "quote",
+    "block": "제안 토큰은 실행 검증을 통과했다: “조합 39개, 미달 0개” [S30].",
+    "value": "조합 39개, 미달 0개",
+    "source": "S30",
+    "excerpt": "조합 39개, 미달 0개"
+  },
+  {
+    "kind": "quote",
+    "block": "공식 값 그대로 쓴 청록: “--teal-60: #016a71; /* 휘도 0.115, 등급 판정 60 (공식 값 그대로) */” [S34]",
+    "value": "--teal-60: #016a71; /* 휘도 0.115, 등급 판정 60 (공식 값 그대로) */",
+    "source": "S34",
+    "excerpt": "--teal-60: #016a71; /* 휘도 0.115, 등급 판정 60 (공식 값 그대로) */"
+  },
+  {
+    "kind": "quote",
+    "block": "본문, 제목 | “--color-text = var(--gray-90) -> #061f29” [S30] |",
+    "value": "--color-text = var(--gray-90) -> #061f29",
+    "source": "S30",
+    "excerpt": "--color-text = var(--gray-90) -> #061f29"
+  },
+  {
+    "kind": "quote",
+    "block": "보조 글자 | “--color-text-secondary = var(--gray-70) -> #3a474d” [S30] |",
+    "value": "--color-text-secondary = var(--gray-70) -> #3a474d",
+    "source": "S30",
+    "excerpt": "--color-text-secondary = var(--gray-70) -> #3a474d"
+  },
+  {
+    "kind": "quote",
+    "block": "약한 글자(도움말, 기준점에서) | “--color-text-muted = var(--gray-60) -> #546066” [S30] |",
+    "value": "--color-text-muted = var(--gray-60) -> #546066",
+    "source": "S30",
+    "excerpt": "--color-text-muted = var(--gray-60) -> #546066"
+  },
+  {
+    "kind": "quote",
+    "block": "페이지 바탕 | “--color-bg-page = var(--white) -> #ffffff” [S30] |",
+    "value": "--color-bg-page = var(--white) -> #ffffff",
+    "source": "S30",
+    "excerpt": "--color-bg-page = var(--white) -> #ffffff"
+  },
+  {
+    "kind": "quote",
+    "block": "보조 면(푸터, 표 머리 칸) | “--color-bg-subtle = var(--gray-5) -> #f3f7f8” [S30] |",
+    "value": "--color-bg-subtle = var(--gray-5) -> #f3f7f8",
+    "source": "S30",
+    "excerpt": "--color-bg-subtle = var(--gray-5) -> #f3f7f8"
+  },
+  {
+    "kind": "quote",
+    "block": "민트 면(검색 영역, 선택 강조) | “--color-bg-accent = var(--teal-5) -> #e8f9fb” [S30] |",
+    "value": "--color-bg-accent = var(--teal-5) -> #e8f9fb",
+    "source": "S30",
+    "excerpt": "--color-bg-accent = var(--teal-5) -> #e8f9fb"
+  },
+  {
+    "kind": "quote",
+    "block": "진료과 태그 면 | “--color-bg-tag = var(--teal-10) -> #d3eaec” [S30] |",
+    "value": "--color-bg-tag = var(--teal-10) -> #d3eaec",
+    "source": "S30",
+    "excerpt": "--color-bg-tag = var(--teal-10) -> #d3eaec"
+  },
+  {
+    "kind": "quote",
+    "block": "컨트롤 테두리(비텍스트 대비 대상) | “--color-border-control = var(--gray-50) -> #6f777a” [S30] |",
+    "value": "--color-border-control = var(--gray-50) -> #6f777a",
+    "source": "S30",
+    "excerpt": "--color-border-control = var(--gray-50) -> #6f777a"
+  },
+  {
+    "kind": "quote",
+    "block": "장식 선(카드 테두리, 구분선) | “--color-border-subtle = var(--gray-20) -> #c8ccce” [S30] |",
+    "value": "--color-border-subtle = var(--gray-20) -> #c8ccce",
+    "source": "S30",
+    "excerpt": "--color-border-subtle = var(--gray-20) -> #c8ccce"
+  },
+  {
+    "kind": "quote",
+    "block": "주 버튼, 링크, 선택 표시 | “--color-action = var(--teal-60) -> #016a71” [S30] |",
+    "value": "--color-action = var(--teal-60) -> #016a71",
+    "source": "S30",
+    "excerpt": "--color-action = var(--teal-60) -> #016a71"
+  },
+  {
+    "kind": "quote",
+    "block": "버튼과 링크 호버 | “--color-action-hover = var(--teal-70) -> #054d52” [S30] |",
+    "value": "--color-action-hover = var(--teal-70) -> #054d52",
+    "source": "S30",
+    "excerpt": "--color-action-hover = var(--teal-70) -> #054d52"
+  },
+  {
+    "kind": "quote",
+    "block": "포커스 링 | “--color-focus = var(--teal-80) -> #01363a” [S30] |",
+    "value": "--color-focus = var(--teal-80) -> #01363a",
+    "source": "S30",
+    "excerpt": "--color-focus = var(--teal-80) -> #01363a"
+  },
+  {
+    "kind": "quote",
+    "block": "오류 글자 | “--color-error-text = var(--red-60) -> #b62303” [S30] |",
+    "value": "--color-error-text = var(--red-60) -> #b62303",
+    "source": "S30",
+    "excerpt": "--color-error-text = var(--red-60) -> #b62303"
+  },
+  {
+    "kind": "quote",
+    "block": "안내 글자 | “--color-info-text = var(--blue-60) -> #0661a4” [S30] |",
+    "value": "--color-info-text = var(--blue-60) -> #0661a4",
+    "source": "S30",
+    "excerpt": "--color-info-text = var(--blue-60) -> #0661a4"
+  },
+  {
+    "kind": "quote",
+    "block": "성공 글자 | “--color-success-text = var(--green-60) -> #1d6c30” [S30] |",
+    "value": "--color-success-text = var(--green-60) -> #1d6c30",
+    "source": "S30",
+    "excerpt": "--color-success-text = var(--green-60) -> #1d6c30"
+  },
+  {
+    "kind": "quote",
+    "block": "빨강은 오류에만 쓴다. 휴무와 주차 불가에는 전용 색 토큰이 없고 글자로 표시한다. KRDS 의 시스템 색 원칙이 같다: “색상만으로 정보를 전달하기보다 아이콘이나 텍스트를 함께 사용하여 시각적 혼동을 최소화한다.” [S1]",
+    "value": "색상만으로 정보를 전달하기보다 아이콘이나 텍스트를 함께 사용하여 시각적 혼동을 최소화한다.",
+    "source": "S1",
+    "excerpt": "색상만으로 정보를 전달하기보다 아이콘이나 텍스트를 함께 사용하여 시각적 혼동을 최소화한다."
+  },
+  {
+    "kind": "quote",
+    "block": "국내 접근성 지침도 대비 기준을 같은 값으로 둔다: “텍스트 콘텐츠와 배경 간의 명도 대비는 4.5 대 1 이상이어야 한다.” [S18]",
+    "value": "텍스트 콘텐츠와 배경 간의 명도 대비는 4.5 대 1 이상이어야 한다.",
+    "source": "S18",
+    "excerpt": "대비) 텍스트 콘텐츠와 배경 간의 명도 대비는 4.5 대 1 이상이어야 한다. 5.4.4."
+  },
+  {
+    "kind": "quote",
+    "block": "글꼴 토큰: “--font-sans = system-ui, -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif” [S30]",
+    "value": "--font-sans = system-ui, -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif",
+    "source": "S30",
+    "excerpt": "--font-sans = system-ui, -apple-system, BlinkMacSystemFont, \"Apple SD Gothic Neo\", \"Malgun Gothic\", \"Noto Sans KR\", sans-serif"
+  },
+  {
+    "kind": "quote",
+    "block": "굵기는 두 개다: “--weight-regular = 400” [S30]",
+    "value": "--weight-regular = 400",
+    "source": "S30",
+    "excerpt": "--weight-regular = 400"
+  },
+  {
+    "kind": "quote",
+    "block": "굵게: “--weight-bold = 700” [S30]",
+    "value": "--weight-bold = 700",
+    "source": "S30",
+    "excerpt": "--weight-bold = 700"
+  },
+  {
+    "kind": "quote",
+    "block": "근거 하나, KRDS 도 두 굵기를 쓴다: “regular(400)와 bold(700) 두 가지 두께(font-weight)를 사용한다” [S2]",
+    "value": "regular(400)와 bold(700) 두 가지 두께(font-weight)를 사용한다",
+    "source": "S2",
+    "excerpt": "regular(400)와 bold(700) 두 가지 두께(font-weight)를 사용한다"
+  },
+  {
+    "kind": "quote",
+    "block": "근거 둘, 중간 굵기는 시스템 글꼴에서 구분되지 않는다. CSS Fonts 명세의 매칭 규칙: “If the desired weight is greater than 500, weights greater than or equal to the desired weight are checked in ascending order” [S24]",
+    "value": "If the desired weight is greater than 500, weights greater than or equal to the desired weight are checked in ascending order",
+    "source": "S24",
+    "excerpt": "If the desired weight is greater than 500, weights greater than or equal to the desired weight are checked in ascending order"
+  },
+  {
+    "kind": "quote",
+    "block": "맑은 고딕은 Semilight, Regular, Bold 세 굵기뿐이라 중간 굵기가 없다. Microsoft 문서: “The Semilight weight was added to the Malgun Gothic font family” [S25]",
+    "value": "The Semilight weight was added to the Malgun Gothic font family",
+    "source": "S25",
+    "excerpt": "The Semilight weight was added to the Malgun Gothic font family"
+  },
+  {
+    "kind": "quote",
+    "block": "글자 크기는 모바일 값을 기본으로 두고 데스크톱에서 제목과 본문만 키운다. KRDS 도 제목만 PC 와 모바일 크기를 따로 두고, 페이지 제목 제안값은 KRDS heading xlarge 의 PC, 모바일 값과 같다: “xlarge | 40 | 28 | 700” [S2]",
+    "value": "xlarge | 40 | 28 | 700",
+    "source": "S2",
+    "excerpt": "xlarge | 40 | 28 | 700"
+  },
+  {
+    "kind": "quote",
+    "block": "페이지 제목 | “--text-h1 = 1.75rem” [S30] |",
+    "value": "--text-h1 = 1.75rem",
+    "source": "S30",
+    "excerpt": "--text-h1 = 1.75rem"
+  },
+  {
+    "kind": "quote",
+    "block": "구역 제목 | “--text-h2 = 1.375rem” [S30] |",
+    "value": "--text-h2 = 1.375rem",
+    "source": "S30",
+    "excerpt": "--text-h2 = 1.375rem"
+  },
+  {
+    "kind": "quote",
+    "block": "카드 제목(지점명) | “--text-h3 = 1.1875rem” [S30] |",
+    "value": "--text-h3 = 1.1875rem",
+    "source": "S30",
+    "excerpt": "--text-h3 = 1.1875rem"
+  },
+  {
+    "kind": "quote",
+    "block": "거리 숫자 | “--text-metric = 1.5rem” [S30] |",
+    "value": "--text-metric = 1.5rem",
+    "source": "S30",
+    "excerpt": "--text-metric = 1.5rem"
+  },
+  {
+    "kind": "quote",
+    "block": "본문 | “--text-body = 1rem” [S30] |",
+    "value": "--text-body = 1rem",
+    "source": "S30",
+    "excerpt": "--text-body = 1rem"
+  },
+  {
+    "kind": "quote",
+    "block": "보조(태그, 도움말) | “--text-small = 0.9375rem” [S30] |",
+    "value": "--text-small = 0.9375rem",
+    "source": "S30",
+    "excerpt": "--text-small = 0.9375rem"
+  },
+  {
+    "kind": "quote",
+    "block": "페이지 제목 | “--text-h1 = 2.5rem” [S30] |",
+    "value": "--text-h1 = 2.5rem",
+    "source": "S30",
+    "excerpt": "--text-h1 = 2.5rem"
+  },
+  {
+    "kind": "quote",
+    "block": "구역 제목 | “--text-h2 = 1.5rem” [S30] |",
+    "value": "--text-h2 = 1.5rem",
+    "source": "S30",
+    "excerpt": "--text-h2 = 1.5rem"
+  },
+  {
+    "kind": "quote",
+    "block": "본문 | “--text-body = 1.0625rem” [S30] |",
+    "value": "--text-body = 1.0625rem",
+    "source": "S30",
+    "excerpt": "--text-body = 1.0625rem"
+  },
+  {
+    "kind": "quote",
+    "block": "모바일 본문 크기는 NHS 를 따른다: “The default paragraph font size is 19px on large screens and 16px on small screens.” [S9]",
+    "value": "The default paragraph font size is 19px on large screens and 16px on small screens.",
+    "source": "S9",
+    "excerpt": "The default paragraph font size is 19px on large screens and 16px on small screens."
+  },
+  {
+    "kind": "quote",
+    "block": "데스크톱 본문은 KRDS 기본값에 맞춘다: “17px을 기본 크기로 사용한다” [S2]",
+    "value": "17px을 기본 크기로 사용한다",
+    "source": "S2",
+    "excerpt": "17px을 기본 크기로 사용한다"
+  },
+  {
+    "kind": "quote",
+    "block": "줄 간격: 본문은 “--leading-body = 1.6” [S30]",
+    "value": "--leading-body = 1.6",
+    "source": "S30",
+    "excerpt": "--leading-body = 1.6"
+  },
+  {
+    "kind": "quote",
+    "block": "제목 줄 간격: “--leading-heading = 1.35” [S30]",
+    "value": "--leading-heading = 1.35",
+    "source": "S30",
+    "excerpt": "--leading-heading = 1.35"
+  },
+  {
+    "kind": "quote",
+    "block": "KRDS 기준: “최소 150% 이상으로 설정하여” [S2]. 본문은 이 기준을 넘는다. 제목은 한두 줄짜리라 더 좁게 두었고, 이것은 KRDS 와 다른 판단(ASSUMED)이다.",
+    "value": "최소 150% 이상으로 설정하여",
+    "source": "S2",
+    "excerpt": "최소 150% 이상으로 설정하여"
+  },
+  {
+    "kind": "quote",
+    "block": "한글 줄바꿈은 word-break keep-all 로 단어 중간에서 끊지 않는다. MDN 정의: “Word breaks should not be used for Chinese/Japanese/Korean (CJK) text.” [S26]",
+    "value": "Word breaks should not be used for Chinese/Japanese/Korean (CJK) text.",
+    "source": "S26",
+    "excerpt": "Word breaks should not be used for Chinese/Japanese/Korean (CJK) text."
+  },
+  {
+    "kind": "quote",
+    "block": "동적 서브셋: “필요한 조각: 11개” [S32]",
+    "value": "필요한 조각: 11개",
+    "source": "S32",
+    "excerpt": "필요한 조각: 11개"
+  },
+  {
+    "kind": "quote",
+    "block": "그 조각들의 크기: “필요한 조각 바이트 합: 286092 bytes (279.4 KiB)” [S32]",
+    "value": "필요한 조각 바이트 합: 286092 bytes (279.4 KiB)",
+    "source": "S32",
+    "excerpt": "필요한 조각 바이트 합: 286092 bytes (279.4 KiB)"
+  },
+  {
+    "kind": "quote",
+    "block": "단일 가변 파일: “PretendardVariable.woff2 200 2057688 bytes” [S32]",
+    "value": "PretendardVariable.woff2 200 2057688 bytes",
+    "source": "S32",
+    "excerpt": "PretendardVariable.woff2 200 2057688 bytes"
+  },
+  {
+    "kind": "quote",
+    "block": "쓰는 글자만 남긴 맞춤 서브셋: “custom-subset.woff2 121104 bytes” [S32]",
+    "value": "custom-subset.woff2 121104 bytes",
+    "source": "S32",
+    "excerpt": "custom-subset.woff2 121104 bytes"
+  },
+  {
+    "kind": "quote",
+    "block": "Next.js 의 next/font 는 preload 기본값이 켜져 있다: “A boolean value that specifies whether the font should be preloaded or not. The default is true.” [S22]",
+    "value": "A boolean value that specifies whether the font should be preloaded or not. The default is true.",
+    "source": "S22",
+    "excerpt": "A boolean value that specifies whether the font should be preloaded or not. The default is true."
+  },
+  {
+    "kind": "quote",
+    "block": "web.dev 의 반론: “The fastest font to deliver is a font that isn't requested in the first place.” [S23]",
+    "value": "The fastest font to deliver is a font that isn't requested in the first place.",
+    "source": "S23",
+    "excerpt": "The fastest font to deliver is a font that isn't requested in the first place."
+  },
+  {
+    "kind": "quote",
+    "block": "라이선스는 SIL 오픈 폰트 라이선스라 자체 호스팅에 문제가 없다: “글꼴 단독 판매를 제외한 모든 상업적 행위 및 수정, 재배포가 가능합니다.” [S20]",
+    "value": "글꼴 단독 판매를 제외한 모든 상업적 행위 및 수정, 재배포가 가능합니다.",
+    "source": "S20",
+    "excerpt": "글꼴 단독 판매를 제외한 모든 상업적 행위 및 수정, 재배포가 가능합니다."
+  },
+  {
+    "kind": "quote",
+    "block": "KRDS 원칙: “컨테이너 높이 X 비율 1/8 (0.125) = radius” [S4]",
+    "value": "컨테이너 높이 X 비율 1/8 (0.125) = radius",
+    "source": "S4",
+    "excerpt": "컨테이너 높이 X 비율 1/8 (0.125) = radius"
+  },
+  {
+    "kind": "quote",
+    "block": "KRDS 의 버튼, 입력 줄: “Medium 4040 / 4848 / 5656 / 6464 6px Button Text input Textarea Select Carousel-Number Step indicator Pagination” [S4]",
+    "value": "Medium 4040 / 4848 / 5656 / 6464 6px Button Text input Textarea Select Carousel-Number Step indicator Pagination",
+    "source": "S4",
+    "excerpt": "Medium 4040 / 4848 / 5656 / 6464 6px Button Text input Textarea Select Carousel-Number Step indicator Pagination"
+  },
+  {
+    "kind": "quote",
+    "block": "Perplexity 분석의 반경 원칙: “Pills for modes, tabs and chips; 8px or 12px corners for buttons and cards.” [S11]",
+    "value": "Pills for modes, tabs and chips; 8px or 12px corners for buttons and cards.",
+    "source": "S11",
+    "excerpt": "Pills for modes, tabs and chips; 8px or 12px corners for buttons and cards."
+  },
+  {
+    "kind": "quote",
+    "block": "제안, 컨트롤: “--radius-control = 0.5rem” [S30]",
+    "value": "--radius-control = 0.5rem",
+    "source": "S30",
+    "excerpt": "--radius-control = 0.5rem"
+  },
+  {
+    "kind": "quote",
+    "block": "제안, 카드: “--radius-card = 0.75rem” [S30]",
+    "value": "--radius-card = 0.75rem",
+    "source": "S30",
+    "excerpt": "--radius-card = 0.75rem"
+  },
+  {
+    "kind": "quote",
+    "block": "제안, 알약 칩(기준 위치, 반경, 진료과, 토요일): “--radius-pill = 999px” [S30]",
+    "value": "--radius-pill = 999px",
+    "source": "S30",
+    "excerpt": "--radius-pill = 999px"
+  },
+  {
+    "kind": "quote",
+    "block": "제안, 진료과 태그: “--radius-tag = 0.25rem” [S30]",
+    "value": "--radius-tag = 0.25rem",
+    "source": "S30",
+    "excerpt": "--radius-tag = 0.25rem"
+  },
+  {
+    "kind": "quote",
+    "block": "주 검색 버튼: “--size-search = 3.5rem” [S30]",
+    "value": "--size-search = 3.5rem",
+    "source": "S30",
+    "excerpt": "--size-search = 3.5rem"
+  },
+  {
+    "kind": "quote",
+    "block": "일반 컨트롤: “--size-control = 3rem” [S30]",
+    "value": "--size-control = 3rem",
+    "source": "S30",
+    "excerpt": "--size-control = 3rem"
+  },
+  {
+    "kind": "quote",
+    "block": "칩: “--size-chip = 2.5rem” [S30]",
+    "value": "--size-chip = 2.5rem",
+    "source": "S30",
+    "excerpt": "--size-chip = 2.5rem"
+  },
+  {
+    "kind": "quote",
+    "block": "WCAG 의 최소 대상 크기는 이보다 훨씬 작다: “at least 24 by 24 CSS pixels” [S17]",
+    "value": "at least 24 by 24 CSS pixels",
+    "source": "S17",
+    "excerpt": "at least 24 by 24 CSS pixels"
+  },
+  {
+    "kind": "quote",
+    "block": "콘텐츠 최대 폭: “--container-max = 75rem” [S30]",
+    "value": "--container-max = 75rem",
+    "source": "S30",
+    "excerpt": "--container-max = 75rem"
+  },
+  {
+    "kind": "quote",
+    "block": "KRDS 근거: “최대 1200px의 콘텐츠 영역을 사용해 가독성을 높인다.” [S3]",
+    "value": "최대 1200px의 콘텐츠 영역을 사용해 가독성을 높인다.",
+    "source": "S3",
+    "excerpt": "최대 1200px의 콘텐츠 영역을 사용해 가독성을 높인다."
+  },
+  {
+    "kind": "quote",
+    "block": "간격 토큰 이름의 숫자는 가장 작은 간격 단위의 배수다. 가장 작은 단위: “--space-1 = 0.25rem” [S30]",
+    "value": "--space-1 = 0.25rem",
+    "source": "S30",
+    "excerpt": "--space-1 = 0.25rem"
+  },
+  {
+    "kind": "quote",
+    "block": "KRDS 근거: “모든 간격은 8-point grid system을 기준으로” [S3]",
+    "value": "모든 간격은 8-point grid system을 기준으로",
+    "source": "S3",
+    "excerpt": "모든 간격은 8-point grid system을 기준으로"
+  },
+  {
+    "kind": "quote",
+    "block": "NHS 카드도 1px 선을 쓴다: “$nhsuk-card-border-width: 1px;” [S10]",
+    "value": "$nhsuk-card-border-width: 1px;",
+    "source": "S10",
+    "excerpt": "$nhsuk-card-border-width: 1px;"
+  },
+  {
+    "kind": "number",
+    "block": "NHS 카드도 1px 선을 쓴다: “$nhsuk-card-border-width: 1px;” [S10]",
+    "value": "1px",
+    "source": "S10",
+    "excerpt": "$nhsuk-card-border-width: 1px;"
+  },
+  {
+    "kind": "quote",
+    "block": "NerdWallet 분석은 민트 면을 높이 대신 쓴다: “it is the system's substitute for elevation.” [S12]",
+    "value": "it is the system's substitute for elevation.",
+    "source": "S12",
+    "excerpt": "it is the system's substitute for elevation."
+  },
+  {
+    "kind": "quote",
+    "block": "NerdWallet 공식 CSS 의 민트: “--color-green-extra-light:#effcf8” [S14]",
+    "value": "--color-green-extra-light:#effcf8",
+    "source": "S14",
+    "excerpt": "--color-green-extra-light:#effcf8"
+  },
+  {
+    "kind": "quote",
+    "block": "포커스 링: “--focus-ring = 3px solid var(--color-focus)” [S30]",
+    "value": "--focus-ring = 3px solid var(--color-focus)",
+    "source": "S30",
+    "excerpt": "--focus-ring = 3px solid var(--color-focus)"
+  },
+  {
+    "kind": "quote",
+    "block": "링과 요소 사이 간격: “--focus-offset = 2px” [S30]",
+    "value": "--focus-offset = 2px",
+    "source": "S30",
+    "excerpt": "--focus-offset = 2px"
+  },
+  {
+    "kind": "quote",
+    "block": "포커스 외형(Focus Appearance) 기준은 AA 가 아니라 AAA 다: “How to Meet Focus Appearance (Level AAA)” [S17]. 그래도 위 링은 그 기준의 두께 조건을 넘도록 잡았다.",
+    "value": "How to Meet Focus Appearance (Level AAA)",
+    "source": "S17",
+    "excerpt": "How to Meet Focus Appearance (Level AAA)"
+  },
+  {
+    "kind": "quote",
+    "block": "모션은 색 전환 하나: “--duration-fast = 150ms” [S30]",
+    "value": "--duration-fast = 150ms",
+    "source": "S30",
+    "excerpt": "--duration-fast = 150ms"
+  },
+  {
+    "kind": "quote",
+    "block": "prefers-reduced-motion 에서는 꺼진다: “--duration-fast = 0ms” [S30]",
+    "value": "--duration-fast = 0ms",
+    "source": "S30",
+    "excerpt": "--duration-fast = 0ms"
+  },
+  {
+    "kind": "quote",
+    "block": "DTCG 의 핵심 규칙: “$value is the only required property” [S19]",
+    "value": "$value is the only required property",
+    "source": "S19",
+    "excerpt": "$value is the only required property"
+  },
+  {
+    "kind": "quote",
+    "block": "대비 계산(tools/contrast.mjs): “조합 39개, 미달 0개” [S30]",
+    "value": "조합 39개, 미달 0개",
+    "source": "S30",
+    "excerpt": "조합 39개, 미달 0개"
+  },
+  {
+    "kind": "quote",
+    "block": "가장 낮은 글자 조합: “약한 글자 / 비활성 면: --color-text-muted #546066 on --color-bg-disabled #e3e7e8 = 5.20:1 (기준 4.5:1 통과)” [S30]",
+    "value": "약한 글자 / 비활성 면: --color-text-muted #546066 on --color-bg-disabled #e3e7e8 = 5.20:1 (기준 4.5:1 통과)",
+    "source": "S30",
+    "excerpt": "약한 글자 / 비활성 면: --color-text-muted #546066 on --color-bg-disabled #e3e7e8 = 5.20:1 (기준 4.5:1 통과)"
+  },
+  {
+    "kind": "quote",
+    "block": "가장 낮은 비텍스트 조합: “컨트롤 테두리 / 민트 면 (비텍스트): --color-border-control #6f777a on --color-bg-accent #e8f9fb = 4.22:1 (기준 3:1 통과)” [S30]",
+    "value": "컨트롤 테두리 / 민트 면 (비텍스트): --color-border-control #6f777a on --color-bg-accent #e8f9fb = 4.22:1 (기준 3:1 통과)",
+    "source": "S30",
+    "excerpt": "컨트롤 테두리 / 민트 면 (비텍스트): --color-border-control #6f777a on --color-bg-accent #e8f9fb = 4.22:1 (기준 3:1 통과)"
+  },
+  {
+    "kind": "quote",
+    "block": "매직넘버 반증(글자 대비 기준이 걸리는 쌍): “등급 차 50 이상 쌍 83개, 최소 대비 4.54:1” [S39]",
+    "value": "등급 차 50 이상 쌍 83개, 최소 대비 4.54:1",
+    "source": "S39",
+    "excerpt": "등급 차 50 이상 쌍 83개, 최소 대비 4.54:1"
+  },
+  {
+    "kind": "quote",
+    "block": "매직넘버 반증(비텍스트 대비 기준이 걸리는 쌍): “등급 차 40 이상 50 미만 쌍 34개, 최소 대비 3.62:1” [S39]",
+    "value": "등급 차 40 이상 50 미만 쌍 34개, 최소 대비 3.62:1",
+    "source": "S39",
+    "excerpt": "등급 차 40 이상 50 미만 쌍 34개, 최소 대비 3.62:1"
+  },
+  {
+    "kind": "quote",
+    "block": "견본 렌더(Playwright, 모바일과 데스크톱): “가로 넘침 또는 오류가 있는 화면: 0개” [S33]",
+    "value": "가로 넘침 또는 오류가 있는 화면: 0개",
+    "source": "S33",
+    "excerpt": "가로 넘침 또는 오류가 있는 화면: 0개"
+  },
+  {
+    "kind": "quote",
+    "block": "과제 조건 대응: “모바일 390px와 데스크톱 1440px에 대응하고” [S36]",
+    "value": "모바일 390px와 데스크톱 1440px에 대응하고",
+    "source": "S36",
+    "excerpt": "모바일 390px와 데스크톱 1440px에 대응하고"
+  },
+  {
+    "kind": "quote",
+    "block": "흑연 버튼안. Perplexity 분석은 채움 버튼을 흑연 하나로 본다: 흑연 색이 “is the only filled action color; secondary actions are tonal grey or hairline outlines.” [S11]",
+    "value": "is the only filled action color; secondary actions are tonal grey or hairline outlines.",
+    "source": "S11",
+    "excerpt": "is the only filled action color; secondary actions are tonal grey or hairline outlines."
+  },
+  {
+    "kind": "quote",
+    "block": "공식 CSS 에도 흑연이 있다: “--odin-light-2000:#252525” [S13]",
+    "value": "--odin-light-2000:#252525",
+    "source": "S13",
+    "excerpt": "--odin-light-2000:#252525"
+  },
+  {
+    "kind": "quote",
+    "block": "업폴 파랑안. 업폴 사이트 CSS 의 주색: “--color-primary-600:#3762f2” [S16]",
+    "value": "--color-primary-600:#3762f2",
+    "source": "S16",
+    "excerpt": "--color-primary-600:#3762f2"
+  },
+  {
+    "kind": "quote",
+    "block": "그러나 업폴 로고 자체는 짙은 타일이다: “fill=\"#1A1B1C\"” [S15]. 또 파랑을 행동 색으로 쓰면 안내 알림의 파랑과 섞인다. 그래서 채택하지 않았다.",
+    "value": "fill=\"#1A1B1C\"",
+    "source": "S15",
+    "excerpt": "fill=\"#1A1B1C\""
+  },
+  {
+    "kind": "quote",
+    "block": "연한 페이지 바탕안. NHS 는 흰 바탕을 피한다: “recommends dark text on a light, but not white, background” [S8]",
+    "value": "recommends dark text on a light, but not white, background",
+    "source": "S8",
+    "excerpt": "recommends dark text on a light, but not white, background"
+  }
+]

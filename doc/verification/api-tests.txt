@@ -1,0 +1,23 @@
+ RUN  v5.1.2 /Users/pgkim/projects/upfall_candidate_assignment
+ ✓ tests/api/clinics.test.ts > GET /api/clinics > S1: 결과 ID 순서와 거리가 cases.json과 일치한다 10ms
+ ✓ tests/api/clinics.test.ts > GET /api/clinics > S2: 결과 ID 순서와 거리가 cases.json과 일치한다 0ms
+ ✓ tests/api/clinics.test.ts > GET /api/clinics > S3: 결과 ID 순서와 거리가 cases.json과 일치한다 0ms
+ ✓ tests/api/clinics.test.ts > GET /api/clinics > S4: 결과 ID 순서와 거리가 cases.json과 일치한다 0ms
+ ✓ tests/api/clinics.test.ts > GET /api/clinics > S1 응답은 필터와 출발점 정보를 포함한다 0ms
+ ✓ tests/api/clinics.test.ts > GET /api/clinics > 응답 헤더는 no-store와 JSON 콘텐츠 타입이다 0ms
+ ✓ tests/api/clinics.test.ts > GET /api/clinics > S5: lat=91&lng=127&radiusKm=3 는 400 INVALID_QUERY 이고 내부 정보를 노출하지 않는다 0ms
+ ✓ tests/api/clinics.test.ts > GET /api/clinics > S5: preset=gangnam&radiusKm=-1 는 400 INVALID_QUERY 이고 내부 정보를 노출하지 않는다 0ms
+ ✓ tests/api/clinics.test.ts > GET /api/clinics > S5: 400 로그에는 원본 좌표 값이 남지 않는다 0ms
+ ✓ tests/api/clinics.test.ts > GET /api/clinics/[id] > S6: 없는 ID는 404 NOT_FOUND 0ms
+ ✓ tests/api/clinics.test.ts > GET /api/clinics/[id] > S6: C01은 200과 전체 레코드를 돌려준다 0ms
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  19:27:24
+   Duration  108ms (import 57%, tests 28%, transform 12%, worker 3%)
+
+# 실서버 스모크 (pnpm build && pnpm start --port 3000)
+GET /api/clinics?preset=gangnam&radiusKm=3 -> count 5, C01:0, C02:0.8406, C07:1.2513, C06:1.8821, C03:2.0254
+GET /api/clinics?lat=91&lng=127&radiusKm=3 -> 400 INVALID_QUERY (issues: lat), 스택 없음
+GET /api/clinics/C99 -> 404 NOT_FOUND
+HEAD /api/clinics/C01 -> 200, cache-control: no-store, content-type: application/json; charset=utf-8
+서버 로그: {"level":"info","route":"/api/clinics","status":400,"fields":["lat"]} (원값 미기록)

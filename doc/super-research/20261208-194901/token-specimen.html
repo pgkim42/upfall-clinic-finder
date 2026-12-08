@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>토큰 견본: 업폴 데모클리닉 디자인 토큰 연구</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* 견본 전용 스타일. 값은 모두 tokens.css 의 var() 만 쓴다. */
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--font-sans); font-size: var(--text-body); line-height: var(--leading-body); color: var(--color-text); background: var(--color-bg-page); word-break: keep-all; overflow-wrap: anywhere; }
+  h1, h2, h3 { margin: 0; line-height: var(--leading-heading); font-weight: var(--weight-bold); }
+  h1 { font-size: var(--text-h1); }
+  h2 { font-size: var(--text-h2); }
+  h3 { font-size: var(--text-h3); }
+  p { margin: 0; }
+  a { color: var(--color-link); text-underline-offset: 0.2em; }
+  a:hover { color: var(--color-action-hover); }
+  :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+  .wrap { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--page-gutter); }
+  .notice-bar { background: var(--color-info-bg); border-bottom: 1px solid var(--color-border-subtle); font-size: var(--text-small); padding: var(--space-2) 0; }
+  .site-header { border-bottom: 1px solid var(--color-border-subtle); }
+  .site-header .wrap { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; justify-content: space-between; min-height: var(--size-control); }
+  .logo { font-weight: var(--weight-bold); color: var(--color-text); text-decoration: none; }
+  .nav { display: flex; gap: var(--space-4); }
+  .nav a { display: inline-flex; align-items: center; min-height: var(--size-control); color: var(--color-text-secondary); text-decoration: none; font-weight: var(--weight-bold); }
+  .nav a[aria-current="page"] { color: var(--color-text); box-shadow: inset 0 -3px 0 var(--color-action); }
+  .hero { background: var(--color-bg-accent); padding: var(--space-10) 0 var(--space-8); }
+  .hero p.lead { color: var(--color-text-secondary); margin-top: var(--space-2); }
+  form.search { margin-top: var(--space-6); display: grid; gap: var(--space-4); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--size-control); padding: 0 var(--space-6); border: 0; border-radius: var(--radius-control); background: var(--color-action); color: var(--color-text-on-action); font: inherit; font-weight: var(--weight-bold); cursor: pointer; transition: background-color var(--duration-fast); }
+  .btn:hover { background: var(--color-action-hover); }
+  .btn:active { background: var(--color-action-active); }
+  .btn--search { min-height: var(--size-search); padding: 0 var(--space-10); }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { font-size: var(--text-small); font-weight: var(--weight-bold); color: var(--color-text-secondary); margin-bottom: var(--space-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .filters { display: grid; gap: var(--space-4); }
+  .chip { position: relative; display: inline-flex; align-items: center; min-height: var(--size-chip); padding: 0 var(--space-4); border: 1px solid var(--color-border-control); border-radius: var(--radius-pill); background: var(--color-bg-page); font-size: var(--text-small); cursor: pointer; }
+  .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .chip:has(input:checked) { border: 2px solid var(--color-border-selected); padding: 0 calc(var(--space-4) - 1px); font-weight: var(--weight-bold); color: var(--color-action-hover); }
+  .chip:has(input:focus-visible) { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+  .results { padding-block: var(--space-8) var(--space-12); display: grid; gap: var(--space-4); }
+  .summary { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); align-items: baseline; justify-content: space-between; }
+  .summary p { color: var(--color-text-muted); font-size: var(--text-small); }
+  ol.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  .card { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-card); padding: var(--card-padding); display: grid; gap: var(--space-3); background: var(--color-bg-page); }
+  .card-head { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: baseline; justify-content: space-between; }
+  .metric { font-size: var(--text-metric); font-weight: var(--weight-bold); font-variant-numeric: tabular-nums; line-height: var(--leading-heading); }
+  .metric small { font-size: var(--text-small); font-weight: var(--weight-regular); color: var(--color-text-muted); margin-left: var(--space-1); }
+  .facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--text-small); color: var(--color-text-secondary); font-variant-numeric: tabular-nums; }
+  .tag { display: inline-flex; align-items: center; padding: 0 var(--space-2); border-radius: var(--radius-tag); background: var(--color-bg-tag); color: var(--teal-70); font-size: var(--text-small); font-weight: var(--weight-bold); }
+  .notice { border-radius: var(--radius-card); padding: var(--space-4) var(--space-5); display: grid; gap: var(--space-2); }
+  .notice--info { background: var(--color-info-bg); border: 1px solid var(--color-info-text); }
+  .notice--info strong { color: var(--color-info-text); }
+  .notice--error { background: var(--color-error-bg); border: 1px solid var(--color-error-border); }
+  .notice--error strong { color: var(--color-error-text); }
+  .specimen { background: var(--color-bg-subtle); padding: var(--space-10) 0 var(--space-16); border-top: 1px solid var(--color-border-subtle); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); gap: var(--space-2); margin-top: var(--space-4); }
+  .sw { border: 1px solid var(--color-border-subtle); border-radius: var(--radius-control); overflow: hidden; background: var(--color-bg-page); font-size: var(--text-small); }
+  .sw div { height: var(--size-control); }
+  .sw p { padding: var(--space-1) var(--space-2); font-variant-numeric: tabular-nums; }
+  .type { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
+  @media (min-width: 1024px) {
+    form.search { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+    form.search .filters { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-6); }
+    .btn--search { justify-self: start; }
+  }
+</style>
+</head>
+<body>
+  <div class="notice-bar"><div class="wrap">모든 기관, 주소, 운영정보는 가상이며 좌표는 거리 계산 연습용입니다.</div></div>
+  <header class="site-header"><div class="wrap">
+    <a class="logo" href="#">업폴 데모클리닉</a>
+    <nav class="nav" aria-label="주 메뉴"><a href="#" aria-current="page">지점 검색</a><a href="#">전체 지점</a></nav>
+  </div></header>
+
+  <main>
+    <section class="hero"><div class="wrap">
+      <h1>가까운 지점 찾기</h1>
+      <p class="lead">기준 위치를 고르고 반경, 진료과, 토요일 운영 조건으로 좁혀 보세요.</p>
+      <form class="search" role="search" aria-label="지점 검색" onsubmit="return false">
+        <fieldset>
+          <legend>기준 위치</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="origin" checked>강남 기준점</label>
+            <label class="chip"><input type="radio" name="origin">서울역 기준점</label>
+            <label class="chip"><input type="radio" name="origin">홍대 기준점</label>
+            <label class="chip"><input type="radio" name="origin">현재 위치 사용</label>
+          </div>
+        </fieldset>
+        <div class="filters">
+          <fieldset>
+            <legend>반경</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="r">1km</label>
+              <label class="chip"><input type="radio" name="r" checked>3km</label>
+              <label class="chip"><input type="radio" name="r">5km</label>
+              <label class="chip"><input type="radio" name="r">10km</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>진료과</legend>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="s" checked>전체</label>
+              <label class="chip"><input type="radio" name="s">내과</label>
+              <label class="chip"><input type="radio" name="s">치과</label>
+              <label class="chip"><input type="radio" name="s">피부과</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>운영</legend>
+            <div class="chips"><label class="chip"><input type="checkbox">토요일 운영만</label></div>
+          </fieldset>
+        </div>
+        <button class="btn btn--search" type="submit">검색</button>
+      </form>
+    </div></section>
+
+    <section class="results wrap" aria-labelledby="summary-title">
+      <div class="summary">
+        <h2 id="summary-title">강남 기준점에서 3km 이내 5곳</h2>
+        <p>가까운 순, 진료과 전체, 토요일 조건 없음</p>
+      </div>
+      <ol class="cards">
+        <li><article class="card">
+          <div class="card-head"><h3>업폴 데모클리닉 강남점 (가상)</h3><p class="metric">0.00km<small>기준점에서</small></p></div>
+          <div class="facts"><span class="tag">내과</span><span>평일 09:00-18:00</span><span>토요일 09:00-13:00</span><span>주차 가능</span></div>
+          <a href="#">상세 보기</a>
+        </article></li>
+        <li><article class="card">
+          <div class="card-head"><h3>업폴 데모클리닉 역삼점 (가상)</h3><p class="metric">0.84km<small>기준점에서</small></p></div>
+          <div class="facts"><span class="tag">피부과</span><span>평일 10:00-19:00</span><span>토요일 휴무</span><span>주차 불가</span></div>
+          <a href="#">상세 보기</a>
+        </article></li>
+      </ol>
+      <div class="notice notice--info" role="status"><strong>조건에 맞는 지점이 없습니다</strong><p>반경을 넓히거나 진료과 조건을 풀어 보세요.</p></div>
+      <div class="notice notice--error" role="alert"><strong>검색 결과를 불러오지 못했습니다</strong><p>잠시 뒤 다시 시도해 주세요.</p><div><button class="btn" type="button">다시 시도</button></div></div>
+    </section>
+
+    <section class="specimen" aria-labelledby="palette-title"><div class="wrap">
+      <h2 id="palette-title">토큰 견본</h2>
+      <div class="swatches">
+        <div class="sw"><div style="background: var(--color-text)"></div><p>text gray-90</p></div>
+        <div class="sw"><div style="background: var(--color-text-secondary)"></div><p>secondary gray-70</p></div>
+        <div class="sw"><div style="background: var(--color-text-muted)"></div><p>muted gray-60</p></div>
+        <div class="sw"><div style="background: var(--color-border-control)"></div><p>control gray-50</p></div>
+        <div class="sw"><div style="background: var(--color-border-subtle)"></div><p>subtle gray-20</p></div>
+        <div class="sw"><div style="background: var(--color-bg-subtle)"></div><p>subtle bg gray-5</p></div>
+        <div class="sw"><div style="background: var(--color-action)"></div><p>action teal-60</p></div>
+        <div class="sw"><div style="background: var(--color-action-hover)"></div><p>hover teal-70</p></div>
+        <div class="sw"><div style="background: var(--color-focus)"></div><p>focus teal-80</p></div>
+        <div class="sw"><div style="background: var(--color-bg-tag)"></div><p>tag teal-10</p></div>
+        <div class="sw"><div style="background: var(--color-bg-accent)"></div><p>accent teal-5</p></div>
+        <div class="sw"><div style="background: var(--color-error-text)"></div><p>error red-60</p></div>
+        <div class="sw"><div style="background: var(--color-info-text)"></div><p>info blue-60</p></div>
+        <div class="sw"><div style="background: var(--color-success-text)"></div><p>success green-60</p></div>
+      </div>
+      <div class="type">
+        <p style="font-size: var(--text-h1); font-weight: var(--weight-bold); line-height: var(--leading-heading)">h1 가까운 지점 찾기</p>
+        <p style="font-size: var(--text-h2); font-weight: var(--weight-bold); line-height: var(--leading-heading)">h2 운영시간</p>
+        <p style="font-size: var(--text-h3); font-weight: var(--weight-bold); line-height: var(--leading-heading)">h3 업폴 데모클리닉 강남점</p>
+        <p>본문 평일 09:00-18:00, 토요일 09:00-13:00 운영합니다.</p>
+        <p style="font-size: var(--text-small); color: var(--color-text-muted)">small 정보 출처: 공통 데이터, 갱신일 2026-12-08</p>
+      </div>
+    </div></section>
+  </main>
+</body>
+</html>

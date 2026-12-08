@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>가까운 지점 찾기 - 강남 기준점 3km 결과</title>
+<link rel="stylesheet" href="mockup.css">
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+<div class="demo-notice" role="note" aria-label="가상 기관 안내">
+  <div class="container demo-notice__inner">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/></svg>
+    <p>모든 기관·주소·운영정보는 가상이며 좌표는 거리 계산 연습용입니다. 실제 의료기관 안내에 사용하지 마세요.</p>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__brand" href="search-initial.html">업폴 데모클리닉</a>
+    <nav aria-label="주요 메뉴">
+      <ul class="site-nav">
+        <li><a href="search-initial.html" aria-current="page">지점 검색</a></li>
+        <li><a href="clinics.html">전체 지점</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <h1 id="hero-h">가까운 업폴 데모클리닉 지점을 찾아 보세요</h1>
+        <p class="hero__lead">기준 위치를 고르고 검색하면 가까운 순서로 알려 드립니다.</p>
+      </div>
+      <form class="composer" id="search-form" role="search" aria-label="지점 검색" action="search-results.html" method="get">
+    <div class="composer__main">
+      <fieldset aria-describedby="preset-help">
+        <legend class="composer__label">기준 위치</legend>
+        <div class="pill-row">
+          <label class="pill"><input class="pill__input" type="radio" name="preset" value="gangnam" checked><span class="pill__face">강남 기준점</span></label>
+            <label class="pill"><input class="pill__input" type="radio" name="preset" value="seoul-station"><span class="pill__face">서울역 기준점</span></label>
+            <label class="pill"><input class="pill__input" type="radio" name="preset" value="hongdae"><span class="pill__face">홍대 기준점</span></label>
+          <label class="pill"><input class="pill__input" type="radio" name="preset" value="current"><span class="pill__face"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>현재 위치 사용</span></label>
+        </div>
+        <p class="muted composer__help" id="preset-help">현재 위치를 쓰면 검색할 때 브라우저가 위치 권한을 물어봅니다.</p>
+      </fieldset>
+    </div>
+    <div class="composer__filters" role="group" aria-label="검색 조건">
+      <div class="pill-select"><label class="pill-select__name" for="radius">반경</label><select id="radius" name="radiusKm"><option value="1">1km</option><option value="3" selected>3km</option><option value="5">5km</option><option value="10">10km</option></select><svg class="icon pill-select__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></div>
+      <div class="pill-select"><label class="pill-select__name" for="specialty">진료과</label><select id="specialty" name="specialty"><option value="" selected>전체</option><option value="내과">내과</option><option value="치과">치과</option><option value="피부과">피부과</option></select><svg class="icon pill-select__chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></div>
+      <label class="pill"><input class="pill__input" type="checkbox" name="saturday" value="true"><span class="pill__face"><span class="pill__box"><svg class="pill__tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>토요일 운영</span></label>
+    </div>
+    <button class="btn btn--primary btn--search" type="submit"><span class="btn__spinner" aria-hidden="true"></span><span class="btn__label">검색</span></button>
+  </form>
+    </div>
+  </section>
+  <section class="container results" aria-labelledby="results-h">
+    
+    <div class="summary" aria-live="polite">
+      <div class="summary__text">
+        <h2 id="results-h" tabindex="-1">강남 기준점에서 3km 이내 5곳, 가까운 순</h2>
+        <p class="muted">진료과 전체, 토요일 운영 조건 없음</p>
+      </div>
+      <div class="share">
+        <button class="btn btn--secondary" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>검색 조건 링크 복사</button>
+        <p class="share__status" role="status"></p>
+      </div>
+    </div>
+    <ol class="result-list">
+      <li>
+        <article class="card result" aria-labelledby="r1-name">
+          <div class="result__top">
+            <span class="result__rank" aria-hidden="true">1</span>
+            <div class="result__id">
+              <h3 class="result__name" id="r1-name">업폴 데모클리닉 강남점 (가상)</h3>
+              <span class="badge">내과</span>
+            </div>
+            <p class="result__dist"><span class="result__km">0.00km</span><span class="result__from">기준점에서</span></p>
+          </div>
+          <div class="result__body result__body--row">
+            <dl class="specs specs--row">
+            <div class="spec"><dt>평일</dt><dd>09:00-18:00</dd></div>
+            <div class="spec"><dt>토요일</dt><dd class="spec__yes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><span>09:00-13:00 운영</span></dd></div>
+            <div class="spec"><dt>주차</dt><dd class="spec__yes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><span>가능</span></dd></div>
+            </dl>
+            <a class="result__link" href="clinic-c01.html">상세 보기<span class="sr-only"> 업폴 데모클리닉 강남점 (가상)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="card result" aria-labelledby="r2-name">
+          <div class="result__top">
+            <span class="result__rank" aria-hidden="true">2</span>
+            <div class="result__id">
+              <h3 class="result__name" id="r2-name">업폴 데모클리닉 역삼점 (가상)</h3>
+              <span class="badge">피부과</span>
+            </div>
+            <p class="result__dist"><span class="result__km">0.84km</span><span class="result__from">기준점에서</span></p>
+          </div>
+          <div class="result__body result__body--row">
+            <dl class="specs specs--row">
+            <div class="spec"><dt>평일</dt><dd>10:00-19:00</dd></div>
+            <div class="spec"><dt>토요일</dt><dd class="spec__no"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg><span>휴무</span></dd></div>
+            <div class="spec"><dt>주차</dt><dd class="spec__no"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg><span>불가</span></dd></div>
+            </dl>
+            <a class="result__link" href="clinics.html#clinic-c02">상세 보기<span class="sr-only"> 업폴 데모클리닉 역삼점 (가상)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="card result" aria-labelledby="r3-name">
+          <div class="result__top">
+            <span class="result__rank" aria-hidden="true">3</span>
+            <div class="result__id">
+              <h3 class="result__name" id="r3-name">업폴 데모클리닉 교대점 (가상)</h3>
+              <span class="badge">치과</span>
+            </div>
+            <p class="result__dist"><span class="result__km">1.25km</span><span class="result__from">기준점에서</span></p>
+          </div>
+          <div class="result__body result__body--row">
+            <dl class="specs specs--row">
+            <div class="spec"><dt>평일</dt><dd>09:30-18:30</dd></div>
+            <div class="spec"><dt>토요일</dt><dd class="spec__yes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><span>09:30-13:00 운영</span></dd></div>
+            <div class="spec"><dt>주차</dt><dd class="spec__yes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><span>가능</span></dd></div>
+            </dl>
+            <a class="result__link" href="clinics.html#clinic-c07">상세 보기<span class="sr-only"> 업폴 데모클리닉 교대점 (가상)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="card result" aria-labelledby="r4-name">
+          <div class="result__top">
+            <span class="result__rank" aria-hidden="true">4</span>
+            <div class="result__id">
+              <h3 class="result__name" id="r4-name">업폴 데모클리닉 서초점 (가상)</h3>
+              <span class="badge">내과</span>
+            </div>
+            <p class="result__dist"><span class="result__km">1.88km</span><span class="result__from">기준점에서</span></p>
+          </div>
+          <div class="result__body result__body--row">
+            <dl class="specs specs--row">
+            <div class="spec"><dt>평일</dt><dd>09:00-18:00</dd></div>
+            <div class="spec"><dt>토요일</dt><dd class="spec__no"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg><span>휴무</span></dd></div>
+            <div class="spec"><dt>주차</dt><dd class="spec__no"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg><span>불가</span></dd></div>
+            </dl>
+            <a class="result__link" href="clinics.html#clinic-c06">상세 보기<span class="sr-only"> 업폴 데모클리닉 서초점 (가상)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </li>
+      <li>
+        <article class="card result" aria-labelledby="r5-name">
+          <div class="result__top">
+            <span class="result__rank" aria-hidden="true">5</span>
+            <div class="result__id">
+              <h3 class="result__name" id="r5-name">업폴 데모클리닉 선릉점 (가상)</h3>
+              <span class="badge">내과</span>
+            </div>
+            <p class="result__dist"><span class="result__km">2.03km</span><span class="result__from">기준점에서</span></p>
+          </div>
+          <div class="result__body result__body--row">
+            <dl class="specs specs--row">
+            <div class="spec"><dt>평일</dt><dd>09:00-18:00</dd></div>
+            <div class="spec"><dt>토요일</dt><dd class="spec__yes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><span>09:00-14:00 운영</span></dd></div>
+            <div class="spec"><dt>주차</dt><dd class="spec__yes"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg><span>가능</span></dd></div>
+            </dl>
+            <a class="result__link" href="clinics.html#clinic-c03">상세 보기<span class="sr-only"> 업폴 데모클리닉 선릉점 (가상)</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p>이 사이트는 채용 과제용 가상 기관 안내입니다. 데이터 출처: Upfall 채용 과제 공통 데이터 v1.0, 갱신일 2026-12-08.</p>
+  </div>
+</footer>
+</body>
+</html>

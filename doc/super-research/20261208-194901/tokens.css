@@ -1,0 +1,139 @@
+/*
+ * 업폴 데모클리닉 디자인 토큰 제안 (연구 산출물, 2026-12-08)
+ * 근거와 계보: 같은 폴더 SYNTHESIS.md. 이 파일은 연구 결과이며 루트 DESIGN.md 를 대체하지 않는다.
+ *
+ * 색 규칙 하나 (USWDS, KRDS 의 매직넘버):
+ *   단계 숫자는 밝기 등급이다(0 흰색, 100 검정). 두 색의 등급 차이가 50 이상이면 대비 4.5:1, 40 이상이면 3:1 이상이다.
+ *   그래서 글자는 60 이상, 면은 10 이하, 컨트롤 테두리와 아이콘은 50 이상만 쓴다. 장식 선은 20.
+ *   새 색이 필요하면 tools/grade-palette.mjs 로 같은 등급 휘도에 맞춰 만든다.
+ */
+
+:root {
+  /* 1. 원시 색 (등급 팔레트) */
+  --white: #ffffff;
+
+  --gray-5: #f3f7f8;
+  --gray-10: #e3e7e8;
+  --gray-20: #c8ccce;
+  --gray-50: #6f777a;
+  --gray-60: #546066;
+  --gray-70: #3a474d;
+  --gray-90: #061f29;
+
+  --teal-5: #e8f9fb;
+  --teal-10: #d3eaec;
+  --teal-20: #b0d2d5;
+  --teal-50: #01838c;
+  --teal-60: #016a71;
+  --teal-70: #054d52;
+  --teal-80: #01363a;
+
+  --red-5: #fff4f1;
+  --red-50: #de3311;
+  --red-60: #b62303;
+
+  --blue-5: #eff7ff;
+  --blue-60: #0661a4;
+
+  --green-5: #e8fbea;
+  --green-60: #1d6c30;
+
+  /* 2. 역할 색: 컴포넌트는 이것만 쓴다 */
+  --color-text: var(--gray-90);
+  --color-text-secondary: var(--gray-70);
+  --color-text-muted: var(--gray-60);
+  --color-text-on-action: var(--white);
+
+  --color-bg-page: var(--white);
+  --color-bg-subtle: var(--gray-5);
+  --color-bg-accent: var(--teal-5);
+  --color-bg-tag: var(--teal-10);
+  --color-bg-disabled: var(--gray-10);
+
+  --color-border-control: var(--gray-50);
+  --color-border-subtle: var(--gray-20);
+  --color-border-selected: var(--teal-60);
+
+  --color-action: var(--teal-60);
+  --color-action-hover: var(--teal-70);
+  --color-action-active: var(--teal-80);
+  --color-link: var(--teal-60);
+  --color-focus: var(--teal-80);
+
+  --color-error-text: var(--red-60);
+  --color-error-border: var(--red-50);
+  --color-error-bg: var(--red-5);
+  --color-info-text: var(--blue-60);
+  --color-info-bg: var(--blue-5);
+  --color-success-text: var(--green-60);
+  --color-success-bg: var(--green-5);
+
+  /* 3. 글꼴: 기본은 시스템 한글 글꼴. Pretendard 를 쓰려면 맨 앞에 "Pretendard Variable" 하나만 더한다 */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --weight-regular: 400;
+  --weight-bold: 700;
+
+  /* 4. 글자 크기 (모바일 값, 1024px 이상은 아래 미디어 쿼리에서 바뀐다) */
+  --text-h1: 1.75rem;
+  --text-h2: 1.375rem;
+  --text-h3: 1.1875rem;
+  --text-metric: 1.5rem;
+  --text-body: 1rem;
+  --text-small: 0.9375rem;
+
+  --leading-heading: 1.35;
+  --leading-body: 1.6;
+
+  /* 5. 간격 (4px 단위, 숫자 x 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* 6. 반경 */
+  --radius-tag: 0.25rem;
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-pill: 999px;
+
+  /* 7. 크기 */
+  --size-search: 3.5rem;
+  --size-control: 3rem;
+  --size-chip: 2.5rem;
+  --size-icon: 1.25rem;
+  --container-max: 75rem;
+  --page-gutter: var(--space-4);
+  --card-padding: var(--space-5);
+
+  /* 8. 포커스와 모션 */
+  --focus-ring: 3px solid var(--color-focus);
+  --focus-offset: 2px;
+  --duration-fast: 150ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --page-gutter: var(--space-6);
+    --card-padding: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --text-h1: 2.5rem;
+    --text-h2: 1.5rem;
+    --text-body: 1.0625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+  }
+}

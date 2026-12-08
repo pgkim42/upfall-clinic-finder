@@ -1,0 +1,5 @@
+ RUN  v5.1.2 /Users/pgkim/projects/upfall_candidate_assignment
+ Test Files  3 passed (3)
+      Tests  34 passed (34)
+   Start at  19:27:24
+   Duration  101ms (import 78%, transform 11%, tests 6%, worker 4%)
