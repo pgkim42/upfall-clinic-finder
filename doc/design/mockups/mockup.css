@@ -559,7 +559,9 @@ a:hover {
 
 .pill-select select {
   appearance: none;
-  height: calc(var(--control-h) - 2px);
+  /* 알약 테두리(1px) 안쪽까지 덮어 실제 select 터치 영역이 컨트롤 높이(44px) 전체가 되게 한다 */
+  height: var(--control-h);
+  margin: -1px 0;
   padding: 0 calc(var(--space-4) + var(--icon) + var(--space-1)) 0 0;
   background: transparent;
   border: 0;
