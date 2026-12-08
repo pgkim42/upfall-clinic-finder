@@ -3,9 +3,9 @@
 Upfall 개발자 채용 과제 제출물입니다. 공통 데이터 10개 지점으로 가까운 순 검색, 지점별 고정 URL 상세 페이지, 서버 API, GEO 적용(초기 HTML, 메타, JSON-LD, sitemap, robots)을 만들고 Vercel 에 HTTPS 로 배포했습니다.
 
 - 접속 URL: https://upfall-clinic-finder-ebon.vercel.app
-- 저장소(비공개): https://github.com/pgkim42/upfall-clinic-finder
+- 저장소(공개): https://github.com/pgkim42/upfall-clinic-finder
 - 제출 커밋: 이 README 를 담은 `main` 의 마지막 커밋입니다(커밋은 자기 SHA 를 담을 수 없어 SHA 는 제출 메일에 적습니다. `git log -1 --format=%H origin/main` 으로 확인). 앱 코드를 검증한 배포 커밋은 [이전 SHA 생략] 이고, 두 커밋 사이의 차이가 문서뿐이라는 기록은 `doc/verification/README.md` 에 있습니다.
-- 평가자 초대: 대기 중입니다. 평가자 GitHub ID 를 받은 뒤 읽기 권한(pull)으로 초대합니다. 아직 초대하지 않았습니다.
+- 접근: 저장소는 공개라 별도 초대 없이 볼 수 있습니다. 작업 중에는 비공개였고 제출하면서 공개로 바꿨습니다(공개 전 전체 커밋 이력 비밀값 검사 0건).
 
 이 사이트의 모든 기관, 주소, 운영정보는 과제용 가상 데이터입니다. 모든 페이지에 가상기관 안내를 표시하고 `noindex` 를 유지합니다(운영 전환 방법은 아래 "GEO 적용과 noindex 운영 전환").
 
@@ -305,7 +305,6 @@ curl -s "$P/api/clinics/C99"
 ## 미완료 항목과 알려진 한계
 
 - 영문 페이지: 구현하지 않았습니다(선택 기능, 필수 완성도 우선).
-- 평가자 초대: 평가자의 GitHub ID 를 받는 대로 읽기 권한으로 초대합니다. 현재는 대기 중이며 초대하지 않았습니다.
 - 지도: 구현했지만 보조 기능입니다. 지도 타일은 외부 서버(OpenStreetMap)에 의존하므로 타일이 막히면 지도 배경이 비고, 이 경우에도 목록과 상세 텍스트는 정상입니다. 증거는 `doc/verification/map.md`(스크린샷 4장 포함)에 있습니다.
 - 수동 확인 범위: S7(위치 거절)과 S8(API 실패)은 에이전트가 띄운 별도 Chromium 에서 390px, 1440px 로 수행한 기록입니다(`doc/verification/manual-checks.md`). 지원자 본인의 브라우저 DevTools 로 직접 재현한 기록은 아닙니다.
 - 접근성: 자동 검사로 확인하지 못한 항목(폼 밖 포커스 윤곽선, 글자 간격, 일부 링크 크기, 상태 메시지 live region 속성)은 `doc/verification/wcag.md` 에 UNVERIFIED 로 남겼습니다. 스크린 리더로 읽어 본 확인은 없습니다.

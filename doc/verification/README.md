@@ -64,7 +64,7 @@ S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 11건), S7과 S8은 자�
 | `shell-checks.md` | sitemap, robots, noindex 헤더와 메타, 404, 운영 전환(`SITE_INDEXABLE=true`) 확인 | 로컬 |
 | `detail-html.md` | 상세 10개 HTML 의 title, canonical, JSON-LD, G1-G5 문구 | 로컬 |
 | `search-ssr.md` | 검색 화면 서버 렌더(공유 URL, 결과 없음, 잘못된 링크) | 로컬 |
-| `repo.md` | 저장소 비공개 확인, 첫 커밋, 비밀값 패턴 검사 0건, CI 통과 | 20:41 |
+| `repo.md` | 저장소 생성(당시 비공개), 첫 커밋, 비밀값 패턴 검사 0건, CI 통과, 제출 때 공개 전환 | 20:41, 제출 시 |
 | `deploy.md` | Vercel 설정, 환경변수, HTTPS 응답, 로그 확인, 롤백과 promote 리허설 | 20:52 |
 | `geo-local.md` | GEO 검증 스크립트 로컬 31/31, html-validate 설정 근거, 의도적 실패 확인 | 로컬 |
 | `geo-prod.md` | GEO 검증 스크립트 배포본 31/31 | 배포 [이전 SHA 생략] |
@@ -92,4 +92,4 @@ S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 11건), S7과 S8은 자�
 - 지원자 본인 브라우저에서 DevTools 로 S7, S8 을 직접 재현한 기록은 없습니다(에이전트의 별도 브라우저로 수행).
 - 스크린 리더로 읽어 본 확인은 없고, `wcag.md` 의 UNVERIFIED 항목은 그대로 남아 있습니다.
 - Google Rich Results Test 는 noindex 데모라 실행하지 않았습니다.
-- 평가자 초대와 제출 커밋 SHA 는 제출 시 확정합니다.
+- 저장소는 제출 때 공개로 바꿨습니다. 제출 커밋 SHA 는 제출 메일에 적습니다.
