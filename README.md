@@ -5,11 +5,11 @@ Upfall 개발자 채용 과제 제출물입니다. 공통 데이터의 가상 �
 | 항목 | 내용 |
 |---|---|
 | 접속 URL | https://upfall-clinic-finder-ebon.vercel.app |
-| 저장소(공개) | https://github.com/pgkim42/upfall-clinic-finder |
+| GitHub 저장소 (비공개) | https://github.com/pgkim42/upfall-clinic-finder (열람 권한이 있는 계정만 접근 가능) |
 | 제출 커밋 | 이 README 를 담은 `main` 의 마지막 커밋. 커밋은 자기 SHA 를 담을 수 없어 SHA 는 제출 메일에 적습니다. `git log -1 --format=%H origin/main` 으로 확인합니다 |
-| 배포본 검증 기준 | 커밋 [이전 SHA 생략] 의 프로덕션 배포. 앱 코드는 [이전 SHA 생략] 에서 마지막으로 바뀌었고, 그 뒤 커밋은 문서만 바꿉니다. 이전 검증 기록과 제출 뒤 바뀐 내용은 `doc/verification/README.md` 에 있습니다 |
+| 배포본 검증 기준 | 운영 앱 커밋 `37ab9ef`에서 [모바일 회귀 테스트 4건 통과](doc/verification/manual-checks.md#운영-배포-모바일-회귀-검증). 이전 전체 E2E와 GEO 검사, 지원자 직접 확인은 [검증 증거 색인](doc/verification/README.md)에 배포별로 기록했습니다 |
 
-저장소는 작업 중에는 지원자 선택으로 비공개였고 제출하면서 공개로 바꿨습니다. 공개 전에 전체 커밋 이력에서 비밀값을 검사했고 0건이었습니다. 2026-12-09 에는 과제 원문과 연구용 외부 사이트 사본을 저장소 이력에서 지웠고, 이 때문에 모든 커밋 SHA 가 바뀌었습니다.
+GitHub 저장소는 비공개로 유지합니다. 운영 사이트는 저장소 열람 권한 없이 접속할 수 있습니다. 과거 전체 커밋 이력의 비밀값 패턴 검사 결과는 [저장소 검증 기록](doc/verification/repo.md)에 있습니다. 2026-12-09에는 과제 원문과 연구용 외부 사이트 사본을 저장소 이력에서 제거했습니다.
 
 이 사이트의 기관, 주소, 운영정보는 모두 과제용 가상 데이터입니다. 모든 페이지에 가상기관 안내를 표시하고 `noindex` 를 유지합니다. 운영 전환 방법은 아래 "GEO 적용과 noindex 운영 전환"에 있습니다.
 
@@ -295,8 +295,8 @@ curl -s "$P/api/clinics/C99"
 | 기능 정확성 | 거리·정렬 | 충족: `src/lib/geo.ts`, `src/lib/search.ts`. `tests/api/clinics.test.ts` "S1-S4: 결과 ID 순서와 거리가 cases.json과 일치한다", `tests/e2e/search.spec.ts` "S1-S4: 실제 검색 폼으로 cases.json 기대 결과와 거리가 나온다". 기록 `doc/verification/api-tests.txt`, `doc/verification/e2e-prod.txt` | `pnpm test`, 배포 확인은 위 API 예제의 S1 (`/api/clinics?preset=gangnam&radiusKm=3`) |
 | 기능 정확성 | 필터 조합 | 충족: `src/lib/search.ts` `rankClinics`(진료과, 토요일, 반경 AND). S2(내과+토요일), S3(피부과 결과 없음), S4(치과)가 `tests/api/clinics.test.ts` 와 `tests/e2e/search.spec.ts` 에서 통과 | `pnpm test`, S2 curl 예제(200, C01과 C03) |
 | 기능 정확성 | 상세·FAQ | 충족: `src/app/clinics/[slug]/page.tsx`, `src/components/FaqList.tsx`. https://upfall-clinic-finder-ebon.vercel.app/clinics/c01 (200). `tests/e2e/no-js.spec.ts` "C01~C10: JS 없이도 상세 정보가 HTML 에 있다", `doc/verification/detail-html.md` | `curl -s https://upfall-clinic-finder-ebon.vercel.app/clinics/c01` 본문에서 주소, 운영시간, 주차, FAQ 질문 3개 확인 |
-| 기능 정확성 | 예외 처리 | 충족: S5(400), S6(404)는 `tests/api/clinics.test.ts`, S7(위치 거절)과 S8(API 실패 후 다시 시도)은 `tests/e2e/fallback.spec.ts`, `tests/e2e/error.spec.ts` 와 수동 기록 `doc/verification/manual-checks.md`(스크린샷 `doc/verification/manual/`). 결과 없음은 S3 | S5, S6 curl 예제(400, 404). 수동은 `doc/verification/manual-checks.md` 의 스크립트와 스크린샷 |
-| 프런트 디자인 | 반응형 | 충족: `tests/e2e/responsive.spec.ts`(390, 1440 가로 스크롤 없음, 320px 리플로 home 과 상세), 스크린샷 `doc/verification/screenshots/`. 시안 대비 `doc/verification/design-parity.md` | `pnpm test:e2e` 또는 스크린샷 8장 확인 |
+| 기능 정확성 | 예외 처리 | 충족: S5(400), S6(404)는 `tests/api/clinics.test.ts`. 위치 거절, API 오류 후 재시도, 로딩, 결과 없음은 [지원자 직접 확인](doc/verification/manual-checks.md#지원자-직접-확인) 및 `tests/e2e/fallback.spec.ts`, `tests/e2e/error.spec.ts`, `tests/e2e/search.spec.ts` 참조 | S5, S6 curl 예제(400, 404). 브라우저 재현은 수동 기록의 조작 순서 참조 |
+| 프런트 디자인 | 반응형 | 충족: `tests/e2e/responsive.spec.ts`(390, 1440 가로 스크롤 없음, 320px 리플로 home 과 상세), 스크린샷 `doc/verification/screenshots/`. 짧은 화면에서의 필터 선택은 [운영 모바일 회귀 검증](doc/verification/manual-checks.md#운영-배포-모바일-회귀-검증) 참조 | `pnpm test:e2e` 또는 운영 회귀 검증에 적힌 명령 |
 | 프런트 디자인 | 정보 위계와 일관성 | 현행 토큰과 상태는 `DESIGN.md` 참조. 이전 승인 시안은 `doc/design/screenshots/`, 이전 비교와 대비 기록은 `doc/verification/design-parity.md`와 `doc/verification/computed-contrast.txt` 참조. | `node scripts/design-tokens/contrast.mjs src/app/globals.css scripts/design-tokens/pairs.json` |
 | 프런트 디자인 | 키보드·라벨 | 충족(자동 검사 범위 한정): `tests/e2e/a11y-keyboard.spec.ts` "폼 컨트롤이 접근 가능한 이름으로 찾아진다", "키보드만으로 서울역 5km 검색 후 첫 상세 링크까지 이동한다", `tests/e2e/design.spec.ts` 포커스 윤곽선과 44px 검사. 한계는 `doc/verification/wcag.md` 의 UNVERIFIED 항목(폼 밖 포커스 윤곽선, 글자 간격 등)이며 스크린 리더 확인은 하지 않음 | `pnpm test:e2e`, `doc/verification/wcag.md` 표 |
 | 백엔드·데이터 | 서버 처리·입력 검증 | 충족: `src/lib/search-query.ts`(zod, 범위, 열거, 중복, 조합 검증), `src/app/api/clinics/route.ts`, `src/lib/api-response.ts`(500 도 고정 문구). 로그에 좌표 원값 없음(`tests/api/clinics.test.ts` "S5: 400 로그에는 원본 좌표 값이 남지 않는다") | S5 curl 예제(400), `pnpm test` |
@@ -317,14 +317,14 @@ curl -s "$P/api/clinics/C99"
 
 - 영문 페이지: 구현하지 않았습니다(선택 기능, 필수 완성도 우선).
 - 지도: 구현했지만 보조 기능입니다. 지도 타일은 외부 서버(OpenStreetMap)에 의존하므로 타일이 막히면 지도 배경이 비고, 이 경우에도 목록과 상세 텍스트는 정상입니다. 증거는 `doc/verification/map.md`(스크린샷 4장 포함)에 있습니다.
-- 수동 확인 범위: DATA_GUIDE 가 수동 확인 기록을 요구하는 S7(위치 거절), S8(API 실패)과 화면 상태(로딩, 오류, 결과 없음)는 에이전트가 띄운 별도 Chromium 에서 390px, 1440px 로 수행한 기록입니다(`doc/verification/manual-checks.md`). 사람이 손으로 한 확인이나 지원자 본인의 브라우저 DevTools 로 직접 재현한 기록은 아닙니다.
+- 수동 확인 범위: [지원자 직접 확인](doc/verification/manual-checks.md#지원자-직접-확인)에 검색과 상세, 위치 거절, 로딩, 오류 후 재시도, 결과 없음의 관찰 결과를 남겼습니다. 화면 폭 390px와 1440px 기록은 별도의 에이전트 Chromium 확인에 해당합니다.
 - 접근성: 자동 검사로 잡지 못한 항목(폼 밖 포커스 윤곽선, 글자 간격, 일부 링크 크기, 상태 메시지 live region 속성)은 `doc/verification/wcag.md` 에 UNVERIFIED 로 남겼습니다. 스크린 리더로 읽어 본 적은 없습니다.
 - LLM 본문 확인: 본문 기반 답변 확인이며 검색엔진 색인과 AI 노출은 확인 대상이 아닙니다(`doc/verification/llm-body-check.md`, 모델 `anthropic/claude-opus-5-5`).
 - 스키마 검사기 결과는 [이전 SHA 생략] 배포 기준입니다. 이후 배포의 재검사는 검사기가 Google 자동화 확인(302)으로 막아 하지 못했고, JSON-LD 무변경 근거를 `doc/verification/schema-validator.md` 에 적었습니다.
 - Google Rich Results Test 는 noindex 데모라 실행하지 않았고, schema.org 어휘 검사만 했습니다.
 - 내과 지점은 JSON-LD `medicalSpecialty` 가 없습니다(schema.org 에 대응 값이 없어 의도적으로 생략).
 - Hobby 요금제 롤백 제약(직전 프로덕션 배포로만 이동, 롤백 뒤 `vercel promote` 필요)을 그대로 안고 있습니다.
-- 배포본 검증(`doc/verification/e2e-prod.txt`, `doc/verification/geo-prod.md`)은 커밋 [이전 SHA 생략] 배포 기준입니다. 에이전트 브라우저 확인(`doc/verification/manual-checks.md`, `doc/verification/f3-manual-qa.md`)은 그 전 배포에서 한 것이고, 같은 흐름은 [이전 SHA 생략] 에서 자동 E2E 로 다시 확인했습니다.
+- 전체 E2E와 GEO 기록(`doc/verification/e2e-prod.txt`, `doc/verification/geo-prod.md`)은 이전 배포 기준입니다. `37ab9ef` 운영 배포에서는 뒤로가기와 드롭다운을 [별도로 재검증](doc/verification/manual-checks.md#운영-배포-모바일-회귀-검증)했으며, iPhone과 Android 실기기는 사용하지 않았습니다.
 
 ## 투입 시간
 

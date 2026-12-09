@@ -7,12 +7,12 @@
 | 항목 | 값 |
 |---|---|
 | 접속 URL | https://upfall-clinic-finder-ebon.vercel.app |
-| 검증한 배포 커밋 | [이전 SHA 생략] (`docs(research): add the cited study behind the design cleanup`), 배포 dpl_HfdwCMrgiyTeemZUXqTsZMdJjT85, CI success (`geo-prod.md`, `e2e-prod.txt` 머리말). 앱 코드는 바로 앞 커밋 [이전 SHA 생략] 에서 마지막으로 바뀌었다 |
-| 제출 커밋 | 이 파일을 담은 `main` 의 마지막 커밋 (SHA 는 제출 메일에 기재, `git log -1 --format=%H origin/main`) |
-| 두 커밋 사이의 차이 | [이전 SHA 생략] 부터 제출 커밋까지는 문서만 바꿨다. 앱 코드, 데이터, 테스트, 설정 변경 0건(`git diff --stat [이전 SHA 생략] origin/main -- src data tests scripts package.json pnpm-lock.yaml next.config.ts vercel.json .github` 결과가 비어 있음). 이전 기준이던 [이전 SHA 생략] 와 첫 제출 커밋 [이전 SHA 생략] 사이도 같은 방식으로 문서만 달랐다 |
-| 제출 후 보완 | [이전 SHA 생략] 뒤의 보완은 앱 코드를 바꿨다. 데이터 로더 정리와 화면 반경 토큰([이전 SHA 생략] 까지), 혼합형 자동 재조회([이전 SHA 생략]), 본문 글꼴 서브셋([이전 SHA 생략]), 결과 화면 정리([이전 SHA 생략], `DESIGN.md` G11-G14)다. 데이터 로더 정리는 변경 전후 서버를 같은 방식으로 띄워 API 21건, 페이지 17개, sitemap, robots 응답이 같음을 로컬에서 확인했다. 모두 [이전 SHA 생략] 배포에 들어 있고, 그 배포에서 `e2e-prod.txt` 와 `geo-prod.md` 를 다시 만들었다 |
+| 최신 운영 모바일 검증 | 커밋 `37ab9ef9c8195b36c4c73c1cef294f74097d9b8b`, Vercel 배포 `dpl_GmP5Jg4ardR2fB2HwCL74sNVa77Q`. [뒤로가기와 드롭다운 회귀 테스트 4건 통과](manual-checks.md#운영-배포-모바일-회귀-검증) |
+| 지원자 직접 확인 | 이전 커밋 `d306e30`, Vercel 배포 `dpl_3mLP8FTQCJbcboqMkfXmUdbJWJ8A`. [지원자 직접 확인 5건](manual-checks.md#지원자-직접-확인) |
+| 이전 전체 E2E 및 GEO | Vercel 배포 `dpl_HfdwCMrgiyTeemZUXqTsZMdJjT85`. [전체 E2E 96건 통과, 4건 제외](e2e-prod.txt), [GEO 검사 31건 통과](geo-prod.md). `37ab9ef`에서 전체 E2E와 GEO를 다시 실행한 기록은 아님 |
+| 제출 커밋 | 이 파일을 담은 `main`의 마지막 커밋. SHA는 제출 메일에 기재하며 `git log -1 --format=%H origin/main`으로 확인합니다 |
 
-배포본 검증은 세 번 했습니다: 지도 추가 전([이전 SHA 생략]), 지도 추가 후([이전 SHA 생략]), 최종 검토 수정 후([이전 SHA 생략]). 최종 배포 [이전 SHA 생략] 에서 `e2e-prod.txt`(82 통과), `geo-prod.md`(31/31), `manual-checks.md`(S7, S8, 결과 없음), `f3-manual-qa.md`(키보드와 지도 흐름), `llm-body-check.md`(5/5) 를 모두 다시 실행했습니다. `geo-answers.md` 는 데이터와 URL 이 바뀌지 않아 그대로 유효합니다. `schema-validator.md` 는 [이전 SHA 생략] 과 [이전 SHA 생략] 재검사 때 검사기가 Google 자동화 확인(302)으로 막혀 [이전 SHA 생략] 결과가 남아 있고, 그 사이 JSON-LD 무변경 근거(diff, `geo-prod.md` 31/31)와 한계를 그 파일에 적었습니다. 제출 뒤 2026-12-09 00:14-00:15 KST 에 제출 커밋 배포([이전 SHA 생략])에서 두 가지를 더 했습니다: DATA_GUIDE 가 요구하는 모델 기록을 채우려고 `llm-body-check.md` 를 모델 ID 와 함께 다시 실행했고(5/5), 빠져 있던 로딩 상태 확인을 `manual-checks.md` 에 더했습니다. 2026-12-09 11:57 KST 에는 배포 [이전 SHA 생략] 에서 LLM 확인을 질문당 3회씩 다시 돌렸습니다(15회 중 15회 일치). 같은 시각 스키마 검사기 재시도는 또 302 로 막혔습니다. 2026-12-09 15:48 KST 에는 제출 뒤 보완을 모두 담은 배포 [이전 SHA 생략] 에서 `e2e-prod.txt`(96 통과, 4 건너뜀)와 `geo-prod.md`(31/31)를 다시 실행했습니다. 늘어난 E2E 는 혼합형 검색 4건과 첫 화면 결과, 첫 방문 리드, 재검색 중 버튼 위치 3건이 두 화면 폭에서 돈 것입니다. 이 배포에서 `manual-checks.md` 와 `f3-manual-qa.md` 의 에이전트 브라우저 확인은 다시 하지 않았습니다. 같은 흐름(S7, S8, 키보드 검색, 지도)은 E2E 의 `fallback.spec`, `error.spec`, `a11y-keyboard.spec`, `map.spec` 이 이 배포에서 확인했습니다.
+2026-12-09에는 데이터 로더, 혼합형 검색, 글꼴, 결과 화면을 보완했고, 15:48 KST에 이전 전체 E2E와 GEO 검사를 재실행했습니다. 그 배포에서 위치 거절, API 오류, 키보드와 지도 흐름은 자동 E2E로 확인했습니다. 에이전트 브라우저 확인(`manual-checks.md`, `f3-manual-qa.md`), LLM 본문 확인(`llm-body-check.md`)과 스키마 검사(`schema-validator.md`)의 실행 배포와 제한은 각 파일에 따로 기록했습니다.
 
 ## 요약 표: 공통 사례 S1-S8
 
@@ -27,7 +27,7 @@
 | S7 | 위치 권한 거절 후 기준 위치로 검색 | PASS (자동 E2E 3건과 에이전트 브라우저 확인, 390px와 1440px) | `e2e-prod.txt`(fallback.spec), `manual-checks.md` |
 | S8 | 검색 API 실패 시 오류 안내와 재시도 | PASS (자동 E2E와 에이전트 브라우저 확인) | `e2e-prod.txt`(error.spec), `manual-checks.md` |
 
-S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 12건), S7과 S8은 자동 E2E와 브라우저 확인 기록 두 가지입니다. 화면 상태(로딩, 오류, 결과 없음)도 같은 방식으로 기록했습니다. 이 브라우저 확인은 에이전트가 별도로 띄운 Chromium 으로 수행한 것이며, 사람이 손으로 한 확인이나 지원자 본인 브라우저에서의 DevTools 재현은 아닙니다(`manual-checks.md`).
+S1~S6은 자동 테스트(`tests/api/clinics.test.ts`, 12건)가 다룹니다. S7과 S8 및 화면 상태는 에이전트 Chromium 확인과 별도로 [지원자가 본인 브라우저에서 직접 확인](manual-checks.md#지원자-직접-확인)했습니다.
 
 ## 요약 표: GEO 질문 G1-G5
 
@@ -65,7 +65,7 @@ S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 12건), S7과 S8은 자�
 | `shell-checks.md` | sitemap, robots, noindex 헤더와 메타, 404, 운영 전환(`SITE_INDEXABLE=true`) 확인 | 로컬 |
 | `detail-html.md` | 상세 10개 HTML 의 title, canonical, JSON-LD, G1-G5 문구 | 로컬 |
 | `search-ssr.md` | 검색 화면 서버 렌더(공유 URL, 결과 없음, 잘못된 링크) | 로컬 |
-| `repo.md` | 저장소 생성(당시 비공개), 첫 커밋, 비밀값 패턴 검사 0건, CI 통과, 제출 때 공개 전환 | 20:41, 제출 시 |
+| `repo.md` | 저장소 생성, 첫 커밋, 과거 비밀값 패턴 검사와 CI, 현재 비공개 상태 | 각 확인 일자 참조 |
 | `deploy.md` | Vercel 설정, 환경변수, HTTPS 응답, 로그 확인, 롤백과 promote 리허설 | 20:52 |
 | `geo-local.md` | GEO 검증 스크립트 로컬 31/31, html-validate 설정 근거, 의도적 실패 확인 | 로컬 |
 | `geo-prod.md` | GEO 검증 스크립트 배포본 31/31 | 배포 [이전 SHA 생략] |
@@ -74,8 +74,8 @@ S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 12건), S7과 S8은 자�
 | `schema-validator.md` | validator.schema.org 10페이지 결과 | 배포 [이전 SHA 생략] (최종 배포 재검사 시도 기록 포함) |
 | `geo-answers.md` | G1-G5 답과 근거 URL | 데이터 기준 (모든 배포에서 같음) |
 | `llm-body-check.md` | 페이지 본문만 준 LLM 확인을 질문당 3회 반복한 결과(15회 중 15회 일치), 회차별 모델 ID와 답, 프롬프트와 한계 | 배포 [이전 SHA 생략](상세 페이지 코드는 [이전 SHA 생략] 와 같음). 이전 1회 실행([이전 SHA 생략], [이전 SHA 생략], [이전 SHA 생략], [이전 SHA 생략])도 모두 5/5 |
-| `manual-checks.md` | S7, S8, 결과 없음, 로딩 상태의 에이전트 브라우저 확인과 스크립트 원문(사람 수동 확인 아님) | [이전 SHA 생략], [이전 SHA 생략], [이전 SHA 생략]. 로딩 상태는 [이전 SHA 생략] |
-| `manual/` | 위 확인 스크린샷 8장(`s3-empty`, `s7-denied`, `s8-error`, `loading`, 390과 1440) | 같음 |
+| `manual-checks.md` | 에이전트 Chromium 확인 및 스크립트 원문, [지원자 직접 확인 5건](manual-checks.md#지원자-직접-확인), [운영 모바일 회귀 검증](manual-checks.md#운영-배포-모바일-회귀-검증) | 확인별 대상 배포는 해당 기록 참조 |
+| `manual/` | 에이전트 Chromium 확인 스크린샷 8장(`s3-empty`, `s7-denied`, `s8-error`, `loading`, 390과 1440) | 이전 배포 |
 | `screenshots/` | E2E 가 찍은 화면 8장(home, results, clinics, clinic-c01, 390과 1440) | 로컬 |
 | `design-parity.md` | 승인 시안과 구현 스크린샷 8쌍 비교와 차이 판정. 그 뒤 화면 변경과 시안과의 차이는 `DESIGN.md` 갭 기록 G11-G14 | 로컬 |
 | `computed-contrast.txt` | 실제 빌드 페이지에서 읽은 색 대비 계산값 | 로컬 |
@@ -90,7 +90,8 @@ S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 12건), S7과 S8은 자�
 
 ## 하지 않았거나 확인하지 못한 것
 
-- 지원자 본인 브라우저에서 DevTools 로 S7, S8 을 직접 재현한 기록은 없습니다(에이전트의 별도 브라우저로 수행).
+- 지원자 직접 확인의 브라우저 버전과 화면 폭은 기록하지 않았습니다.
 - 스크린 리더로 읽어 본 확인은 없고, `wcag.md` 의 UNVERIFIED 항목은 그대로 남아 있습니다.
 - Google Rich Results Test 는 noindex 데모라 실행하지 않았습니다.
-- 저장소는 제출 때 공개로 바꿨습니다. 제출 커밋 SHA 는 제출 메일에 적습니다.
+- iPhone과 Android 실기기에서는 모바일 회귀 테스트를 실행하지 않았습니다.
+- GitHub 저장소는 비공개이며 열람 권한이 필요합니다. 운영 사이트에는 별도 권한 없이 접속할 수 있습니다.

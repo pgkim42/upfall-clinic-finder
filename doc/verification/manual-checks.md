@@ -92,6 +92,33 @@ const txt = async (p, sel) => (await p.textContent(sel)).replace(/\s+/g, ' ').tr
 });
 ```
 
+## 지원자 직접 확인
+
+- 결과 전달일: 2026-12-10 (KST)
+- 확인 대상: [프로덕션 사이트](https://upfall-clinic-finder-ebon.vercel.app/). 결과 전달 당시 프로덕션 커밋은 `d306e302e0f8dc0431cba63ba0f4bec804364094` (Vercel 배포 `dpl_3mLP8FTQCJbcboqMkfXmUdbJWJ8A`).
+- 확인 방식: 지원자가 본인 브라우저에서 아래 다섯 항목을 직접 실행했고, 모두 기대한 대로 동작했다고 보고했다. 앞선 에이전트 Chromium 확인과 별개다. 브라우저 버전과 화면 폭은 기록하지 않았다.
+
+| 항목 | 직접 한 조작 | 관찰 결과 |
+|---|---|---|
+| 검색과 상세 | 강남 기준점에서 3km로 검색하고 첫 지점 열기 | 가까운 순으로 5곳이 나왔고 첫 지점은 C01이었다. 상세에 주소, 진료과, 운영시간, 주차, FAQ 3개가 표시됐다. |
+| 위치 권한 거절 (S7) | 현재 위치 권한을 거절한 뒤 강남 기준점으로 검색 | 권한 안내와 대체 검색 버튼이 표시됐고, 기준점으로 검색하자 5곳이 나왔다. |
+| 로딩 | DevTools에서 네트워크 속도를 낮춘 뒤 검색 | `검색 중입니다…` 안내가 나타났고 응답 뒤 사라졌다. |
+| API 오류와 재시도 (S8) | DevTools에서 검색 API 요청을 차단하고 검색한 뒤, 차단을 해제하고 다시 시도 | 오류 안내와 재시도 버튼이 표시됐고, 다시 시도하자 같은 조건의 결과가 돌아왔다. |
+| 결과 없음 (S3) | 서울역 기준점에서 1km, 피부과로 검색 | 결과 없음 안내와 반경 확대 및 조건 해제 선택지가 표시됐다. |
+
+## 운영 배포 모바일 회귀 검증
+
+- 실행일: 2026-12-10 KST. [운영 주소](https://upfall-clinic-finder-ebon.vercel.app/)가 커밋 `37ab9ef9c8195b36c4c73c1cef294f74097d9b8b`의 Vercel 배포 `dpl_GmP5Jg4ardR2fB2HwCL74sNVa77Q`를 가리키는지 확인한 뒤 실행했습니다.
+- Playwright `mobile-390`: 기존 크기 드롭다운, 375×667과 390×600의 짧은 화면 드롭다운, 서울역 5km 검색 뒤 상세에서 뒤로가기까지 4건 모두 통과했습니다.
+- 별도 Chromium 터치 에뮬레이션: 320×700, 375×667, 390×600, 390×700, 390×844, 430×932 모두 반경과 진료과 옵션이 각각 4개 보였습니다. 강남 1km와 피부과를 선택해 검색한 뒤 역삼점(C02) 상세에서 돌아오면, 새로고침 없이 같은 필터와 카드가 다시 나타났습니다. 시스템 WebKit에서도 390×600에서 같은 흐름을 확인했습니다.
+- 이 기록은 에이전트가 실행한 모바일 회귀 검증입니다. 위 지원자 직접 확인과 별개이며, 이 배포의 전체 E2E, GEO 검사, iPhone과 Android 실기기 검증을 뜻하지 않습니다.
+
+```bash
+BASE_URL=https://upfall-clinic-finder-ebon.vercel.app \
+  pnpm exec playwright test tests/e2e/site-nav.spec.ts tests/e2e/design.spec.ts \
+  --project=mobile-390 --grep '카드가 복원|짧은 모바일|각 필터에 붙어'
+```
+
 ## 로딩 상태 확인 (제출 커밋 배포, 2026-12-09 00:15 KST)
 
 - 대상: https://upfall-clinic-finder-ebon.vercel.app, 배포 dpl_FmouZyLTr6ZPzEDVtcL7cJFKmyS7 (커밋 [이전 SHA 생략], 앱 코드는 [이전 SHA 생략] 와 같음).
