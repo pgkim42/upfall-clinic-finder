@@ -7,12 +7,12 @@
 | 항목 | 값 |
 |---|---|
 | 접속 URL | https://upfall-clinic-finder-ebon.vercel.app |
-| 검증한 배포 커밋 | [이전 SHA 생략] (`fix: address final review findings on map, search and API`), 배포 dpl_9wdcC2Ayq4vd3ZNp9MaCgQcRwRcD, CI success (`geo-prod.md`, `e2e-prod.txt` 머리말) |
+| 검증한 배포 커밋 | [이전 SHA 생략] (`docs(research): add the cited study behind the design cleanup`), 배포 dpl_HfdwCMrgiyTeemZUXqTsZMdJjT85, CI success (`geo-prod.md`, `e2e-prod.txt` 머리말). 앱 코드는 바로 앞 커밋 [이전 SHA 생략] 에서 마지막으로 바뀌었다 |
 | 제출 커밋 | 이 파일을 담은 `main` 의 마지막 커밋 (SHA 는 제출 메일에 기재, `git log -1 --format=%H origin/main`) |
-| 두 커밋 사이의 차이 | [이전 SHA 생략] 부터 [이전 SHA 생략](첫 제출 커밋)까지는 문서만 바꿨다. 앱 코드, 데이터, 테스트, 설정 변경 0건(`git diff --stat [이전 SHA 생략] [이전 SHA 생략] -- src data tests scripts package.json pnpm-lock.yaml next.config.ts vercel.json .github` 결과가 비어 있음) |
-| 제출 후 보완 | [이전 SHA 생략] 뒤의 보완은 앱 코드를 바꿨다(`src/lib` 데이터 로더 정리, 화면 반경 토큰). 데이터 로더 정리는 변경 전후 서버를 같은 방식으로 띄워 API 21건, 페이지 17개, sitemap, robots 응답이 같음을 로컬에서 확인했다. 이 보완을 커밋하면 재배포한 뒤 `e2e-prod.txt`, `geo-prod.md` 를 다시 만들어야 한다 |
+| 두 커밋 사이의 차이 | [이전 SHA 생략] 부터 제출 커밋까지는 문서만 바꿨다. 앱 코드, 데이터, 테스트, 설정 변경 0건(`git diff --stat [이전 SHA 생략] origin/main -- src data tests scripts package.json pnpm-lock.yaml next.config.ts vercel.json .github` 결과가 비어 있음). 이전 기준이던 [이전 SHA 생략] 와 첫 제출 커밋 [이전 SHA 생략] 사이도 같은 방식으로 문서만 달랐다 |
+| 제출 후 보완 | [이전 SHA 생략] 뒤의 보완은 앱 코드를 바꿨다. 데이터 로더 정리와 화면 반경 토큰([이전 SHA 생략] 까지), 혼합형 자동 재조회([이전 SHA 생략]), 본문 글꼴 서브셋([이전 SHA 생략]), 결과 화면 정리([이전 SHA 생략], `DESIGN.md` G11-G14)다. 데이터 로더 정리는 변경 전후 서버를 같은 방식으로 띄워 API 21건, 페이지 17개, sitemap, robots 응답이 같음을 로컬에서 확인했다. 모두 [이전 SHA 생략] 배포에 들어 있고, 그 배포에서 `e2e-prod.txt` 와 `geo-prod.md` 를 다시 만들었다 |
 
-배포본 검증은 세 번 했습니다: 지도 추가 전([이전 SHA 생략]), 지도 추가 후([이전 SHA 생략]), 최종 검토 수정 후([이전 SHA 생략]). 최종 배포 [이전 SHA 생략] 에서 `e2e-prod.txt`(82 통과), `geo-prod.md`(31/31), `manual-checks.md`(S7, S8, 결과 없음), `f3-manual-qa.md`(키보드와 지도 흐름), `llm-body-check.md`(5/5) 를 모두 다시 실행했습니다. `geo-answers.md` 는 데이터와 URL 이 바뀌지 않아 그대로 유효합니다. `schema-validator.md` 는 [이전 SHA 생략] 과 [이전 SHA 생략] 재검사 때 검사기가 Google 자동화 확인(302)으로 막혀 [이전 SHA 생략] 결과가 남아 있고, 그 사이 JSON-LD 무변경 근거(diff, `geo-prod.md` 31/31)와 한계를 그 파일에 적었습니다. 제출 뒤 2026-12-09 00:14-00:15 KST 에 제출 커밋 배포([이전 SHA 생략])에서 두 가지를 더 했습니다: DATA_GUIDE 가 요구하는 모델 기록을 채우려고 `llm-body-check.md` 를 모델 ID 와 함께 다시 실행했고(5/5), 빠져 있던 로딩 상태 확인을 `manual-checks.md` 에 더했습니다. 2026-12-09 11:57 KST 에는 배포 [이전 SHA 생략] 에서 LLM 확인을 질문당 3회씩 다시 돌렸습니다(15회 중 15회 일치). 같은 시각 스키마 검사기 재시도는 또 302 로 막혔습니다.
+배포본 검증은 세 번 했습니다: 지도 추가 전([이전 SHA 생략]), 지도 추가 후([이전 SHA 생략]), 최종 검토 수정 후([이전 SHA 생략]). 최종 배포 [이전 SHA 생략] 에서 `e2e-prod.txt`(82 통과), `geo-prod.md`(31/31), `manual-checks.md`(S7, S8, 결과 없음), `f3-manual-qa.md`(키보드와 지도 흐름), `llm-body-check.md`(5/5) 를 모두 다시 실행했습니다. `geo-answers.md` 는 데이터와 URL 이 바뀌지 않아 그대로 유효합니다. `schema-validator.md` 는 [이전 SHA 생략] 과 [이전 SHA 생략] 재검사 때 검사기가 Google 자동화 확인(302)으로 막혀 [이전 SHA 생략] 결과가 남아 있고, 그 사이 JSON-LD 무변경 근거(diff, `geo-prod.md` 31/31)와 한계를 그 파일에 적었습니다. 제출 뒤 2026-12-09 00:14-00:15 KST 에 제출 커밋 배포([이전 SHA 생략])에서 두 가지를 더 했습니다: DATA_GUIDE 가 요구하는 모델 기록을 채우려고 `llm-body-check.md` 를 모델 ID 와 함께 다시 실행했고(5/5), 빠져 있던 로딩 상태 확인을 `manual-checks.md` 에 더했습니다. 2026-12-09 11:57 KST 에는 배포 [이전 SHA 생략] 에서 LLM 확인을 질문당 3회씩 다시 돌렸습니다(15회 중 15회 일치). 같은 시각 스키마 검사기 재시도는 또 302 로 막혔습니다. 2026-12-09 15:48 KST 에는 제출 뒤 보완을 모두 담은 배포 [이전 SHA 생략] 에서 `e2e-prod.txt`(96 통과, 4 건너뜀)와 `geo-prod.md`(31/31)를 다시 실행했습니다. 늘어난 E2E 는 혼합형 검색 4건과 첫 화면 결과, 첫 방문 리드, 재검색 중 버튼 위치 3건이 두 화면 폭에서 돈 것입니다. 이 배포에서 `manual-checks.md` 와 `f3-manual-qa.md` 의 에이전트 브라우저 확인은 다시 하지 않았습니다. 같은 흐름(S7, S8, 키보드 검색, 지도)은 E2E 의 `fallback.spec`, `error.spec`, `a11y-keyboard.spec`, `map.spec` 이 이 배포에서 확인했습니다.
 
 ## 요약 표: 공통 사례 S1-S8
 
@@ -70,14 +70,14 @@ S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 12건), S7과 S8은 자�
 | `geo-local.md` | GEO 검증 스크립트 로컬 31/31, html-validate 설정 근거, 의도적 실패 확인 | 로컬 |
 | `geo-prod.md` | GEO 검증 스크립트 배포본 31/31 | 배포 [이전 SHA 생략] |
 | `e2e-local.txt` | 로컬 Playwright 82 통과, 4 건너뜀(프로젝트 범위) | 로컬, 지도 포함 |
-| `e2e-prod.txt` | 배포본 Playwright 82 통과, 4 건너뜀 | 배포 [이전 SHA 생략] |
+| `e2e-prod.txt` | 배포본 Playwright 96 통과, 4 건너뜀 | 배포 [이전 SHA 생략] |
 | `schema-validator.md` | validator.schema.org 10페이지 결과 | 배포 [이전 SHA 생략] (최종 배포 재검사 시도 기록 포함) |
 | `geo-answers.md` | G1-G5 답과 근거 URL | 데이터 기준 (모든 배포에서 같음) |
 | `llm-body-check.md` | 페이지 본문만 준 LLM 확인을 질문당 3회 반복한 결과(15회 중 15회 일치), 회차별 모델 ID와 답, 프롬프트와 한계 | 배포 [이전 SHA 생략](상세 페이지 코드는 [이전 SHA 생략] 와 같음). 이전 1회 실행([이전 SHA 생략], [이전 SHA 생략], [이전 SHA 생략], [이전 SHA 생략])도 모두 5/5 |
 | `manual-checks.md` | S7, S8, 결과 없음, 로딩 상태의 에이전트 브라우저 확인과 스크립트 원문(사람 수동 확인 아님) | [이전 SHA 생략], [이전 SHA 생략], [이전 SHA 생략]. 로딩 상태는 [이전 SHA 생략] |
 | `manual/` | 위 확인 스크린샷 8장(`s3-empty`, `s7-denied`, `s8-error`, `loading`, 390과 1440) | 같음 |
 | `screenshots/` | E2E 가 찍은 화면 8장(home, results, clinics, clinic-c01, 390과 1440) | 로컬 |
-| `design-parity.md` | 승인 시안과 구현 스크린샷 8쌍 비교와 차이 판정 | 로컬 |
+| `design-parity.md` | 승인 시안과 구현 스크린샷 8쌍 비교와 차이 판정. 그 뒤 화면 변경과 시안과의 차이는 `DESIGN.md` 갭 기록 G11-G14 | 로컬 |
 | `computed-contrast.txt` | 실제 빌드 페이지에서 읽은 색 대비 계산값 | 로컬 |
 | `wcag.md` | WCAG 2.2 AA 항목별 PASS, UNVERIFIED, N/A 표와 발견과 수정 2건(실제 결함 1건, 테스트 결함 1건) | 위 기록 인용 |
 | `change-rehearsal.md` | C01 평일 종료 시각 변경으로 API, 화면, JSON-LD, sitemap 동시 반영 확인 | 로컬 |

@@ -1,13 +1,19 @@
 # 업폴 데모클리닉 (가상) 지점 찾기
 
-Upfall 개발자 채용 과제 제출물입니다. 공통 데이터 10개 지점으로 가까운 순 검색, 지점별 고정 URL 상세 페이지, 서버 API, GEO 적용(초기 HTML, 메타, JSON-LD, sitemap, robots)을 만들고 Vercel 에 HTTPS 로 배포했습니다.
+Upfall 개발자 채용 과제 제출물입니다. 공통 데이터의 가상 지점 10곳을 기준 위치에서 가까운 순으로 찾아 주고, 지점마다 고정 URL 상세 페이지를 둡니다. 거리 계산, 필터링, 입력 검증은 서버 API 가 합니다. 상세 페이지에는 GEO(초기 HTML, 메타, JSON-LD, sitemap, robots)를 적용했고, Vercel 에 HTTPS 로 배포했습니다.
 
-- 접속 URL: https://upfall-clinic-finder-ebon.vercel.app
-- 저장소(공개): https://github.com/pgkim42/upfall-clinic-finder
-- 제출 커밋: 이 README 를 담은 `main` 의 마지막 커밋입니다(커밋은 자기 SHA 를 담을 수 없어 SHA 는 제출 메일에 적습니다. `git log -1 --format=%H origin/main` 으로 확인). 앱 코드를 검증한 배포 커밋은 [이전 SHA 생략] 이고, 첫 제출 커밋 [이전 SHA 생략] 까지는 그 뒤 차이가 문서뿐입니다. 제출 뒤 보완에서 바뀐 앱 코드와 그 확인 방법은 `doc/verification/README.md` 에 있습니다.
-- 저장소 공개: 작업 중에는 비공개(지원자 선택)였고 제출하면서 공개로 바꿨습니다(공개 전 전체 커밋 이력 비밀값 검사 0건).
+| 항목 | 내용 |
+|---|---|
+| 접속 URL | https://upfall-clinic-finder-ebon.vercel.app |
+| 저장소(공개) | https://github.com/pgkim42/upfall-clinic-finder |
+| 제출 커밋 | 이 README 를 담은 `main` 의 마지막 커밋. 커밋은 자기 SHA 를 담을 수 없어 SHA 는 제출 메일에 적습니다. `git log -1 --format=%H origin/main` 으로 확인합니다 |
+| 배포본 검증 기준 | 커밋 [이전 SHA 생략] 의 프로덕션 배포. 앱 코드는 [이전 SHA 생략] 에서 마지막으로 바뀌었고, 그 뒤 커밋은 문서만 바꿉니다. 이전 검증 기록과 제출 뒤 바뀐 내용은 `doc/verification/README.md` 에 있습니다 |
 
-이 사이트의 모든 기관, 주소, 운영정보는 과제용 가상 데이터입니다. 모든 페이지에 가상기관 안내를 표시하고 `noindex` 를 유지합니다(운영 전환 방법은 아래 "GEO 적용과 noindex 운영 전환").
+저장소는 작업 중에는 지원자 선택으로 비공개였고 제출하면서 공개로 바꿨습니다. 공개 전에 전체 커밋 이력에서 비밀값을 검사했고 0건이었습니다.
+
+이 사이트의 기관, 주소, 운영정보는 모두 과제용 가상 데이터입니다. 모든 페이지에 가상기관 안내를 표시하고 `noindex` 를 유지합니다. 운영 전환 방법은 아래 "GEO 적용과 noindex 운영 전환"에 있습니다.
+
+목차: [실행](#실행), [배포](#배포), [아키텍처](#아키텍처), [기능/API 명세](#기능api-명세), [GEO 적용과 noindex 운영 전환](#geo-적용과-noindex-운영-전환), [정보 변경 방법](#정보-변경-방법), [주요 결정과 이유](#주요-결정과-이유), [평가 기준 대응표](#평가-기준-대응표), [미완료 항목과 알려진 한계](#미완료-항목과-알려진-한계), [투입 시간](#투입-시간), [문서 색인](#문서-색인)
 
 ## 실행
 
@@ -30,7 +36,7 @@ pnpm verify:geo http://localhost:3000   # 초기 HTML, 메타, JSON-LD 대 데�
 node scripts/verify-geo.mjs https://upfall-clinic-finder-ebon.vercel.app --out report.md   # 배포본 검증 리포트
 ```
 
-E2E 를 처음 돌릴 때 브라우저가 없으면 `pnpm exec playwright install chromium` 이 필요할 수 있습니다(이 저장소 기록에는 해당 설치 실행이 남아 있지 않습니다).
+E2E 를 처음 돌릴 때 브라우저가 없으면 `pnpm exec playwright install chromium` 이 필요할 수 있습니다. 이 저장소 기록에는 해당 설치 실행이 남아 있지 않습니다.
 
 ## 배포
 
@@ -44,11 +50,11 @@ E2E 를 처음 돌릴 때 브라우저가 없으면 `pnpm exec playwright instal
 | `SITE_INDEXABLE` | 검색엔진 노출 여부 | `false` | `true` 일 때만 noindex 메타와 `X-Robots-Tag` 가 빠짐. Preview 도 `false` |
 | `NEXT_PUBLIC_MAP_TILE_URL` | 지도 타일 주소(선택) | 설정하지 않음 | 비우면 코드 기본값 OpenStreetMap 표준 타일 주소. API 키 불필요 |
 
-아래 절차 중 재배포, 로그 확인, 롤백은 실제로 수행한 기록이 `doc/verification/deploy.md` 에 있습니다.
+아래 절차 중 재배포, 로그 확인, 롤백은 `doc/verification/deploy.md` 에 실제 수행 기록이 남아 있습니다.
 
 1. 재배포: 변경을 `main` 에 푸시하면 자동 배포됩니다. 로컬에서 직접 올릴 때는 `vercel deploy --prod`. 배포 후 `node scripts/verify-geo.mjs <배포 URL>` 로 확인합니다.
 2. 환경변수 변경: Vercel 대시보드 또는 `vercel env add <이름> production`. 값은 다음 배포부터 반영되므로 변경 뒤 재배포가 필요합니다. 첫 배포 때 `SITE_URL` 을 추정 도메인으로 넣어 sitemap 이 다른 도메인을 가리킨 일이 있었고, 실제 도메인으로 고쳐 재배포했습니다.
-3. 로그 확인: `vercel logs -e production -s 10m -n 20`(또는 대시보드 Logs). API 는 한 줄 JSON 로그를 남기며 400 은 `{"route":"/api/clinics","status":400,"fields":["lat"]}` 처럼 필드 이름만 기록하고 좌표 원값은 남기지 않습니다.
+3. 로그 확인: `vercel logs -e production -s 10m -n 20`(또는 대시보드 Logs). API 는 한 줄 JSON 로그를 남기며 400 은 `{"route":"/api/clinics","status":400,"fields":["lat"]}` 처럼 필드 이름만 적고 좌표 원값은 남기지 않습니다.
 4. 롤백: `vercel rollback <이전 배포 URL>` 로 이전 프로덕션 배포로 되돌리고, 복구는 `vercel promote <최신 배포 URL>`. 2026-12-08 20:52 KST 리허설에서 롤백 후 `/clinics/c01` 이 404(그 배포에는 상세 페이지가 없음)가 되고 promote 후 200 으로 돌아온 것을 확인했습니다. Hobby 요금제는 직전 프로덕션 배포로만 롤백할 수 있고, 롤백 뒤에는 git 푸시의 프로덕션 자동 배정이 멈추므로 `vercel promote` 로 되돌려야 합니다.
 5. 익명 HTTPS 접근: `curl -I` 로 `HTTP/2 200`, `strict-transport-security`, `x-robots-tag: noindex, nofollow` 를 확인했습니다(`doc/verification/deploy.md`).
 
@@ -129,7 +135,7 @@ src/lib/clinics.ts ──► src/lib/search-query.ts ─► src/lib/search.ts (g
 | 기능 | 상태 | 근거 |
 |---|---|---|
 | 검색 조건 URL 공유 | 구현 | 검색하면 주소창이 `/?preset=gangnam&radiusKm=3` 처럼 바뀌고, 그 주소를 열면 서버가 같은 결과를 그림. 현재 위치 검색은 `origin=current` 만 남기고 좌표는 URL 에 넣지 않음. `tests/e2e/share.spec.ts`, `doc/verification/search-ssr.md` |
-| 지도(결과 지도, 상세 지도) | 구현. 보조 수단이며 목록이 1차 정보원 | `src/components/map/ClinicMap.tsx`, `src/components/map/ClinicMapLazy.tsx`, `tests/e2e/map.spec.ts`, 증거 `doc/verification/map.md`. leaflet 1.9.4, react-leaflet 5.0.0, OpenStreetMap 표준 타일(API 키 없음), 화면 안에 OpenStreetMap 출처 표기, 타일 로드가 실패해도 영향은 지도 영역에만 있고 목록과 상세 텍스트는 그대로(타일을 막은 E2E). 프로덕션 배포 커밋 [이전 SHA 생략] 에서 배포본 E2E 82 통과, GEO 검증 31/31 PASS(`doc/verification/e2e-prod.txt`, `doc/verification/geo-prod.md`). 착수 판정은 `doc/decisions.md` 의 T7 행 |
+| 지도(결과 지도, 상세 지도) | 구현. 보조 수단이며 목록이 1차 정보원 | `src/components/map/ClinicMap.tsx`, `src/components/map/ClinicMapLazy.tsx`, `tests/e2e/map.spec.ts`, 증거 `doc/verification/map.md`. leaflet 1.9.4, react-leaflet 5.0.0, OpenStreetMap 표준 타일(API 키 없음), 화면 안에 OpenStreetMap 출처 표기, 타일 로드가 실패해도 영향은 지도 영역에만 있고 목록과 상세 텍스트는 그대로(타일을 막은 E2E). 최신 프로덕션 배포(커밋 [이전 SHA 생략])에서 배포본 E2E 96 통과, GEO 검증 31/31 PASS(`doc/verification/e2e-prod.txt`, `doc/verification/geo-prod.md`). 착수 판정은 `doc/decisions.md` 의 T7 행 |
 | 영문 페이지 | 미구현 | 아래 "미완료 항목" |
 
 ### API 명세
@@ -238,8 +244,8 @@ curl -s "$P/api/clinics/C99"
 - 내부 링크: 상세에서 목록, 검색, 가까운 다른 지점으로, 목록에서 각 상세로.
 - 발견 경로: `sitemap.xml`(메인, 목록, 상세 10개 = 12개 URL, `lastmod` 는 데이터의 `updatedAt`), `robots.txt`(`Allow: /` 와 Sitemap 줄).
 - JSON-LD: 상세마다 `MedicalClinic` 하나. 이름, 주소, 좌표, 시간, URL 이 화면과 같은 데이터에서 나오며 `scripts/verify-geo.mjs` 가 데이터와 화면 대조를 자동 확인. schema.org 에 대응 값이 없는 내과는 `medicalSpecialty` 를 생략하고 설명 문구에만 적음.
-- 검증: 공통 사례 S1-S6 자동 테스트, html-validate, Schema Markup Validator 10페이지 오류 0 경고 0, G1-G5 답과 근거 URL, 페이지 본문만 준 LLM 확인(`doc/verification/README.md` 에서 모두 찾을 수 있음).
-- 가상기관 데모: 모든 페이지에 `<meta name="robots" content="noindex, nofollow">` 와 `X-Robots-Tag: noindex, nofollow`. `robots.txt` 는 크롤을 막지 않습니다(크롤러가 noindex 를 읽으려면 접근할 수 있어야 하기 때문).
+- 검증: 공통 사례 S1-S6 자동 테스트, html-validate, Schema Markup Validator 10페이지 오류 0 경고 0, G1-G5 답과 근거 URL, 페이지 본문만 준 LLM 확인. 모두 `doc/verification/README.md` 에서 찾을 수 있음.
+- 가상기관 데모: 모든 페이지에 `<meta name="robots" content="noindex, nofollow">` 와 `X-Robots-Tag: noindex, nofollow`. `robots.txt` 는 크롤을 막지 않습니다. 크롤러가 noindex 를 읽으려면 접근할 수 있어야 하기 때문입니다.
 
 ### 운영 전환 절차 (실제 의료기관으로 쓸 때)
 
@@ -273,7 +279,8 @@ curl -s "$P/api/clinics/C99"
 | 모든 페이지 noindex 메타와 `X-Robots-Tag`, `robots.txt` 는 Allow | 크롤러가 noindex 를 읽으려면 크롤을 허용해야 함 | `robots.txt` Disallow |
 | JSON-LD `medicalSpecialty` 는 피부과 Dermatology, 치과 Dentistry, 내과는 생략 | schema.org `MedicalSpecialty` 열거에 내과에 대응하는 값이 없음 | 임의 값 사용 |
 | 공유 URL 에 현재 위치 좌표를 넣지 않음(`origin=current`만) | 위치 개인정보가 링크로 퍼지는 것을 방지 | 좌표 포함 |
-| 디자인 확정 단계를 구현 앞에 두고 렌더한 시안을 지원자가 승인: Perplexity 구조 + NerdWallet 결과 카드 | 1차 시안이 사내 관리 도구처럼 보여 병원 검색 사이트의 신뢰감이 없었음 | 구현하면서 디자인 결정, IBM Carbon 계열 1차 시안 |
+| 디자인 확정 단계를 구현 앞에 두고 렌더한 시안을 지원자가 승인: Perplexity 구조 + NerdWallet 비교 목록 | 1차 시안이 사내 관리 도구처럼 보여 병원 검색 사이트의 신뢰감이 없었음 | 구현하면서 디자인 결정, IBM Carbon 계열 1차 시안 |
+| 제출 뒤 화면 정리: 결과를 흰 패널 하나 안의 행 목록으로, 거리는 16px 한 줄로, 상태 아이콘과 민트 히어로 면 제거, 검색 뒤 히어로 축소 | 검토에서 템플릿 같다는 의견이 나왔고, 연구(`doc/super-research/01a254fd-aa80-7524-be8c-807a38a00556/SYNTHESIS.md`)에서 원인을 기본값의 묶음으로 짚었음. 390px 에서 공유 링크로 열면 첫 화면에 결과가 하나도 안 보이던 문제도 함께 고침(`DESIGN.md` G11-G14) | 새 색 체계로 다시 디자인, 목록과 지도 나란히 배치 |
 | 본문 글꼴은 Pretendard 를 이 사이트 글자로만 줄인 서브셋(Upfall Sans, 약 77 KB, `next/font/local`)으로 직접 제공 | 시스템 글꼴만 쓰면 OS 마다 모양이 다르고 기본값 인상이 강하다. 사이트 글자만 남기면 CDN 동적 서브셋(279 KiB)이나 전체 파일(2 MB)보다 훨씬 작다. OFL 예약 이름 때문에 글꼴 이름을 바꿨다 | 시스템 글꼴만 쓰기(처음 결정), KS X 1001 한글 2,350자 서브셋(426 KB), CDN 동적 서브셋 |
 | 지도는 필수 검증이 끝난 뒤에만 착수(2026-12-08 21:08 KST 판정, 조건 충족) | 과제 문서가 "선택 기능 가점 없음, 필수 완성도 우선"이라고 함 | 필수로 포함, 제외로 닫기 |
 | 영문 페이지 제외 | 필수 완성도 우선 | 포함 |
@@ -290,11 +297,11 @@ curl -s "$P/api/clinics/C99"
 | 기능 정확성 | 상세·FAQ | 충족: `src/app/clinics/[slug]/page.tsx`, `src/components/FaqList.tsx`. https://upfall-clinic-finder-ebon.vercel.app/clinics/c01 (200). `tests/e2e/no-js.spec.ts` "C01~C10: JS 없이도 상세 정보가 HTML 에 있다", `doc/verification/detail-html.md` | `curl -s https://upfall-clinic-finder-ebon.vercel.app/clinics/c01` 본문에서 주소, 운영시간, 주차, FAQ 질문 3개 확인 |
 | 기능 정확성 | 예외 처리 | 충족: S5(400), S6(404)는 `tests/api/clinics.test.ts`, S7(위치 거절)과 S8(API 실패 후 다시 시도)은 `tests/e2e/fallback.spec.ts`, `tests/e2e/error.spec.ts` 와 수동 기록 `doc/verification/manual-checks.md`(스크린샷 `doc/verification/manual/`). 결과 없음은 S3 | S5, S6 curl 예제(400, 404). 수동은 `doc/verification/manual-checks.md` 의 스크립트와 스크린샷 |
 | 프런트 디자인 | 반응형 | 충족: `tests/e2e/responsive.spec.ts`(390, 1440 가로 스크롤 없음, 320px 리플로 home 과 상세), 스크린샷 `doc/verification/screenshots/`. 시안 대비 `doc/verification/design-parity.md` | `pnpm test:e2e` 또는 스크린샷 8장 확인 |
-| 프런트 디자인 | 정보 위계·일관성 | 충족: `DESIGN.md`(토큰, 컴포넌트, 상태표), 승인 시안 `doc/design/screenshots/`, 시안과 구현 비교 `doc/verification/design-parity.md`, 대비 계산 `doc/verification/computed-contrast.txt` | `node scripts/design-tokens/contrast.mjs doc/design/mockups/mockup.css scripts/design-tokens/pairs.json` 및 위 문서 열람 |
+| 프런트 디자인 | 정보 위계·일관성 | 충족: `DESIGN.md`(토큰, 컴포넌트, 상태표, 제출 뒤 바뀐 점은 갭 기록 G11-G14), 승인 시안 `doc/design/screenshots/`, 시안과 구현 비교 `doc/verification/design-parity.md`, 대비 계산 `doc/verification/computed-contrast.txt`, 화면 정리 근거 연구 `doc/super-research/01a254fd-aa80-7524-be8c-807a38a00556/SYNTHESIS.md` | `node scripts/design-tokens/contrast.mjs doc/design/mockups/mockup.css scripts/design-tokens/pairs.json` 및 위 문서 열람 |
 | 프런트 디자인 | 키보드·라벨 | 충족(자동 검사 범위 한정): `tests/e2e/a11y-keyboard.spec.ts` "폼 컨트롤이 접근 가능한 이름으로 찾아진다", "키보드만으로 서울역 5km 검색 후 첫 상세 링크까지 이동한다", `tests/e2e/design.spec.ts` 포커스 윤곽선과 44px 검사. 한계는 `doc/verification/wcag.md` 의 UNVERIFIED 항목(폼 밖 포커스 윤곽선, 글자 간격 등)이며 스크린 리더 확인은 하지 않음 | `pnpm test:e2e`, `doc/verification/wcag.md` 표 |
 | 백엔드·데이터 | 서버 처리·입력 검증 | 충족: `src/lib/search-query.ts`(zod, 범위, 열거, 중복, 조합 검증), `src/app/api/clinics/route.ts`, `src/lib/api-response.ts`(500 도 고정 문구). 로그에 좌표 원값 없음(`tests/api/clinics.test.ts` "S5: 400 로그에는 원본 좌표 값이 남지 않는다") | S5 curl 예제(400), `pnpm test` |
 | 백엔드·데이터 | 데이터 일관성·구조 | 충족: `data/clinics.json` 단일 원본, `src/lib/clinics.ts` 스키마 검증. 원본 JSON 을 읽는 앱 코드는 `src/lib/clinics.ts` 하나이고, 진료과와 기준 위치 ID 도 하드코딩 없이 데이터에서 온다(스키마의 브랜드 타입). API, 화면, JSON-LD, sitemap 이 같은 원본 사용. 변경 리허설 `doc/verification/change-rehearsal.md` (한 파일 수정으로 네 곳이 함께 바뀜). JSON-LD 대 데이터 대조 `doc/verification/geo-prod.md` 검사 18-22 | `grep -rn "data/clinics.json" src` (import 는 clinics.ts 한 곳), `node scripts/verify-geo.mjs https://upfall-clinic-finder-ebon.vercel.app` |
-| 인프라·배포 | HTTPS 서비스 | 충족: https://upfall-clinic-finder-ebon.vercel.app (200, HSTS 헤더). `doc/verification/deploy.md`, 배포본 E2E `doc/verification/e2e-prod.txt`(82 통과, 4 건너뜀, 최종 배포 커밋 [이전 SHA 생략]) | `curl -sI https://upfall-clinic-finder-ebon.vercel.app/` |
+| 인프라·배포 | HTTPS 서비스 | 충족: https://upfall-clinic-finder-ebon.vercel.app (200, HSTS 헤더). `doc/verification/deploy.md`, 배포본 E2E `doc/verification/e2e-prod.txt`(96 통과, 4 건너뜀, 배포 커밋 [이전 SHA 생략]) | `curl -sI https://upfall-clinic-finder-ebon.vercel.app/` |
 | 인프라·배포 | 배포 재현 | 충족: `vercel.json`, `.env.example`, `package.json` 스크립트, `.github/workflows/ci.yml`, 이 README 의 "배포" 절. 첫 배포와 git 자동 배포 이력은 `doc/verification/deploy.md` | README "실행"과 "배포"를 순서대로 따라 하기 |
 | 인프라·배포 | 비밀값·로그·복구 | 충족: 비밀값 없음(`.env.example` 은 변수명과 예시, 추적 파일 비밀값 패턴 검사 0건: `doc/verification/repo.md`). 로그 확인과 롤백, promote 실행 기록 `doc/verification/deploy.md` | `vercel logs -e production -s 10m -n 20`, `vercel rollback`, `vercel promote` |
 | GEO·검증 | 초기 HTML | 충족: `src/app/clinics/[slug]/page.tsx`(SSG), `tests/e2e/no-js.spec.ts`, `doc/verification/detail-html.md`, `doc/verification/geo-prod.md` 검사 24-26 | `curl -s https://upfall-clinic-finder-ebon.vercel.app/clinics/c02` 에서 "토요일은 운영하지 않습니다" 확인 |
@@ -311,13 +318,13 @@ curl -s "$P/api/clinics/C99"
 - 영문 페이지: 구현하지 않았습니다(선택 기능, 필수 완성도 우선).
 - 지도: 구현했지만 보조 기능입니다. 지도 타일은 외부 서버(OpenStreetMap)에 의존하므로 타일이 막히면 지도 배경이 비고, 이 경우에도 목록과 상세 텍스트는 정상입니다. 증거는 `doc/verification/map.md`(스크린샷 4장 포함)에 있습니다.
 - 수동 확인 범위: DATA_GUIDE 가 수동 확인 기록을 요구하는 S7(위치 거절), S8(API 실패)과 화면 상태(로딩, 오류, 결과 없음)는 에이전트가 띄운 별도 Chromium 에서 390px, 1440px 로 수행한 기록입니다(`doc/verification/manual-checks.md`). 사람이 손으로 한 확인이나 지원자 본인의 브라우저 DevTools 로 직접 재현한 기록은 아닙니다.
-- 접근성: 자동 검사로 확인하지 못한 항목(폼 밖 포커스 윤곽선, 글자 간격, 일부 링크 크기, 상태 메시지 live region 속성)은 `doc/verification/wcag.md` 에 UNVERIFIED 로 남겼습니다. 스크린 리더로 읽어 본 확인은 없습니다.
+- 접근성: 자동 검사로 잡지 못한 항목(폼 밖 포커스 윤곽선, 글자 간격, 일부 링크 크기, 상태 메시지 live region 속성)은 `doc/verification/wcag.md` 에 UNVERIFIED 로 남겼습니다. 스크린 리더로 읽어 본 적은 없습니다.
 - LLM 본문 확인: 본문 기반 답변 확인이며 검색엔진 색인과 AI 노출은 확인 대상이 아닙니다(`doc/verification/llm-body-check.md`, 모델 `anthropic/claude-opus-5-5`).
 - 스키마 검사기 결과는 [이전 SHA 생략] 배포 기준입니다. 이후 배포의 재검사는 검사기가 Google 자동화 확인(302)으로 막아 하지 못했고, JSON-LD 무변경 근거를 `doc/verification/schema-validator.md` 에 적었습니다.
 - Google Rich Results Test 는 noindex 데모라 실행하지 않았고, schema.org 어휘 검사만 했습니다.
 - 내과 지점은 JSON-LD `medicalSpecialty` 가 없습니다(schema.org 에 대응 값이 없어 의도적으로 생략).
 - Hobby 요금제 롤백 제약(직전 프로덕션 배포로만 이동, 롤백 뒤 `vercel promote` 필요)을 그대로 안고 있습니다.
-- 배포본 검증(`doc/verification/e2e-prod.txt`, `doc/verification/geo-prod.md`)은 최종 배포 커밋 [이전 SHA 생략] 기준이고, 첫 제출 커밋 [이전 SHA 생략] 까지는 그 뒤 차이가 문서뿐입니다. 제출 뒤 보완은 앱 코드를 바꿨으므로, 이를 커밋하면 재배포하고 배포본 검증을 다시 기록해야 합니다(`doc/verification/README.md` "제출 후 보완").
+- 배포본 검증(`doc/verification/e2e-prod.txt`, `doc/verification/geo-prod.md`)은 커밋 [이전 SHA 생략] 배포 기준입니다. 에이전트 브라우저 확인(`doc/verification/manual-checks.md`, `doc/verification/f3-manual-qa.md`)은 그 전 배포에서 한 것이고, 같은 흐름은 [이전 SHA 생략] 에서 자동 E2E 로 다시 확인했습니다.
 
 ## 투입 시간
 
