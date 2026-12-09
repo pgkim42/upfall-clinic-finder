@@ -17,7 +17,7 @@ Upfall 개발자 채용 과제 제출물입니다. 공통 데이터의 가상 �
 
 ## 실행
 
-필요한 버전: Node.js 20.9 이상(`package.json` 의 `engines`; 개발과 CI 는 Node 24), pnpm 11.1.2(`packageManager`). 개발에 쓴 버전은 `doc/verification/setup.md`, CI 설정은 `.github/workflows/ci.yml` 에 있습니다.
+필요한 버전: Node.js 24 이상(`package.json` 의 `engines`), pnpm 11.1.2(`packageManager`). 로컬에서 CI 와 같은 환경을 재현하려면 Node.js 24.x 를 사용하세요. 개발에 쓴 버전은 `doc/verification/setup.md`, CI 설정은 `.github/workflows/ci.yml` 에 있습니다.
 
 ```bash
 pnpm install                 # 의존성 설치
