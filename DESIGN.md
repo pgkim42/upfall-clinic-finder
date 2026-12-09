@@ -48,7 +48,7 @@
 
 | 항목 | 이유 |
 |---|---|
-| pplxSerif 명조와 pplxSans, Gotham 과 GothamDisplay, Chronicle Display | 상용 또는 전용 글꼴이고 한글 글리프가 없다. 새 웹폰트 의존성 금지. 시스템 한글 글꼴 하나만 쓴다 |
+| pplxSerif 명조와 pplxSans, Gotham 과 GothamDisplay, Chronicle Display | 상용 또는 전용 글꼴이고 한글 글리프가 없다. 쓰지 않는다. 본문 글꼴은 2.3 절의 Pretendard 서브셋(Upfall Sans) 하나다 |
 | 두 분석의 300 굵기 본문 | 한글은 얇은 굵기에서 획이 무너져 읽기 어렵다. 본문 400, 강조 700. 두 굵기만 쓴다(2.3) |
 | NerdWallet 의 대문자 버튼 라벨과 라임 계열(`lime-*`) | 한글에 대문자가 없고, 라임은 의료 정보에 장식과 홍보 느낌을 준다 |
 | NerdWallet 의 초록 그라데이션 히어로 밴드와 Perplexity 의 청록 방사 글로우 | 그라데이션 히어로는 금지 패턴. 대신 평평한 민트 옅은 면 한 장 |
@@ -222,11 +222,13 @@ node scripts/design-tokens/contrast.mjs doc/design/mockups/mockup.css scripts/de
 
 ### 2.3 글꼴, 글자 크기, 줄 간격
 
-글꼴 스택(새 웹폰트 없음, 참조의 pplxSans, pplxSerif, Gotham 은 쓰지 않음):
+글꼴 스택(참조의 pplxSans, pplxSerif, Gotham 은 쓰지 않음):
 
-`system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif`
+`var(--font-brand), system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif`
 
-한 종류만 쓴다. 굵기는 400 과 700 두 가지만 쓴다. 600 을 쓰지 않는 이유: 맑은 고딕은 Regular(와 Semilight)와 Bold 면뿐이라 CSS 글꼴 매칭에서 600 요청이 700 면으로 그려지고, Apple SD Gothic Neo 는 600 면이 따로 있어 같은 CSS 가 OS 마다 다른 모양이 된다. KRDS 도 두 굵기만 쓴다. 한글 줄바꿈은 `word-break: keep-all` 과 `overflow-wrap: anywhere` 로 단어 단위를 지키되 긴 문자열이 넘치지 않게 한다. 숫자 열(거리, 시간)은 `font-variant-numeric: tabular-nums`. 제목은 `letter-spacing: -0.02em` (h1), `-0.01em` (h2, 지점명)이고 본문은 0 이다.
+`--font-brand` 는 `src/app/layout.tsx` 의 `next/font/local` 이 넣는 **Upfall Sans** 다. Pretendard Variable v1.3.9 에서 이 사이트의 데이터와 화면 문구에 나오는 글자(약 420자)만 남긴 가변 woff2 이고 크기는 약 77 KB 다(`src/app/fonts/upfall-sans.woff2`). 처음에는 웹폰트 전송 비용(CDN 동적 서브셋 279 KiB, 전체 파일 2 MB)을 이유로 시스템 글꼴만 썼으나, 화면 인상이 OS 기본 글꼴에 맡겨져 성격이 드러나지 않는다는 검토를 받아 2026-12-09 에 바꿨다(G12). Pretendard 는 SIL OFL 1.1 이고 "Pretendard" 가 예약 글꼴 이름이라 서브셋의 글꼴 이름을 Upfall Sans 로 바꿨다(라이선스 `src/app/fonts/OFL.txt`). 서브셋은 `node scripts/fonts/build-font-subset.mjs` 로 다시 만든다. 원본은 고정 주소와 sha256 으로 확인한다. 데이터나 문구에 서브셋에 없는 글자가 생기면 `tests/unit/font-subset.test.ts` 가 실패한다. 글꼴을 불러오지 못한 동안에는 뒤의 시스템 한글 글꼴로 보인다.
+
+한 종류만 쓴다. 굵기는 400 과 700 두 가지만 쓴다. 600 을 쓰지 않는 이유: 맑은 고딕은 Regular(와 Semilight)와 Bold 면뿐이라 CSS 글꼴 매칭에서 600 요청이 700 면으로 그려지고, Apple SD Gothic Neo 는 600 면이 따로 있어 같은 CSS 가 OS 마다 다른 모양이 된다. KRDS 도 두 굵기만 쓴다. 700 은 위계를 만드는 곳에만 쓴다: 제목(h1 에서 h3, 지점명 포함), 거리 숫자, 실행 버튼, 헤더 로고와 메뉴, 알림 제목, 경로의 현재 항목, 지도 마커 번호. 라벨(사양 줄 이름, 컴포저 라벨, 항목 이름, 표 머리), 값, 상태 글자, 배지, 알약, 링크는 400 이다. 처음에는 라벨과 상태와 알약까지 700 이라 결과 화면 글자의 70% 가 굵었고 굵기가 강조 역할을 못 했다(G13, 고친 뒤 28%). 한글 줄바꿈은 `word-break: keep-all` 과 `overflow-wrap: anywhere` 로 단어 단위를 지키되 긴 문자열이 넘치지 않게 한다. 숫자 열(거리, 시간)은 `font-variant-numeric: tabular-nums`. 제목은 `letter-spacing: -0.02em` (h1), `-0.01em` (h2, 지점명)이고 본문은 0 이다.
 
 | 토큰 | 크기 | 굵기 | 줄 간격 | 용도 |
 |---|---|---|---|---|

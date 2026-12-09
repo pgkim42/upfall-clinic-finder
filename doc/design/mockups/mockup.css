@@ -2,6 +2,13 @@
    토큰은 DESIGN.md 2절과 같은 값이며, :root 블록은 T4가 globals.css로 그대로 옮긴다.
    hex 값은 이 :root 블록에만 둔다. */
 
+@font-face {
+  font-family: "Upfall Sans";
+  src: url("../../../src/app/fonts/upfall-sans.woff2") format("woff2");
+  font-weight: 45 930;
+  font-display: swap;
+}
+
 :root {
   /* 잉크: 검정 대신 깊은 청록 남색 */
   --color-ink-900: #0B2833;
@@ -55,7 +62,8 @@
   --focus: var(--color-ink-900);
 
   /* 글꼴: 시스템 한글 글꼴만 쓴다 */
-  --font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+  /* 본문 글꼴: 사이트 글자만 담은 Pretendard 서브셋(Upfall Sans). 앱에서는 next/font 가 --font-brand 로 넣는다 */
+  --font-sans: "Upfall Sans", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
 
   /* 글자 크기와 줄 간격 */
   --fs-h1: 2rem;

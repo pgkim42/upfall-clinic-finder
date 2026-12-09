@@ -253,7 +253,7 @@ curl -s "$P/api/clinics/C99"
 
 작은 정보 변경은 원본 데이터 한 곳을 고치면 됩니다. 아래 절차는 2026-12-08 에 C01 평일 종료 시각을 18:00 에서 18:30 으로 바꿔 보며 확인한 것입니다(`doc/verification/change-rehearsal.md`, 프로덕션에는 배포하지 않음).
 
-1. `data/clinics.json` 의 해당 지점 필드를 수정하고 `updatedAt` 을 바꿉니다. 같은 값이 FAQ 답변 문구에 있으면 함께 고칩니다(데이터에 문장으로 들어 있음).
+1. `data/clinics.json` 의 해당 지점 필드를 수정하고 `updatedAt` 을 바꿉니다. 같은 값이 FAQ 답변 문구에 있으면 함께 고칩니다(데이터에 문장으로 들어 있음). 새 글자(예: 새 주소의 한글)가 들어가면 `pnpm test` 의 글꼴 검사가 실패하므로 `node scripts/fonts/build-font-subset.mjs` 로 본문 글꼴 서브셋을 다시 만듭니다(네트워크와 `uvx` 필요). 다시 만들지 않아도 화면은 깨지지 않고 그 글자만 시스템 글꼴로 보입니다.
 2. `pnpm test` 후 `pnpm build && pnpm start`. 로컬에서 `/api/clinics/C01`, `/clinics/c01`, `/sitemap.xml` 세 곳에서 새 값과 `lastmod` 를 확인합니다. 기록에서는 API, 상세 화면 텍스트, JSON-LD, sitemap `lastmod` 가 모두 같이 바뀌었고 코드 변경은 0이었습니다.
 3. 커밋 후 `git push`. Vercel 이 프로덕션에 자동 배포합니다.
 4. `node scripts/verify-geo.mjs https://upfall-clinic-finder-ebon.vercel.app` 로 화면과 JSON-LD 일치를 다시 확인합니다.
@@ -274,6 +274,7 @@ curl -s "$P/api/clinics/C99"
 | JSON-LD `medicalSpecialty` 는 피부과 Dermatology, 치과 Dentistry, 내과는 생략 | schema.org `MedicalSpecialty` 열거에 내과에 대응하는 값이 없음 | 임의 값 사용 |
 | 공유 URL 에 현재 위치 좌표를 넣지 않음(`origin=current`만) | 위치 개인정보가 링크로 퍼지는 것을 방지 | 좌표 포함 |
 | 디자인 확정 단계를 구현 앞에 두고 렌더한 시안을 지원자가 승인: Perplexity 구조 + NerdWallet 결과 카드 | 1차 시안이 사내 관리 도구처럼 보여 병원 검색 사이트의 신뢰감이 없었음 | 구현하면서 디자인 결정, IBM Carbon 계열 1차 시안 |
+| 본문 글꼴은 Pretendard 를 이 사이트 글자로만 줄인 서브셋(Upfall Sans, 약 77 KB, `next/font/local`)으로 직접 제공 | 시스템 글꼴만 쓰면 OS 마다 모양이 다르고 기본값 인상이 강하다. 사이트 글자만 남기면 CDN 동적 서브셋(279 KiB)이나 전체 파일(2 MB)보다 훨씬 작다. OFL 예약 이름 때문에 글꼴 이름을 바꿨다 | 시스템 글꼴만 쓰기(처음 결정), KS X 1001 한글 2,350자 서브셋(426 KB), CDN 동적 서브셋 |
 | 지도는 필수 검증이 끝난 뒤에만 착수(2026-12-08 21:08 KST 판정, 조건 충족) | 과제 문서가 "선택 기능 가점 없음, 필수 완성도 우선"이라고 함 | 필수로 포함, 제외로 닫기 |
 | 영문 페이지 제외 | 필수 완성도 우선 | 포함 |
 | 마감을 12/10(목) 16:00 KST 로 해석 | 메일(16:00)과 assignment.md(18:00) 중 이른 쪽 | 18:00 |
