@@ -39,6 +39,18 @@ test('S7: 안내의 "강남 기준점으로 검색" 버튼으로 S1 결과가 �
   await expect(page.getByTestId('location-denied')).toHaveCount(0);
 });
 
+test('위치 거절 안내에서 아래에 있는 반경으로 Tab이 이어진다', async ({ page }) => {
+  await triggerDenied(page);
+  const fallback = page.getByRole('button', { name: '홍대 기준점으로 검색' });
+  const radius = page.getByLabel('반경');
+
+  await fallback.focus();
+  await page.keyboard.press('Tab');
+  await expect(radius).toBeFocused();
+  const [fallbackBox, radiusBox] = await Promise.all([fallback.boundingBox(), radius.boundingBox()]);
+  expect(radiusBox?.y ?? 0).toBeGreaterThan(fallbackBox?.y ?? 0);
+});
+
 test('S7: 강남 기준점을 직접 고르고 검색해도 S1 결과가 나온다', async ({ page }) => {
   await triggerDenied(page);
   await page.getByRole('radio', { name: '강남 기준점' }).check();

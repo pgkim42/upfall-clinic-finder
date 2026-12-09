@@ -69,8 +69,16 @@ export default async function HomePage({
       initial={initial}
       intro={
         <div className="hero__text">
-          <h1 id="hero-h">가까운 업폴 데모클리닉 지점을 찾아 보세요</h1>
-          <p className="hero__lead">기준 위치를 고르고 검색하면 가까운 순서로 알려 드립니다.</p>
+          <p className="hero__index">서울 진료 안내</p>
+          <h1 id="hero-h">가까운 지점을<br className="hero__break" /> 찾아보세요</h1>
+          <p className="hero__lead">기준 위치를 고르면 가까운 지점부터 운영시간과 주차 정보를 비교할 수 있습니다.</p>
+          <svg className="hero__diagram" viewBox="0 0 300 86" fill="none" aria-hidden="true">
+            <path d="M0 51h62l27-25h112l24 25h75M0 72h90l26-25h79l24 25h81M40 0v51m176 21v14M129 26V0" />
+            <path d="M156 5a13 13 0 0 0-13 13c0 10 13 21 13 21s13-11 13-21a13 13 0 0 0-13-13Z" className="hero__pin" />
+            <circle cx="156" cy="18" r="4" className="hero__pin" />
+            <circle cx="62" cy="51" r="4" className="hero__pin" />
+            <circle cx="225" cy="51" r="4" className="hero__pin" />
+          </svg>
         </div>
       }
     />

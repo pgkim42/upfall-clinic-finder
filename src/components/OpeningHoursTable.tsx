@@ -8,7 +8,7 @@ export function OpeningHoursTable({ hours }: { hours: Clinic['openingHours'] }) 
         <caption>운영시간</caption>
         <tbody>
           <tr>
-            <th scope="row">평일 (월요일부터 금요일)</th>
+            <th scope="row">평일 (월~금)</th>
             <td>{formatHours(hours.weekdays)}</td>
           </tr>
           <tr>

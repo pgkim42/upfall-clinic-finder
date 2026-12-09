@@ -58,6 +58,7 @@ function FitBounds({ center, radiusKm, markers }: Pick<ClinicMapProps, 'center' 
 
 export default function ClinicMap({ center, radiusKm, markers, ariaLabel }: ClinicMapProps) {
   const originPosition = useMemo<[number, number]>(() => [center.lat, center.lng], [center.lat, center.lng]);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   return (
     <div
@@ -70,6 +71,10 @@ export default function ClinicMap({ center, radiusKm, markers, ariaLabel }: Clin
         zoom={13}
         scrollWheelZoom={false}
         zoomControl={false}
+        zoomAnimation={!reducedMotion}
+        fadeAnimation={!reducedMotion}
+        markerZoomAnimation={!reducedMotion}
+        inertia={!reducedMotion}
         style={{ height: '100%', width: '100%' }}
       >
         <TileLayer url={TILE_URL} attribution={ATTRIBUTION} />

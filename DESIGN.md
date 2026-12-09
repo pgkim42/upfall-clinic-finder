@@ -85,6 +85,33 @@ taste-skill 과 craft-floor 에서 의도적으로 따르지 않은 것:
 
 ## 1. 방향
 
+### 현행 리디자인: 진료 안내 색인
+
+**실행 프롬프트.** 서울에서 가까운 가상 진료소를 찾는 사람이 위치, 거리, 토요일 운영과 주차를 빠르게 비교하는 한국어 안내 색인을 만든다. StyleGallery `form-flow`로 검색 조작 순서를, `content-limiter`로 페이지 경계를, `main-with-rail`로 상세의 본문과 관련 정보 관계를 정한다. 표현은 `warm-print`에서 종이색 바탕과 절제된 인쇄물 구획만 차용한다. 병원이 운영 중이라고 오인할 사진, 홍보용 숫자, 청록 및 반복 카드를 넣지 않는다. 실제 지점 데이터, 지도, 검색 상태, 공유 주소, 키보드 동선과 검색엔진용 HTML은 유지한다.
+
+| 화면 | 영역 순서와 의도 |
+|---|---|
+| 검색 | 진료 안내 제목, 위치와 조건, 검색, 결과 또는 안내. 넓은 화면에서는 제목과 폼을 나란히, 좁은 화면에서는 위아래로 둔다. 결과 주소로 직접 들어오면 축약형을 사용한다. 첫 방문 화면은 검색을 시작해도 폼 위치를 바꾸지 않는다. |
+| 결과 | 조건과 결과 수, 지점명과 거리, 열을 맞춘 운영시간과 주차, 지도. 지점별 배경 카드 대신 목록의 선과 순번으로 구분한다. |
+| 전체 지점 | 지점 수, 지역 바로가기, 지역별 지점 목록. 지역 바로가기는 같은 문서 안의 해당 제목으로 이동한다. |
+| 지점 상세 | 경로와 이름, 지점 정보와 운영시간, FAQ, 지도, 관련 지점. 넓은 화면의 관련 링크만 옆에 두고 좁은 화면은 문서 순서로 쌓는다. |
+| 안내와 오류 | 정상 안내는 종이색, 실패는 붉은 제목과 아이콘 및 다음 행동으로 구분한다. 404는 검색과 지역 목록으로 안내한다. |
+
+스크롤은 문서가 소유한다. 내부 스크롤 패널을 만들지 않고, 데스크톱 기본 스크롤바 자리를 유지한다. 검색 조건은 실제 폼과 라벨을 쓰고, 눌린 상태와 포커스는 테두리와 체크 표시로 구분한다.
+
+검색을 시작한 뒤 기준점 조건을 바꾸면 진행 중이던 요청을 취소하고 새 조건으로 검색한다. 아직 허용하지 않은 현재 위치는 검색 버튼을 눌러야 사용한다. 조회는 12초를 넘기면 실패 화면으로 바뀌고, 다시 시도하면 폼에 표시된 조건으로 조회한다. 상단 지점 검색 링크와 로고는 검색을 초기화한다. 위치 권한이 거절되면 기준 위치 바로 뒤에 안내와 대체 기준점을 표시한다.
+
+**레퍼런스와 도구.** [Form Flow](https://github.com/changeroa/StyleGallery/blob/main/recipes/form-flow.md), [Content Limiter](https://github.com/changeroa/StyleGallery/blob/main/patterns/containment/content-limiter.md), [Main With Rail](https://github.com/changeroa/StyleGallery/blob/main/patterns/split-sidebar/main-with-rail.md), [Warm Print](https://github.com/changeroa/StyleGallery/blob/main/expression/directions/warm-print.md). StyleGallery 0.1.19, Node 22 이상. 앱 런타임과 다른 에이전트의 설정에는 추가하지 않는다. 설치와 실행:
+
+```sh
+npm install --prefix node_modules/.stylegallery --ignore-scripts --save-exact stylegallery@0.1.19
+node_modules/.stylegallery/node_modules/.bin/stylegallery search 'comparison list compact search controls supporting rail document scroll' --mode lexical --paths-only
+```
+
+**설계 검증.** 가까운 곳을 찾는 사람, 토요일 방문을 비교하는 사람, 공유 링크로 들어온 사람을 기준으로 위치 선택, 비교, 상세 확인, 오류 복구를 각각 확인한다. 긴 텍스트는 라벨과 항목의 줄바꿈으로 수용하고, 320px에서 기본 기능을 숨기지 않는다. 아래의 이전 시안 기록과 규칙이 충돌하면 이 단락과 현재 실행 화면을 따른다.
+
+### 이전 시안의 방향
+
 **한 줄.** 검색 막대 하나가 첫 화면의 중심이고, 가상 지점 10곳을 거리와 운영 정보로 비교한다. 검색과 선택에는 잉크 블루를 쓰고, 글자와 안내 면은 중립 회색으로 둔다.
 
 **기억에 남을 한 가지.** 첫 화면은 한 문장 인사와 큰 검색 막대 하나다. 기준 위치를 알약으로 고르고 검색을 누르면, 결과는 흰 패널 하나 안에 가까운 순으로 행이 쌓이고, 모든 행이 같은 자리에 지점명, 거리, 평일 시간, 토요일, 주차를 보여 준다. 이용자는 행 5개를 위에서 아래로 훑으며 "가장 가깝고, 토요일에 열고, 주차되는 곳" 을 한눈에 읽는다. 상태는 색만이 아니라 글자("운영", "휴무", "가능", "불가")로 전달한다(G14 전에는 체크와 빼기 원 아이콘도 함께 썼다).
@@ -110,22 +137,24 @@ taste-skill 과 craft-floor 에서 의도적으로 따르지 않은 것:
 
 | 토큰 | 값 | 용도 |
 |---|---|---|
-| `--color-ink-900` | #242A36 | 본문, 제목, 포커스 링 |
-| `--color-ink-700` | #505966 | 보조 글자, 불가와 휴무, 일반 안내 아이콘 |
-| `--color-ink-500` | #6C7380 | 컨트롤 테두리 |
+| `--color-ink-900` | #1C273C | 본문, 제목, 포커스 링 |
+| `--color-ink-700` | #50576B | 보조 글자, 불가와 휴무, 일반 안내 아이콘 |
+| `--color-ink-500` | #747986 | 컨트롤 테두리 |
 | `--color-white` | #FFFFFF | 카드, 컴포저, 헤더, 푸터, 버튼 위 글자 |
-| `--color-canvas` | #FBFBFB | 페이지 바탕 |
-| `--color-accent` | #2948A6 | 실행 버튼 바탕, 링크, 체크된 상자, 선택된 필터 테두리, 지도 표시 |
-| `--color-accent-800` | #203780 | 진료과 배지 글자, 선택된 필터 글자, 링크와 실행 버튼 호버 |
-| `--color-accent-900` | #182A62 | 실행 버튼 눌림 |
-| `--color-accent-tint` | #E8EEFD | 진료과 배지, 선택된 필터, 텍스트 선택 바탕 |
+| `--color-canvas` | #FAF8F3 | 종이색 페이지 바탕 |
+| `--color-accent` | #22419A | 실행, 링크, 선택된 필터, 지도 표시 |
+| `--color-accent-800` | #1B3277 | 진료과와 선택 글자, 링크와 실행 버튼 호버 |
+| `--color-accent-900` | #152754 | 실행 버튼 눌림 |
+| `--color-accent-tint` | #E8EEFC | 진료과 배지, 선택된 필터, 텍스트 선택 바탕 |
+| `--color-index-ink` | #182E62 | 검색 소개 구획, 지역 색인선 |
+| `--color-index-line` | #8299CB | 검색 소개 위 장식선 |
 | `--color-green-800` | #006642 | 가능 상태 글자, 성공 알림 제목과 아이콘 |
 | `--color-error-50` | #FBEDEF | 오류 알림 바탕 |
 | `--color-error-700` | #A23544 | 오류 알림 제목, 아이콘, 테두리 (Perplexity negative) |
-| `--tint-4` | #F5F6F8 | 호버, 검색 결과 띠, 안내 및 성공 알림 바탕 |
-| `--tint-8` | #E8EBF0 | DemoNotice, 가상 기관 배지, 결과 순번, 로딩 자리표시, 비활성 버튼 바탕 |
-| `--line` | #E1E5EB | 구분선과 안내 및 성공 알림 테두리 |
-| `--line-strong` | #C8CED7 | 강한 구분선 및 테두리 |
+| `--tint-4` | #F3F0E8 | 안내, 검색 도구 주변, 결과 요약 바탕 |
+| `--tint-8` | #E9E5DA | 가상 기관 배지, 로딩 자리표시, 비활성 버튼 바탕 |
+| `--line` | #E3DED1 | 구분선과 안내 및 성공 알림 테두리 |
+| `--line-strong` | #CEC7B6 | 강한 구분선 및 테두리 |
 
 역할 토큰(`--text`, `--text-secondary`, `--text-on-action`, `--bg-page`, `--bg-surface`, `--bg-results`, `--bg-active`, `--bg-disabled`, `--border-control`, `--link`, `--link-hover`, `--action`, `--action-hover`, `--action-active`, `--positive`, `--focus`)은 위 토큰을 가리키는 별칭이며 `src/app/globals.css` 에 있다. 승인 시안의 `mockup.css` 에는 G14 에서 앱에서 지운 `--bg-hero`, `--positive-icon`, `--color-green-700`, `--fs-metric` 이 시안 그대로 남아 있다.
 
@@ -236,7 +265,7 @@ node scripts/design-tokens/contrast.mjs src/app/globals.css scripts/design-token
 
 | 토큰 | 크기 | 굵기 | 줄 간격 | 용도 |
 |---|---|---|---|---|
-| `--fs-h1` | 32px | 700 | 1.25 | 히어로 제목(첫 방문), 페이지 제목. 검색을 시작한 뒤 히어로 제목은 `--fs-lead` 18px 로 낮춘다 |
+| `--fs-h1` | 32px | 700 | 1.25 | 검색과 페이지 제목. 축약형에서도 결과 요약 제목보다 크게 유지한다. |
 | `--fs-h2` | 25px | 700 | 1.35 | 결과 요약, 구역 제목, 운영시간 표 제목 |
 | `--fs-h3` | 20px | 700 | 1.35 | 카드 제목(지점명), 질문, 관련 링크 구역 제목 |
 | `--fs-lead` | 18px | 400, 700 | 1.6 | 히어로 리드, 알림 제목, 헤더 로고, 검색 버튼 |
@@ -304,10 +333,10 @@ node scripts/design-tokens/contrast.mjs src/app/globals.css scripts/design-token
 | 종류 | 값 | 용도 |
 |---|---|---|
 | 없음 | | 호버, 눌림은 색 변경만 즉시 적용 |
-| 스피너 | 0.9s 선형 회전 | 검색 버튼 로딩, 로딩 안내 |
+| 스피너 | 검색 요청 1초 이후에 0.9초 선형 회전 | 검색 중 상태 표시 |
 | 자리표시 | 1.4s 불투명도 깜빡임 | 로딩 카드 3장 |
 
-`prefers-reduced-motion: reduce` 에서는 회전과 깜빡임을 모두 멈춘다(스피너 모양과 "검색 중" 글자는 남는다). 레이아웃 속성은 애니메이션하지 않는다.
+`prefers-reduced-motion: reduce` 에서는 회전 표시를 숨기고 진행 문구와 정적인 자리표시를 남긴다. 지도 확대 전환과 타일 페이드도 끈다. 레이아웃 속성은 애니메이션하지 않는다.
 
 ## 3. 컴포넌트와 상태
 
@@ -329,8 +358,8 @@ node scripts/design-tokens/contrast.mjs src/app/globals.css scripts/design-token
 ### SearchHero (`.hero`)
 
 - 구조: `<section>` 안에 h1 "가까운 업폴 데모클리닉 지점을 찾아 보세요", 리드 한 줄 "기준 위치를 고르고 검색하면 가까운 순서로 알려 드립니다.", 그 아래 SearchComposer. 주장, 통계, 후기가 없다.
-- 모양: 면 없이 페이지 바탕 위. 첫 방문: 제목 32px 700(모든 폭), 리드 18px `ink-700`, 위 32px, 아래 40px, 제목 묶음과 컴포저 사이 32px. 검색을 시작한 뒤(`.hero--compact`): 리드를 숨기고 제목은 18px 700, 위 16px, 아래 20px, 제목과 컴포저 사이 16px. 처음에는 데스크톱에서 제목 44px 에 위아래 56px 이었다(G13). G14 전에는 `mint-50` 면과 아래 `mint-200` 머리선이 있었고, 결과 링크로 연 390 화면에서 히어로가 648px 을 차지해 첫 화면에 결과가 하나도 보이지 않았다.
-- 히어로 크기는 두 가지뿐이다. 첫 화면(`idle`)은 큰 히어로이고, 검색을 한 번 시작하면(로딩, 결과, 결과 없음, 위치 확인 중, 위치 거절, 오류) 작은 히어로가 된다. `idle` 로 돌아가는 상태가 없으므로 줄어드는 것은 첫 검색 때 한 번뿐이고, 그 뒤로는 상태가 바뀌어도 히어로와 컴포저의 크기와 위치가 변하지 않는다. 결과가 나온 뒤에는 결과 요약(h2 25px)이 페이지 제목(h1 18px)보다 크다. 그때 화면의 주 정보가 결과 요약이기 때문이다.
+- 첫 방문은 짙은 파랑 소개와 검색 폼을 보여 준다. 공유 결과나 잘못된 공유 링크로 들어오면 축약형(`.hero--compact`)을 사용한다. 축약형에서도 페이지 제목은 32px로 결과 요약의 25px보다 크게 유지한다.
+- 페이지에 들어올 때 고른 검색 영역 배치를 유지한다. 첫 검색을 눌러도 버튼이 위로 움직이지 않는다. 위치 권한 거절 안내는 기준 위치 바로 뒤에 삽입한다.
 
 ### SearchComposer (`.composer`)
 

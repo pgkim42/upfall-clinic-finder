@@ -41,11 +41,29 @@ function emptyText(data: SearchDto): string {
   return `${originLabel(data)}에서 ${radiusKm}km 이내에 ${conditions ? `${conditions} ` : ''}지점이 없습니다. 반경을 넓히거나 조건을 풀어 보세요.`;
 }
 
+// 공유 링크의 잘못된 값은 서버 문구가 주소창 키 이름(radiusKm, lat 등)을 그대로 담으므로
+// 화면에서는 필드별 한국어 안내로 바꾼다. 같은 필드의 중복 지적은 한 번만 보여 준다.
+const LINK_ISSUE_TEXT: Record<string, string> = {
+  preset: '기준 위치가 올바르지 않습니다. 기준점 하나만 고르거나 위도와 경도를 함께 지정해 주세요.',
+  lat: '위도가 올바르지 않습니다. 위도는 -90 이상 90 이하의 숫자로, 경도와 함께 지정해 주세요.',
+  lng: '경도가 올바르지 않습니다. 경도는 -180 이상 180 이하의 숫자로, 위도와 함께 지정해 주세요.',
+  radiusKm: '반경은 1, 3, 5, 10km 중 하나로 골라 주세요.',
+  specialty: '진료과가 올바르지 않습니다. 제공된 진료과 중 하나를 고르거나 비워 두세요.',
+  saturday: '토요일 운영 조건이 올바르지 않습니다. 켜짐 또는 꺼짐 중 하나만 지정해 주세요.',
+};
+
+function issueTexts(state: Extract<SearchState, { kind: 'invalid' }>): string[] {
+  if (state.source === 'api') return state.issues.map((issue) => issue.message);
+  const fields = [...new Set(state.issues.map((issue) => issue.field))];
+  return fields.map((field) => LINK_ISSUE_TEXT[field] ?? '공유 링크의 검색 조건을 확인해 주세요.');
+}
+
 const SKELETON_KEYS = ['a', 'b', 'c'] as const;
 
 export function SearchResults({ state, presets, summaryRef, noticeTitleRef, onSearch, onRetry }: Props) {
   const busy = state.kind === 'loading' || state.kind === 'locating';
   const data = state.kind === 'results' ? state.data : null;
+  const issues = state.kind === 'invalid' ? [...new Set(issueTexts(state))] : [];
   // 폼만 바뀌어 다시 그려질 때 지도가 다시 맞춰지지 않도록 결과가 바뀔 때만 새로 만든다.
   const mapCenter = useMemo(
     () =>
@@ -221,12 +239,11 @@ export function SearchResults({ state, presets, summaryRef, noticeTitleRef, onSe
               </button>
             }
           >
-            {state.issues.length > 0 ? (
+            {issues.length === 1 ? <p className="notice__text">{issues[0]}</p> : null}
+            {issues.length > 1 ? (
               <ul className="notice__text">
-                {state.issues.map((issue, index) => (
-                  <li key={`${issue.field}-${index}`} data-field={issue.field}>
-                    {issue.message}
-                  </li>
+                {issues.map((text) => (
+                  <li key={text}>{text}</li>
                 ))}
               </ul>
             ) : null}
@@ -247,7 +264,7 @@ export function SearchResults({ state, presets, summaryRef, noticeTitleRef, onSe
             }
           >
             <p className="notice__text">
-              네트워크 상태를 확인한 뒤 같은 조건으로 다시 시도해 주세요. 입력한 조건은 그대로 남아 있습니다.
+              네트워크 상태를 확인한 뒤 다시 시도해 주세요. 화면에 표시된 조건으로 검색합니다.
             </p>
           </StatusNotice>
         ) : null}

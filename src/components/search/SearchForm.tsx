@@ -90,8 +90,8 @@ export function SearchForm({
             </p>
           )}
         </fieldset>
+        {locationNotice}
       </div>
-      {locationNotice}
       <div className="composer__filters" role="group" aria-label="검색 조건">
         <div
           className={form.radiusKm === DEFAULT_RADIUS_KM ? 'pill-select' : 'pill-select is-active'}

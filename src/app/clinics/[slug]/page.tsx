@@ -80,6 +80,7 @@ export default async function ClinicDetailPage({ params }: PageProps) {
           </ol>
         </nav>
         <div className="detail-head">
+          <p className="page-kicker">지점 안내</p>
           <h1>{clinic.name}</h1>
           <div className="detail-head__tags">
             <span className="badge badge--notice">가상 기관</span>

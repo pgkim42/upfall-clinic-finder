@@ -32,13 +32,28 @@ export default function ClinicsPage() {
   return (
     <>
       <div className="container page-head">
+        <p className="page-kicker">진료 안내 색인</p>
         <h1>전체 지점</h1>
         <p className="lead">가상 지점 {getClinics().length}곳을 지역별로 모아 보여 드립니다.</p>
       </div>
       <div className="container page">
-        {groups.map((group, index) => (
-          <section className="district" aria-labelledby={`d-${index}`} key={group.district}>
-            <h2 id={`d-${index}`}>
+        <nav className="district-index" aria-label="지역 바로가기">
+          <p>지역 바로가기</p>
+          <ul>
+            {groups.map(({ district }) => (
+              <li key={district}>
+                <a href={`#district-${district}`}>{district}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        {groups.map((group) => (
+          <section
+            className="district"
+            aria-labelledby={`district-${group.district}`}
+            key={group.district}
+          >
+            <h2 id={`district-${group.district}`} tabIndex={-1}>
               {group.district} ({group.clinics.length}곳)
             </h2>
             <ul className="result-list">

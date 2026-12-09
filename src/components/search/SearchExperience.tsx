@@ -1,6 +1,7 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { useState, type ReactNode } from 'react';
 import type { Specialty } from '@/lib/clinics';
 import type { FormState, PresetOption } from '@/lib/search-url';
 import { SearchForm } from './SearchForm';
@@ -16,7 +17,17 @@ type Props = {
   intro: ReactNode;
 };
 
-export function SearchExperience({ presets, specialties, initialForm, initial, intro }: Props) {
+export function SearchExperience(props: Props) {
+  const hasQuery = useSearchParams().size > 0;
+  const [entry, setEntry] = useState({ hasQuery, revision: 0 });
+  if (entry.hasQuery !== hasQuery) {
+    // 결과 주소 갱신은 폼을 유지한다. 조건 없는 주소로 돌아올 때만 새 검색을 시작한다.
+    setEntry({ hasQuery, revision: hasQuery ? entry.revision : entry.revision + 1 });
+  }
+  return <SearchSession key={entry.revision} {...props} />;
+}
+
+function SearchSession({ presets, specialties, initialForm, initial, intro }: Props) {
   const {
     form,
     changeForm,
@@ -56,8 +67,8 @@ export function SearchExperience({ presets, specialties, initialForm, initial, i
 
   return (
     <>
-      {/* 검색을 한 번 시작한 뒤(idle 이 아닌 모든 상태)에는 히어로를 줄여 결과가 첫 화면에 보이게 한다 */}
-      <section className={state.kind === 'idle' ? 'hero' : 'hero hero--compact'} aria-labelledby="hero-h">
+      {/* 서버가 결과나 잘못된 링크로 진입시킨 경우만 히어로를 줄인다. 첫 방문의 첫 검색에서는 폼 위치가 움직이지 않도록 그대로 둔다 */}
+      <section className={initial.kind === 'idle' ? 'hero' : 'hero hero--compact'} aria-labelledby="hero-h">
         <div className="container hero__inner">
           {intro}
           <SearchForm

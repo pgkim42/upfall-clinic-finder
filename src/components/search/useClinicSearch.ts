@@ -33,12 +33,14 @@ type FocusTarget = 'summary' | 'notice' | 'preset';
 // submit: 이용자가 검색, 제안, 다시 시도 버튼을 눌렀다. auto: 결과를 본 뒤 조건을 바꿔 다시 조회한다.
 type Trigger = 'submit' | 'auto';
 type Timer = { current: ReturnType<typeof setTimeout> | null };
+const SEARCH_TIMEOUT_MS = 12_000;
 
 function clearTimer(timer: Timer): void {
   if (timer.current !== null) clearTimeout(timer.current);
   timer.current = null;
 }
 type Coords = { latitude: number; longitude: number };
+type SearchRequest = { readonly form: FormState; readonly coords?: Coords };
 
 function initialState(initial: InitialSearch, form: FormState): SearchState {
   if (initial.kind === 'results') {
@@ -77,7 +79,7 @@ export function useClinicSearch(
 
   const requestSeq = useRef(0);
   const controller = useRef<AbortController | null>(null);
-  const lastRequest = useRef<{ form: FormState; coords?: Coords } | null>(null);
+  const lastRequest = useRef<SearchRequest | null>(null);
   const lastPreset = useRef<PresetId>(
     initialForm.origin === 'current' ? defaultForm(presets).origin : initialForm.origin,
   );
@@ -85,8 +87,7 @@ export function useClinicSearch(
   // 폼 값의 최신본. 조건 변경 핸들러가 다음 렌더를 기다리지 않고 새 조건을 만든다.
   const formRef = useRef<FormState>(initialForm);
   const autoTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  // 결과(또는 확정된 결과 없음)를 한 번이라도 보였는지. 그 뒤부터 조건 변경이 자동 조회로 이어진다.
-  const resultShown = useRef(initial.kind === 'results');
+  const lastResult = useRef(state.kind === 'results' || state.kind === 'empty' ? state : null);
   // 자동 조회는 포커스를 옮기지 않으므로 결과를 이 문장으로 알린다(상시 role=status 영역).
   const [announcement, setAnnouncement] = useState('');
 
@@ -110,6 +111,7 @@ export function useClinicSearch(
 
   useEffect(
     () => () => {
+      requestSeq.current += 1;
       controller.current?.abort();
       clearTimer(autoTimer);
     },
@@ -122,12 +124,15 @@ export function useClinicSearch(
   }, []);
 
   const fetchResults = useCallback(async (
-    request: { form: FormState; coords?: Coords },
+    request: SearchRequest,
     id: number,
     trigger: Trigger,
   ) => {
     const abort = new AbortController();
     controller.current = abort;
+    lastRequest.current = request;
+    setState({ kind: 'loading', form: request.form });
+    const deadline = setTimeout(() => abort.abort(), SEARCH_TIMEOUT_MS);
     const isStale = () => id !== requestSeq.current;
     const focusIfSubmitted = (target: FocusTarget) => {
       if (trigger === 'submit') pendingFocus.current = target;
@@ -139,6 +144,7 @@ export function useClinicSearch(
     };
 
     let response: Response;
+    let body: unknown;
     try {
       const params = formToApiParams(request.form, request.coords);
       response = await fetch(`/api/clinics?${params.toString()}`, {
@@ -146,17 +152,19 @@ export function useClinicSearch(
         cache: 'no-store',
         headers: { Accept: 'application/json' },
       });
+      if (isStale()) return;
+      try {
+        body = await response.json();
+      } catch (error) {
+        if (abort.signal.aborted || response.status !== 400) throw error;
+        body = null;
+      }
     } catch {
       fail();
       return;
-    }
-    if (isStale()) return;
-
-    let body: unknown = null;
-    try {
-      body = await response.json();
-    } catch {
-      body = null;
+    } finally {
+      clearTimeout(deadline);
+      if (controller.current === abort) controller.current = null;
     }
     if (isStale()) return;
 
@@ -171,19 +179,17 @@ export function useClinicSearch(
     }
 
     window.history.replaceState(null, '', formToShareQuery(request.form));
-    resultShown.current = true;
     if (trigger === 'auto') {
       setAnnouncement(
         body.count === 0 ? '조건에 맞는 지점이 없습니다.' : `조건에 맞는 지점 ${body.count}곳을 찾았습니다.`,
       );
     }
-    if (body.count === 0) {
-      focusIfSubmitted('notice');
-      setState({ kind: 'empty', form: request.form, data: body });
-    } else {
-      focusIfSubmitted('summary');
-      setState({ kind: 'results', form: request.form, data: body, runId: id });
-    }
+    const result = body.count === 0
+      ? ({ kind: 'empty', form: request.form, data: body } as const)
+      : ({ kind: 'results', form: request.form, data: body, runId: id } as const);
+    lastResult.current = result;
+    focusIfSubmitted(result.kind === 'empty' ? 'notice' : 'summary');
+    setState(result);
   }, []);
 
   const search = useCallback(
@@ -196,10 +202,7 @@ export function useClinicSearch(
 
       if (next.origin !== 'current') {
         lastPreset.current = next.origin;
-        const request = { form: next };
-        lastRequest.current = request;
-        setState({ kind: 'loading', form: next });
-        void fetchResults(request, id, trigger);
+        void fetchResults({ form: next }, id, trigger);
         return;
       }
 
@@ -215,17 +218,15 @@ export function useClinicSearch(
         (position) => {
           if (id !== requestSeq.current) return;
           const request = {
-            form: next,
+            form: formRef.current,
             coords: { latitude: position.coords.latitude, longitude: position.coords.longitude },
           };
-          lastRequest.current = request;
-          setState({ kind: 'loading', form: next });
           void fetchResults(request, id, 'submit');
         },
         () => {
           if (id !== requestSeq.current) return;
           pendingFocus.current = 'preset';
-          updateForm({ ...next, origin: lastPreset.current });
+          updateForm({ ...formRef.current, origin: lastPreset.current });
           setState({ kind: 'locationDenied' });
         },
         { timeout: 10000, maximumAge: 60000 },
@@ -234,34 +235,60 @@ export function useClinicSearch(
     [fetchResults, updateForm],
   );
 
-  // 결과를 본 뒤의 조건 변경은 입력이 멈추면 다시 조회한다. 현재 위치는 권한을 물어야 하므로
-  // 검색 버튼을 눌렀을 때만 조회한다. 첫 결과 전에는 값만 바꾼다.
+  // 첫 제출 전에는 입력만 바꾼다. 시작한 조회의 조건이 바뀌면 더 이상 지난 조건을 게시하지 않는다.
   const changeForm = useCallback(
     (patch: Partial<FormState>) => {
       const next = { ...formRef.current, ...patch };
       updateForm(next);
       clearTimer(autoTimer);
-      if (!resultShown.current || next.origin === 'current') return;
+
+      const loading = state.kind === 'loading';
+      const locating = state.kind === 'locating';
+      const coords = state.kind === 'loading' && state.form.origin === 'current' && next.origin === 'current'
+        ? lastRequest.current?.coords
+        : undefined;
+      const needsLocation = next.origin === 'current' && !coords;
+      if (needsLocation && !loading) return;
+      if (!lastResult.current && !loading && !locating) return;
+
+      if (loading || locating) {
+        requestSeq.current += 1;
+        controller.current?.abort();
+        pendingFocus.current = null;
+        if (needsLocation) {
+          setState(lastResult.current ?? { kind: 'idle' });
+          return;
+        }
+        setState({ kind: 'loading', form: next });
+      }
       autoTimer.current = setTimeout(() => {
         autoTimer.current = null;
-        search(next, 'auto');
+        if (coords) {
+          void fetchResults({ form: next, coords }, ++requestSeq.current, 'auto');
+        } else {
+          search(next, 'auto');
+        }
       }, AUTO_SEARCH_DELAY_MS);
     },
-    [search, updateForm],
+    [fetchResults, search, state, updateForm],
   );
 
-  // 사용자가 누른 "다시 시도" 한 번당 같은 조건의 요청 한 건.
+  // 다시 시도는 현재 표시된 조건을 사용한다. 위치가 이미 확인된 경우에만 그 좌표를 재사용한다.
   const retry = useCallback(() => {
     const request = lastRequest.current;
     if (!request) return;
+    const form = formRef.current;
+    if (form.origin === 'current' && !request.coords) {
+      search(form);
+      return;
+    }
     controller.current?.abort();
     clearTimer(autoTimer);
     setAnnouncement('');
     const id = ++requestSeq.current;
     pendingFocus.current = 'notice';
-    setState({ kind: 'loading', form: request.form });
-    void fetchResults(request, id, 'submit');
-  }, [fetchResults]);
+    void fetchResults({ form, coords: form.origin === 'current' ? request.coords : undefined }, id, 'submit');
+  }, [fetchResults, search]);
 
   // 위치 권한 창을 기다리는 동안(locating)에는 새 검색을 막지 않는다. 오래된 콜백은 requestSeq 로 버려진다.
   const busy = state.kind === 'loading';

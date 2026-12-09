@@ -369,5 +369,40 @@
   "bg": "--bg-results",
   "min": 3,
   "use": "결과 띠 바탕 위 실행 버튼"
+ },
+ {
+  "role": "색인 제목과 번호",
+  "fg": "--text-on-action",
+  "bg": "--color-index-ink",
+  "min": 4.5,
+  "use": "검색 소개 제목과 결과 순번"
+ },
+ {
+  "role": "색인 소개 본문",
+  "fg": "--color-accent-tint",
+  "bg": "--color-index-ink",
+  "min": 4.5,
+  "use": "검색 소개 라벨과 리드"
+ },
+ {
+  "role": "비교 행 보조 글자",
+  "fg": "--text-secondary",
+  "bg": "--tint-4",
+  "min": 4.5,
+  "use": "운영시간 및 주차 라벨과 불가 상태"
+ },
+ {
+  "role": "비교 행 상세 링크",
+  "fg": "--link",
+  "bg": "--tint-4",
+  "min": 4.5,
+  "use": "지점 비교 행과 지역 색인의 링크"
+ },
+ {
+  "role": "지도 순번",
+  "fg": "--text-on-action",
+  "bg": "--color-accent",
+  "min": 4.5,
+  "use": "지도 마커의 흰색 숫자"
  }
 ]
