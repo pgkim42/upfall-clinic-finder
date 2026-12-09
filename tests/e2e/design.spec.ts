@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import {
+  cardIds,
   caseById,
   deferApi,
   fillSearch,
@@ -110,3 +111,64 @@ test('폼을 Tab 으로 순회할 때 모든 포커스 요소에 2px 이상의 �
   }
   expect(visited).toEqual(expect.arrayContaining(['select#radius', 'select#specialty']));
 });
+
+test('반경과 진료과 메뉴는 각 필터에 붙어 열리고 선택한 값으로 검색한다', async ({ page }) => {
+  await gotoHome(page);
+
+  for (const [label, choice] of [['반경', '1km'], ['진료과', '피부과']]) {
+    const select = page.getByRole('combobox', { name: label });
+    await select.click();
+
+    const options = select.locator('option');
+    const rows = await options.evaluateAll((elements) =>
+      elements.map((element) => {
+        const { left, top, right, bottom, height } = element.getBoundingClientRect();
+        return { left, top, right, bottom, height };
+      }),
+    );
+    const trigger = await page.locator('.pill-select').filter({ has: select }).boundingBox();
+    const viewport = page.viewportSize();
+    expect(trigger).not.toBeNull();
+    expect(viewport).not.toBeNull();
+    expect(rows).toHaveLength(4);
+    for (const row of rows) {
+      expect(row.height).toBeGreaterThanOrEqual(44);
+      expect(Math.abs(row.left - trigger!.x)).toBeLessThanOrEqual(2);
+      expect(row.top).toBeGreaterThanOrEqual(trigger!.y + trigger!.height);
+      expect(row.right).toBeLessThanOrEqual(viewport!.width);
+      expect(row.bottom).toBeLessThanOrEqual(viewport!.height);
+    }
+
+    await options.getByText(choice, { exact: true }).click();
+    await expect(select).toBeFocused();
+  }
+
+  await submitSearch(page);
+  await waitForResults(page);
+  expect(await cardIds(page)).toEqual(['C02']);
+});
+
+for (const viewport of [{ width: 375, height: 667 }, { width: 390, height: 600 }]) {
+  test(`짧은 모바일 ${viewport.width}x${viewport.height}: 스크롤 없이 두 메뉴의 모든 옵션을 누를 수 있다`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, '모바일 터치로 메뉴를 여는 경로만 검사');
+    await page.setViewportSize(viewport);
+    await gotoHome(page);
+    await page.evaluate(() => document.fonts.ready);
+
+    for (const [label, choice] of [['반경', '10km'], ['진료과', '피부과']]) {
+      const select = page.getByRole('combobox', { name: label });
+      await select.tap();
+      const options = select.locator('option');
+      const tappable = await options.evaluateAll((elements) =>
+        elements.filter((element) => {
+          const { left, top, width, height, bottom } = element.getBoundingClientRect();
+          const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+          return top >= 0 && bottom <= innerHeight && height >= 44 && element.contains(hit);
+        }).map((element) => element.textContent),
+      );
+      expect(tappable, `${label} 메뉴의 네 옵션이 화면 안에서 눌려야 한다`).toHaveLength(4);
+      await options.getByText(choice, { exact: true }).tap();
+      await expect(select.locator('option:checked')).toHaveText(choice);
+    }
+  });
+}

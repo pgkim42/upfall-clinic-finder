@@ -3,7 +3,7 @@
 import { useSearchParams } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
 import type { Specialty } from '@/lib/clinics';
-import type { FormState, PresetOption } from '@/lib/search-url';
+import { formFromSearchParams, type FormState, type PresetOption } from '@/lib/search-url';
 import { SearchForm } from './SearchForm';
 import { SearchResults } from './SearchResults';
 import { StatusNotice } from './StatusNotice';
@@ -12,22 +12,36 @@ import { useClinicSearch, type InitialSearch } from './useClinicSearch';
 type Props = {
   presets: readonly PresetOption[];
   specialties: readonly Specialty[];
+  initialQuery: string;
   initialForm: FormState;
   initial: InitialSearch;
   intro: ReactNode;
 };
 
 export function SearchExperience(props: Props) {
-  const hasQuery = useSearchParams().size > 0;
+  const query = useSearchParams().toString();
+  const hasQuery = query !== '';
   const [entry, setEntry] = useState({ hasQuery, revision: 0 });
   if (entry.hasQuery !== hasQuery) {
     // 결과 주소 갱신은 폼을 유지한다. 조건 없는 주소로 돌아올 때만 새 검색을 시작한다.
     setEntry({ hasQuery, revision: hasQuery ? entry.revision : entry.revision + 1 });
   }
-  return <SearchSession key={entry.revision} {...props} />;
+  return <SearchSession key={entry.revision} {...props} query={query} />;
 }
 
-function SearchSession({ presets, specialties, initialForm, initial, intro }: Props) {
+function SearchSession({ presets, specialties, initialQuery, initialForm, initial, intro, query }: Props & { query: string }) {
+  const [start] = useState(() => {
+    const params = new URLSearchParams(query);
+    params.sort();
+    if (params.toString() === initialQuery) return { form: initialForm, initial };
+
+    // 뒤로 갈 때 주소가 갱신되기 전의 서버 화면이 복원될 수 있다.
+    const form = formFromSearchParams(params, presets, specialties);
+    return {
+      form,
+      initial: { kind: form.origin !== 'current' && form.origin === params.get('preset') ? 'restorePreset' : 'idle' } as const,
+    };
+  });
   const {
     form,
     changeForm,
@@ -39,7 +53,7 @@ function SearchSession({ presets, specialties, initialForm, initial, intro }: Pr
     summaryRef,
     noticeTitleRef,
     firstPresetRef,
-  } = useClinicSearch(initial, initialForm, presets);
+  } = useClinicSearch(start.initial, start.form, presets);
 
   const locationNotice =
     state.kind === 'locationDenied' ? (
@@ -68,7 +82,7 @@ function SearchSession({ presets, specialties, initialForm, initial, intro }: Pr
   return (
     <>
       {/* 서버가 결과나 잘못된 링크로 진입시킨 경우만 히어로를 줄인다. 첫 방문의 첫 검색에서는 폼 위치가 움직이지 않도록 그대로 둔다 */}
-      <section className={initial.kind === 'idle' ? 'hero' : 'hero hero--compact'} aria-labelledby="hero-h">
+      <section className={start.initial.kind === 'idle' ? 'hero' : 'hero hero--compact'} aria-labelledby="hero-h">
         <div className="container hero__inner">
           {intro}
           <SearchForm

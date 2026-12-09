@@ -672,6 +672,68 @@ a:hover {
   color: var(--color-accent-800);
 }
 
+/* 기본 OS 팝업 대신, 지원하는 브라우저에서는 필터 전체에 피커를 붙인다. */
+@supports (appearance: base-select) and selector(::picker(select)) and (anchor-scope: --search-filter) {
+  .pill-select {
+    anchor-name: --search-filter;
+    anchor-scope: --search-filter;
+  }
+
+  .pill-select select,
+  .pill-select select::picker(select) {
+    appearance: base-select;
+  }
+
+  .pill-select select {
+    align-items: center;
+  }
+
+  .pill-select select::picker-icon {
+    display: none;
+  }
+
+  .pill-select select::picker(select) {
+    position-anchor: --search-filter;
+    position-area: block-end span-inline-end;
+    position-try-order: normal;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    justify-self: start;
+    min-inline-size: anchor-size(width);
+    /* 옵션을 먼저 줄이지 않고 아래쪽에 안 맞으면 위로 연다. */
+    block-size: max-content;
+    max-block-size: calc((100dvb - var(--control-h)) / 2 - var(--space-2));
+    margin: var(--space-1) 0;
+    padding: 0;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-button);
+    color: var(--text);
+    font: inherit;
+  }
+
+  .pill-select option {
+    min-block-size: var(--touch-min);
+    gap: var(--space-2);
+    padding-inline: var(--space-3);
+  }
+
+  .pill-select option:checked {
+    background: var(--bg-active);
+    color: var(--color-accent-800);
+  }
+
+  .pill-select option:hover,
+  .pill-select option:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: calc(-1 * var(--focus-offset));
+  }
+
+  .pill-select option::checkmark {
+    order: 1;
+    margin-inline-start: auto;
+  }
+}
+
 /* 버튼 */
 .btn {
   position: relative;

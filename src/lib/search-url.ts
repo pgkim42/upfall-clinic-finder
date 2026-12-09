@@ -135,7 +135,7 @@ export function formToApiParams(
   return params;
 }
 
-// 첫 화면용 URL(preset 이 없거나 'current' 인 링크, 좌표 링크)에서 폼 초기값을 관대하게 읽는다.
+// 첫 화면과 뒤로가기에서 URL의 폼 초기값을 관대하게 읽는다.
 // 알 수 없는 값은 기본값으로 대체한다.
 export function formFromSearchParams(
   params: URLSearchParams,
@@ -147,7 +147,7 @@ export function formFromSearchParams(
   const origin: OriginChoice =
     presetParam === 'current' || (presetParam === null && params.get('origin') === 'current')
       ? 'current'
-      : fallback.origin;
+      : presets.find(({ id }) => id === presetParam)?.id ?? fallback.origin;
   const radius = Number(params.get('radiusKm'));
   const radiusKm = RADIUS_OPTIONS.find((r) => r === radius) ?? fallback.radiusKm;
   const specialty = specialties.find((s) => s === params.get('specialty')) ?? null;

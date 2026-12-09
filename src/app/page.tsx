@@ -58,6 +58,7 @@ export default async function HomePage({
   searchParams: Promise<RawSearchParams>;
 }) {
   const params = toUrlSearchParams(await searchParams);
+  params.sort();
   const { form, initial } = resolveInitial(params);
   const presets = getPresets().map(({ id, label }) => ({ id, label }));
 
@@ -65,6 +66,7 @@ export default async function HomePage({
     <SearchExperience
       presets={presets}
       specialties={SPECIALTIES}
+      initialQuery={params.toString()}
       initialForm={form}
       initial={initial}
       intro={

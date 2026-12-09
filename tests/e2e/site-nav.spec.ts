@@ -110,3 +110,25 @@ test('방금 검색한 결과에서 로고를 누르면 기본 검색으로 돌�
   await expect(page.getByTestId('search-prompt')).toBeVisible();
   await expect(radius).toHaveValue('3');
 });
+
+test('검색 결과의 상세에서 뒤로 가면 기존 검색 조건과 카드가 복원된다', async ({ page }) => {
+  await page.goto('/');
+  const seoul = page.getByRole('radio', { name: '서울역 기준점' });
+  const radius = page.getByLabel('반경');
+  await seoul.check();
+  await radius.selectOption('5');
+  await page.getByRole('button', { name: '검색', exact: true }).click();
+
+  const summary = page.getByTestId('result-summary');
+  const firstCard = page.getByTestId('result-list').locator('[data-clinic-id="C08"]').first();
+  await expect(summary).toContainText('서울역 기준점에서 5km');
+  await firstCard.getByRole('link', { name: /^상세 보기/ }).click();
+  await expect(page).toHaveURL(/\/clinics\/c08$/);
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/\?preset=seoul-station&radiusKm=5$/);
+  await expect(seoul).toBeChecked({ timeout: 2000 });
+  await expect(radius).toHaveValue('5');
+  await expect(summary).toContainText('서울역 기준점에서 5km');
+  await expect(firstCard).toBeVisible();
+});

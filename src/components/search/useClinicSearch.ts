@@ -19,6 +19,8 @@ export type InitialSearch =
   | { kind: 'results'; data: SearchDto }
   | { kind: 'invalidLink'; issues: IssueDto[] };
 
+type SearchStart = InitialSearch | { kind: 'restorePreset' };
+
 export type SearchState =
   | { kind: 'idle' }
   | { kind: 'locating' }
@@ -42,7 +44,8 @@ function clearTimer(timer: Timer): void {
 type Coords = { latitude: number; longitude: number };
 type SearchRequest = { readonly form: FormState; readonly coords?: Coords };
 
-function initialState(initial: InitialSearch, form: FormState): SearchState {
+function initialState(initial: SearchStart, form: FormState): SearchState {
+  if (initial.kind === 'restorePreset') return { kind: 'loading', form };
   if (initial.kind === 'results') {
     return initial.data.count > 0
       ? { kind: 'results', form, data: initial.data, runId: 0 }
@@ -70,7 +73,7 @@ function readIssues(body: unknown): IssueDto[] {
 }
 
 export function useClinicSearch(
-  initial: InitialSearch,
+  initial: SearchStart,
   initialForm: FormState,
   presets: readonly PresetOption[],
 ) {
@@ -191,6 +194,12 @@ export function useClinicSearch(
     focusIfSubmitted(result.kind === 'empty' ? 'notice' : 'summary');
     setState(result);
   }, []);
+
+  useEffect(() => {
+    if (initial.kind === 'restorePreset') {
+      void fetchResults({ form: initialForm }, ++requestSeq.current, 'auto');
+    }
+  }, [fetchResults, initial.kind, initialForm]);
 
   const search = useCallback(
     (next: FormState, trigger: Trigger = 'submit') => {
