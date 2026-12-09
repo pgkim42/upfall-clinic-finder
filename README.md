@@ -7,9 +7,9 @@ Upfall 개발자 채용 과제 제출물입니다. 공통 데이터의 가상 �
 | 접속 URL | https://upfall-clinic-finder-ebon.vercel.app |
 | GitHub 저장소 | https://github.com/pgkim42/upfall-clinic-finder |
 | 제출 커밋 | 제출 메일에 전체 SHA를 적습니다. 제출 직전에 `git ls-remote origin refs/heads/main`으로 원격 `main`의 SHA를 확인합니다 |
-| 마지막으로 확인한 CI | `73981f8`: [타입 검사, 린트, 단위 및 API 테스트 79건, 빌드 통과](https://github.com/pgkim42/upfall-clinic-finder/actions/runs/48357081418) |
-| 배포본 검증 | `37ab9ef`: [모바일 회귀 테스트 4건 통과](doc/verification/manual-checks.md#운영-배포-모바일-회귀-검증). 이전 전체 E2E와 GEO 검사, 지원자 직접 확인은 [검증 증거 색인](doc/verification/README.md)에 배포별로 기록했습니다 |
-| 영문 페이지 | [영문 검색](https://upfall-clinic-finder-ebon.vercel.app/en)에서 검색, 목록, 지점 상세를 이용할 수 있습니다. [배포 전 로컬 검증](doc/verification/english-local.md) |
+| 마지막으로 확인한 CI | `aba7918`: [타입 검사, 린트, 단위 및 API 테스트 102건, 빌드 통과](https://github.com/pgkim42/upfall-clinic-finder/actions/runs/48367315051) |
+| 배포본 검증 | `aba7918`: [모바일 테스트 14건, GEO 검사 45건 통과](#운영-배포-검증) |
+| 영문 페이지 | [영문 검색](https://upfall-clinic-finder-ebon.vercel.app/en)에서 검색, 전체 목록, 지점 상세 10개를 이용할 수 있습니다 |
 
 GitHub 저장소는 제출 준비 중에는 비공개로 두고 제출 시 공개합니다. 운영 사이트는 저장소 열람 권한 없이 접속할 수 있습니다. 과거 전체 커밋 이력의 비밀값 패턴 검사 결과는 [저장소 검증 기록](doc/verification/repo.md)에 있습니다. 2026-12-09에는 과제 원문과 연구용 외부 사이트 사본을 저장소 이력에서 제거했습니다.
 
@@ -62,6 +62,25 @@ node scripts/verify-geo.mjs https://upfall-clinic-finder-ebon.vercel.app --out r
 5. 익명 HTTPS 접근: `curl -I` 로 `HTTP/2 200`, `strict-transport-security`, `x-robots-tag: noindex, nofollow` 를 확인했습니다(`doc/verification/deploy.md`).
 
 [GitHub Actions CI](.github/workflows/ci.yml)는 푸시와 PR에서 잠금 파일 기준 의존성 설치, 타입 검사, 린트, 단위 및 API 테스트, 빌드를 실행합니다. 운영 브라우저 E2E와 GEO 검사는 별도 실행이며, 어느 배포에서 확인했는지는 [검증 증거 색인](doc/verification/README.md)에서 확인할 수 있습니다.
+
+### 운영 배포 검증
+
+2026-12-10 KST에 에이전트가 커밋 `aba7918460c69cedaaaf8301e5fa67e99de67a91`의 Vercel 운영 배포 `dpl_HgnjBcDKouTm4Tazg6HytqzM6Vea`를 확인했습니다. 운영 `/en`은 HTTPS 200으로 응답했고 `X-Robots-Tag: noindex, nofollow`를 유지했습니다.
+
+| 검사 | 결과 |
+|---|---|
+| 운영 모바일 | Chromium 터치 에뮬레이션에서 영문 10건과 한국어 회귀 4건 통과. 진료과 메뉴에서 `Internal medicine`을 선택하고, 강남 3km 공유 링크의 첫 결과와 상세 진입 후 뒤로가기를 확인 |
+| 원본 HTTP | GEO 검사 45건 통과. 한국어와 영어 URL 24개가 sitemap과 일치했고 HTML 유효성 검사 오류는 0건 |
+
+```bash
+export BASE_URL=https://upfall-clinic-finder-ebon.vercel.app
+pnpm exec playwright test english.spec.ts --project=mobile-390 --timeout=13000
+pnpm exec playwright test design.spec.ts site-nav.spec.ts --project=mobile-390 \
+  --grep '메뉴는 각 필터|짧은 모바일|상세에서 뒤로' --timeout=13000
+pnpm verify:geo "$BASE_URL"
+```
+
+이 결과는 실기기 검사, 운영 전체 E2E 또는 영문 LLM 검증을 뜻하지 않습니다. 배포 전 검사와 스크린샷은 [로컬 검증 기록](doc/verification/english-local.md)에 있고, 지원자가 직접 확인한 이전 배포는 [별도 기록](doc/verification/manual-checks.md#지원자-직접-확인)에 있습니다.
 
 ## 아키텍처
 
@@ -131,7 +150,7 @@ src/lib/clinics.ts ──► src/lib/search-query.ts ─► src/lib/search.ts (g
 - 정렬: 반올림 전 거리 오름차순, 같은 거리면 지점 ID 오름차순. 화면은 소수 둘째 자리까지 표시.
 - 검색 방식(혼합형): 첫 검색은 검색 버튼으로 한다. 결과를 한 번 본 뒤에는 기준점, 반경, 진료과, 토요일 조건을 바꾸면 입력이 400ms 멈춘 뒤 자동으로 다시 조회한다(방향키로 기준점을 지나가는 동안에는 요청하지 않음). 현재 위치는 위치 권한을 묻기 때문에 항상 검색 버튼으로만 조회한다. 자동 조회는 포커스를 옮기지 않고 결과 개수를 상태 문장으로 알린다.
 - 위치 거절: 거절 안내와 함께 기준 위치 3곳으로 바로 검색하는 버튼을 보여 주고 포커스를 첫 기준점으로 보냄. 반경과 진료과 조건은 유지.
-- 상태: 처음(안내), 위치 확인 중, 로딩, 결과, 결과 없음(반경 넓히기와 조건 풀기 버튼), 위치 거절, 잘못된 입력(서버가 준 이슈 문구 표시), 오류(다시 시도 버튼).
+- 상태: 처음(안내), 위치 확인 중, 로딩, 결과, 결과 없음(반경 넓히기와 조건 풀기 버튼), 위치 거절, 잘못된 입력(한국어는 API 문구, 영어는 오류 필드에 맞는 안내), 오류(다시 시도 버튼).
 - 상세(`/clinics/c01` 등 고정 URL): 주소, 진료과, 평일과 토요일 운영시간, 주차, 안내 FAQ 3개, 가까운 다른 지점, 내부 링크. JavaScript 없이 받은 HTML 에 모두 있음.
 - 접근성과 반응형: 390px, 1440px(320px 리플로는 첫 화면과 상세 페이지에서 확인), 폼 라벨, 키보드만으로 검색부터 상세 진입, 검색 폼과 결과의 44px 이상 터치 대상(지도 확대, 축소 버튼도 44px).
 - 모든 페이지에 가상기관 안내와 noindex.
@@ -142,7 +161,7 @@ src/lib/clinics.ts ──► src/lib/search-query.ts ─► src/lib/search.ts (g
 |---|---|---|
 | 검색 조건 URL 공유 | 구현 | 검색하면 주소창이 `/?preset=gangnam&radiusKm=3` 처럼 바뀌고, 그 주소를 열면 서버가 같은 결과를 그림. 현재 위치 검색은 `origin=current` 만 남기고 좌표는 URL 에 넣지 않음. `tests/e2e/share.spec.ts`, `doc/verification/search-ssr.md` |
 | 지도(결과 지도, 상세 지도) | 구현. 보조 수단이며 목록이 1차 정보원 | OpenStreetMap 표준 타일을 사용하며 화면에 출처를 표시합니다. 타일 로드에 실패해도 목록과 상세는 그대로입니다. `tests/e2e/map.spec.ts`, [지도 검증 기록](doc/verification/map.md) |
-| 영문 페이지 | 로컬 구현 및 검증 | 헤더의 `English` 또는 `한국어` 링크로 전환합니다. 적용된 기준점 검색 조건과 상세 지점을 유지합니다. 현재 위치 검색을 전환하면 좌표 없는 조건만 복원하며 다시 검색해야 합니다. [브라우저와 원본 HTML 확인](doc/verification/english-local.md) |
+| 영문 페이지 | 운영 배포 및 검증 | 헤더의 `English` 또는 `한국어` 링크로 전환하면 적용한 기준점 검색 조건과 상세 지점이 유지됩니다. 현재 위치 검색은 좌표 없이 조건만 복원하므로 다시 검색해야 합니다. [운영 배포 검증](#운영-배포-검증) |
 
 ### API 명세
 
@@ -246,11 +265,11 @@ curl -s "$P/api/clinics/C99"
 ### 적용 내역
 
 - 초기 HTML: 지점 상세를 SSG 로 만들어 JavaScript 없이도 주소, 진료과, 운영시간, 주차, FAQ 3개가 HTTP 응답에 있음(`doc/verification/detail-html.md`, `tests/e2e/no-js.spec.ts`).
-- 메타: 언어별로 고유한 `title`, `description`, 자기 주소를 가리키는 `canonical`, 대응 페이지를 연결하는 `hreflang`. [로컬 24개 페이지](doc/verification/english-local/geo.md), [이전 운영 한국어 12개 페이지](doc/verification/geo-prod.md).
+- 메타: 페이지별 고유한 `title`과 `description`, 자기 주소를 가리키는 `canonical`, 두 언어의 대응 페이지를 연결하는 `hreflang`. [운영 24개 URL 확인](#운영-배포-검증).
 - 내부 링크: 상세에서 목록, 검색, 가까운 다른 지점으로, 목록에서 각 상세로.
 - 발견 경로: `sitemap.xml`은 한국어와 영어 각각 검색, 목록, 상세 10개를 포함합니다. `lastmod`는 원본 `updatedAt`에서 읽습니다. `robots.txt`가 `Allow: /`와 sitemap 주소를 제공합니다.
 - JSON-LD: 상세마다 `MedicalClinic` 하나. 이름, 주소, 좌표, 시간, URL 이 화면과 같은 데이터에서 나오며 `scripts/verify-geo.mjs` 가 데이터와 화면 대조를 자동 확인. schema.org 에 대응 값이 없는 내과는 `medicalSpecialty` 를 생략하고 설명 문구에만 적음.
-- 검증: 공통 사례 S1-S6 자동 테스트, html-validate, Schema Markup Validator 10페이지 오류 0 경고 0, G1-G5 답과 근거 URL, 페이지 본문만 준 LLM 확인. 모두 `doc/verification/README.md` 에서 찾을 수 있음.
+- 검증: [운영 GEO 검사](#운영-배포-검증)는 두 언어의 HTML과 구조화 데이터를 대조했습니다. [외부 스키마 검사](doc/verification/schema-validator.md)와 [본문만 준 LLM 확인](doc/verification/llm-body-check.md)은 이전 한국어 배포 기준입니다. 영어는 G1-G5의 근거 문장을 초기 HTML에서 확인했습니다.
 - 가상기관 데모: 모든 페이지에 `<meta name="robots" content="noindex, nofollow">` 와 `X-Robots-Tag: noindex, nofollow`. `robots.txt` 는 크롤을 막지 않습니다. 크롤러가 noindex 를 읽으려면 접근할 수 있어야 하기 때문입니다.
 
 ### 운영 전환 절차 (실제 의료기관으로 쓸 때)
@@ -312,7 +331,7 @@ curl -s "$P/api/clinics/C99"
 | 인프라·배포 | 비밀값·로그·복구 | 충족: 비밀값 없음(`.env.example` 은 변수명과 예시, 추적 파일 비밀값 패턴 검사 0건: `doc/verification/repo.md`). 로그 확인과 롤백, promote 실행 기록 `doc/verification/deploy.md` | `vercel logs -e production -s 10m -n 20`, `vercel rollback`, `vercel promote` |
 | GEO·검증 | 초기 HTML | 충족: `src/components/pages/ClinicDetailPage.tsx`(SSG), `tests/e2e/no-js.spec.ts`, `doc/verification/detail-html.md`, `doc/verification/geo-prod.md` 검사 24-26 | `curl -s https://upfall-clinic-finder-ebon.vercel.app/clinics/c02` 에서 "토요일은 운영하지 않습니다" 확인 |
 | GEO·검증 | JSON-LD | 충족: `src/lib/jsonld.ts`, `tests/unit/jsonld.test.ts`, `scripts/verify-geo.mjs`(이름, 주소, 좌표, 시간, URL 대조), Schema Markup Validator 10페이지 오류 0 경고 0 `doc/verification/schema-validator.md`([이전 SHA 생략] 기준. 이후 배포 재검사는 검사기 차단으로 못 했고 JSON-LD 무변경 근거 포함) | `node scripts/verify-geo.mjs <URL>`, `doc/verification/schema-validator.md` |
-| GEO·검증 | 메타·발견 경로 | 충족: `src/app/_site-layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`. [이전 운영 12개 URL](doc/verification/geo-prod.md), [현재 로컬 24개 URL](doc/verification/english-local/geo.md) | `pnpm verify:geo <검증할 버전을 실행한 URL>` |
+| GEO·검증 | 메타·발견 경로 | 충족: `src/app/_site-layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`. [한국어와 영어 운영 URL 24개 대조](#운영-배포-검증) | `pnpm verify:geo <검증할 버전을 실행한 URL>` |
 | GEO·검증 | 근거 검증 | 충족: G1-G5 답과 근거 URL `doc/verification/geo-answers.md`, 본문만 준 LLM 확인 `doc/verification/llm-body-check.md`(질문 5개를 3회씩 물어 15회 중 15회 기대 사실 일치와 인용 본문 포함, 회차마다 모델 `anthropic/claude-opus-5-5` 기록) | `node scripts/extract-main-text.mjs <상세 URL>` 로 본문 추출 후 질문 재현 |
 | AI 활용·인수 | 단계별 활용 | [AI 활용 기록](AI_WORKFLOW.md#2-단계별-활용)의 단계별 표에 AI가 맡은 일과 지원자의 결정 및 직접 확인을 구분함 | 문서 열람 |
 | AI 활용·인수 | 수정 근거 | [검토 후 수정한 사례](AI_WORKFLOW.md#4-검토-후-수정한-사례): Vercel 주소 오판, 모바일 필터와 뒤로가기 수정 | 사례에 연결한 배포 기록과 회귀 테스트 대조 |
@@ -321,7 +340,7 @@ curl -s "$P/api/clinics/C99"
 
 ## 미완료 항목과 알려진 한계
 
-- 영문 페이지의 [배포 전 검증](doc/verification/english-local.md)은 Chromium 에뮬레이션 기준입니다. 실기기는 이 기록에 포함되지 않습니다. 영어 오류 페이지는 HTTP 404를 반환하며, 영문 오류 안내는 JavaScript가 실행된 후 확인했습니다.
+- 영문 모바일은 [운영 배포](#운영-배포-검증)의 Chromium 에뮬레이션까지 확인했습니다. iPhone 및 Android 실기기는 확인하지 않았습니다. 영문 오류 주소는 HTTP 404를 반환하며, 오류 안내는 JavaScript가 실행된 브라우저에서 확인했습니다.
 - 지도: 구현했지만 보조 기능입니다. 지도 타일은 외부 서버(OpenStreetMap)에 의존하므로 타일이 막히면 지도 배경이 비고, 이 경우에도 목록과 상세 텍스트는 정상입니다. 증거는 `doc/verification/map.md`(스크린샷 4장 포함)에 있습니다.
 - 수동 확인 범위: [지원자 직접 확인](doc/verification/manual-checks.md#지원자-직접-확인)에 검색과 상세, 위치 거절, 로딩, 오류 후 재시도, 결과 없음의 관찰 결과를 남겼습니다. 화면 폭 390px와 1440px 기록은 별도의 에이전트 Chromium 확인에 해당합니다.
 - 접근성: 자동 검사로 잡지 못한 항목(폼 밖 포커스 윤곽선, 글자 간격, 일부 링크 크기, 상태 메시지 live region 속성)은 `doc/verification/wcag.md` 에 UNVERIFIED 로 남겼습니다. 스크린 리더로 읽어 본 적은 없습니다.
@@ -330,7 +349,7 @@ curl -s "$P/api/clinics/C99"
 - Google Rich Results Test 는 noindex 데모라 실행하지 않았고, schema.org 어휘 검사만 했습니다.
 - 내과 지점은 JSON-LD `medicalSpecialty` 가 없습니다(schema.org 에 대응 값이 없어 의도적으로 생략).
 - Hobby 요금제 롤백 제약(직전 프로덕션 배포로만 이동, 롤백 뒤 `vercel promote` 필요)을 그대로 안고 있습니다.
-- 전체 E2E와 GEO 기록(`doc/verification/e2e-prod.txt`, `doc/verification/geo-prod.md`)은 이전 배포 기준입니다. `37ab9ef`의 [운영 모바일 회귀 검증](doc/verification/manual-checks.md#운영-배포-모바일-회귀-검증)은 에이전트가 Chromium 에뮬레이션과 시스템 WebKit에서 실행했습니다. 지원자는 이후 본인 휴대폰으로 확인했다고 보고했으나, 기종과 브라우저 버전은 기록하지 않았습니다.
+- 운영 전체 E2E 기록(`doc/verification/e2e-prod.txt`)은 이전 배포 기준입니다. `37ab9ef`의 [이전 모바일 회귀 검증](doc/verification/manual-checks.md#운영-배포-모바일-회귀-검증)은 에이전트가 Chromium 에뮬레이션과 시스템 WebKit에서 수행했습니다. 지원자는 이후 본인 휴대폰으로 확인했다고 보고했으나, 기종과 브라우저 버전은 기록하지 않았습니다.
 
 ## 투입 시간
 

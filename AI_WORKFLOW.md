@@ -18,7 +18,7 @@ AI에 요구사항 분석, 시안 조사, 구현, 테스트 실행을 맡겼습�
 | 배포 | Vercel 연결과 배포, 실제 운영 URL 확인, 오류 로그 확인 및 롤백 리허설을 수행했습니다. [배포 기록](doc/verification/deploy.md) | Vercel을 호스팅으로 선택했고, 운영 롤백 리허설을 승인했습니다. |
 | 검증 | API와 화면을 자동 테스트하고 초기 HTML, 메타 태그, sitemap, robots 및 JSON-LD를 [검증 스크립트](scripts/verify-geo.mjs)로 대조했습니다. | 운영 사이트에서 검색과 상세 진입, 위치 권한 거절, 검색 중 안내, API 실패 후 재시도, 결과 없음까지 5건을 직접 확인했습니다. 데스크톱과 모바일 에뮬레이션에서 에이전트가 실행한 검사와는 별개입니다. [지원자 직접 확인 기록](doc/verification/manual-checks.md#지원자-직접-확인) |
 
-영문 페이지를 추가할 때 지원자는 안내 페이지만 만드는 대신 검색, 목록, 상세까지 영어로 제공하는 범위를 선택했습니다. AI는 기존 한국어 주소와 검색 API를 유지하는 계획을 제시했고, 승인 후 구현과 로컬 검증을 수행했습니다. [영문 검증 기록](doc/verification/english-local.md)은 지원자의 운영 사이트 직접 확인과 별개입니다.
+영문 페이지를 추가할 때 지원자는 안내 한 페이지 대신 검색, 목록, 상세까지 영어로 제공하는 범위를 선택했습니다. AI는 기존 한국어 주소와 검색 API를 유지하는 계획을 제시했고, 승인 후 두 언어가 화면과 원본 데이터를 공유하도록 구현했습니다. 지원자가 푸시와 운영 모바일 재확인을 요청한 뒤, AI가 같은 커밋의 Vercel 운영 배포를 확인하고 [운영 사이트에서 검증](README.md#운영-배포-검증)했습니다. 지원자가 앞서 운영 사이트에서 직접 확인한 5건과는 별개입니다.
 
 ## 3. 핵심 프롬프트 2개
 
@@ -47,7 +47,8 @@ AI에 요구사항 분석, 시안 조사, 구현, 테스트 실행을 맡겼습�
 
 - [이전 운영 전체 E2E](doc/verification/e2e-prod.txt)는 96건 통과, 4건 제외였고, 같은 배포의 [GEO 검사](doc/verification/geo-prod.md)는 31건 통과였습니다.
 - 모바일 수정이 포함된 `37ab9ef`에서는 뒤로가기와 드롭다운만 운영 배포에서 다시 검증했습니다. AI가 Chromium 터치 에뮬레이션 6개 화면 크기와 시스템 WebKit으로 확인했고, 지원자도 이후 본인 휴대폰에서 확인했다고 알려 줬습니다. 휴대폰 기종과 브라우저 버전은 기록하지 않았습니다. [배포별 검증 색인](doc/verification/README.md)
-- `73981f8`의 [GitHub Actions](https://github.com/pgkim42/upfall-clinic-finder/actions/runs/48357081418)는 타입 검사, 린트, 단위 및 API 테스트 79건, 빌드를 통과했습니다. 이 CI에는 운영 브라우저 E2E와 GEO 검사가 포함되지 않습니다. [CI 설정](.github/workflows/ci.yml)
+- 영문 추가 후 `aba7918`의 [GitHub Actions](https://github.com/pgkim42/upfall-clinic-finder/actions/runs/48367315051)는 타입 검사, 린트, 단위 및 API 테스트 102건, 빌드를 통과했습니다. [CI 설정](.github/workflows/ci.yml)에는 운영 브라우저와 GEO 검사가 포함되지 않습니다.
+- 같은 `aba7918`의 [운영 배포](README.md#운영-배포-검증)에서 AI가 모바일 Chromium으로 영문 10건과 한국어 회귀 4건을 확인했고, GEO 45건도 통과했습니다. 실기기 확인이나 새 LLM 검증은 하지 않았습니다. [배포 전 로컬 검사](doc/verification/english-local.md)의 브라우저 139건과도 구분합니다.
 - [지점 정보 변경 검증](doc/verification/change-rehearsal.md)은 AI가 로컬에서 수행했습니다. 운영시간과 FAQ, 수정일을 바꿔 API, 상세 화면, JSON-LD, sitemap에 반영되는지 본 뒤 원복했습니다. 운영에는 배포하지 않았으며, 지원자의 실제 20분 리뷰 수행 기록이 아닙니다.
 
 ## 5. 재사용 가능한 작업 지침
