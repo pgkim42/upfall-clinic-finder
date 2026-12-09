@@ -308,8 +308,8 @@ curl -s "$P/api/clinics/C99"
 | GEO·검증 | JSON-LD | 충족: `src/lib/jsonld.ts`, `tests/unit/jsonld.test.ts`, `scripts/verify-geo.mjs`(이름, 주소, 좌표, 시간, URL 대조), Schema Markup Validator 10페이지 오류 0 경고 0 `doc/verification/schema-validator.md`([이전 SHA 생략] 기준. 이후 배포 재검사는 검사기 차단으로 못 했고 JSON-LD 무변경 근거 포함) | `node scripts/verify-geo.mjs <URL>`, `doc/verification/schema-validator.md` |
 | GEO·검증 | 메타·발견 경로 | 충족: `src/app/layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`. https://upfall-clinic-finder-ebon.vercel.app/sitemap.xml (200), https://upfall-clinic-finder-ebon.vercel.app/robots.txt (200). `doc/verification/geo-prod.md` 검사 1-15 | `curl -s https://upfall-clinic-finder-ebon.vercel.app/sitemap.xml` 에서 `<loc>` 12개 |
 | GEO·검증 | 근거 검증 | 충족: G1-G5 답과 근거 URL `doc/verification/geo-answers.md`, 본문만 준 LLM 확인 `doc/verification/llm-body-check.md`(질문 5개를 3회씩 물어 15회 중 15회 기대 사실 일치와 인용 본문 포함, 회차마다 모델 `anthropic/claude-opus-5-5` 기록) | `node scripts/extract-main-text.mjs <상세 URL>` 로 본문 추출 후 질문 재현 |
-| AI 활용·인수 | 단계별 활용 | 충족: `AI_WORKFLOW.md` 의 단계별 표(설계, 디자인, 구현, 배포, 검증), `AI 활용 기록`, `doc/decisions.md` | 문서 열람 |
-| AI 활용·인수 | 수정 근거 | 충족: `AI 활용 기록` 의 계획 단계 5건, 실행 단계 11건, 최종 검증 1건, 제출 후 점검 3건(AI 제안, 문제, 수정, 근거), 대표 사례는 `AI_WORKFLOW.md` 의 "검토 후 수정한 사례" | `AI 활용 기록` 의 근거 열 파일을 열어 대조 |
+| AI 활용·인수 | 단계별 활용 | 충족: `AI_WORKFLOW.md` 의 단계별 표(설계, 디자인, 구현, 배포, 검증), `doc/decisions.md` | 문서 열람 |
+| AI 활용·인수 | 수정 근거 | 충족: `AI_WORKFLOW.md` 의 "검토 후 수정한 사례"(AI 제안, 문제, 수정, 근거) | 사례 표의 근거 열에 있는 파일을 열어 대조 |
 | AI 활용·인수 | 재사용 지침 | 충족: `AI_WORKFLOW.md` 의 "재사용 가능한 작업 지침" 체크리스트 | 문서 열람 |
 | AI 활용·인수 | 리뷰·변경 | 준비 완료: 변경 리허설로 데이터 한 곳 수정이 API, 화면, JSON-LD, sitemap 에 반영됨을 확인(`doc/verification/change-rehearsal.md`). 구조 설명은 이 README 의 "아키텍처", 변경 절차는 "정보 변경 방법". 실제 확인은 제출 후 20분 리뷰에서 | "정보 변경 방법" 절차를 로컬에서 따라 하기 |
 
@@ -339,12 +339,12 @@ curl -s "$P/api/clinics/C99"
 | 제출 마무리 | 2026-12-08 21:43 | 2026-12-08 22:53 | 1시간 10분 | AI 활용 기록 작성(커밋 22:08), 커밋 이력 정리, 저장소 공개 전환, 첫 제출 커밋 [이전 SHA 생략](22:53) |
 | 제출 후 보완 | 2026-12-08 22:53 | 2026-12-09 00:52 | 1시간 59분 | 반경 토큰 조정, 평가 기준별 자체 채점 검토, 데이터 로더 정리, 과제 메일과 첨부 대조 정정, LLM 확인 재실행, 로딩 상태 확인, 문서 모순 정리와 변경 리허설 재실행, 로컬 커밋 |
 
-총 투입 시간: **6시간 26분** (2026-12-08 18:26 부터 2026-12-09 00:52 KST 까지 연속 시간, 휴식 미차감). 그중 첫 제출 커밋까지는 4시간 27분(18:26-22:53)입니다. 2구간 종료와 3구간 시작이 겹치는 이유는 `투입 시간 기록` 정정 줄에 있습니다. 계획 구간의 시작은 지원자가 직접 적은 값이고 종료는 지원자가 확인했습니다. 실행 구간 이후는 작업 중 기록한 시각, 커밋 시각, 세션 기록의 메시지 시각이며, 실행 후반 일부 시각은 어림값이었다가 정정했습니다(`AI 활용 기록` "시각 정정"). 이전 판의 합계 3시간 17분은 21:43 까지만 센 값이라, 그 뒤의 제출 마무리와 보완 작업을 빠뜨렸습니다.
+총 투입 시간: **6시간 26분** (2026-12-08 18:26 부터 2026-12-09 00:52 KST 까지 연속 시간, 휴식 미차감). 그중 첫 제출 커밋까지는 4시간 27분(18:26-22:53)입니다. 2구간 종료와 3구간 시작이 겹치는 이유는 `투입 시간 기록` 정정 줄에 있습니다. 계획 구간의 시작은 지원자가 직접 적은 값이고 종료는 지원자가 확인했습니다. 실행 구간 이후는 작업 중 기록한 시각, 커밋 시각, 세션 기록의 메시지 시각을 기준으로 했습니다. 이전 판의 합계 3시간 17분은 21:43 까지만 센 값이라, 그 뒤의 제출 마무리와 보완 작업을 빠뜨렸습니다.
 
 ## 문서 색인
 
 - 검증 증거 색인과 요약 표: `doc/verification/README.md`
-- AI 활용: `AI_WORKFLOW.md`, `AI 활용 기록`
+- AI 활용: `AI_WORKFLOW.md`
 - 결정 기록: `doc/decisions.md`
 - 커밋 SHA 대응(이력 재작성 전후): `이력 정리 기록`
 - 디자인 시스템: `DESIGN.md`

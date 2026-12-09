@@ -86,7 +86,7 @@ S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 12건), S7과 S8은 자�
 | `f3-manual-qa.md` | 실제 사용 흐름(키보드만으로 검색과 상세 진입, 지도 마커 수, 팝업 링크) 프로덕션 확인과 스크립트 원문 | 배포 [이전 SHA 생략] |
 | `submission.md` | 제출 확인: README 필수 헤딩, AI_WORKFLOW 요소, 대응표 20행, 인용 경로 존재, README curl 예제 재실행 결과 | 배포 [이전 SHA 생략] |
 
-관련 문서: `../decisions.md`(결정), `AI 활용 기록`(AI 제안과 수정), `투입 시간 기록`(시간), `이력 정리 기록`(이력 재작성 전후 커밋 SHA), 저장소 루트의 `README.md`, `AI_WORKFLOW.md`, `DESIGN.md`.
+관련 문서: `../decisions.md`(결정), `투입 시간 기록`(시간), `이력 정리 기록`(이력 재작성 전후 커밋 SHA), 저장소 루트의 `README.md`, `AI_WORKFLOW.md`, `DESIGN.md`.
 
 ## 하지 않았거나 확인하지 못한 것
 
