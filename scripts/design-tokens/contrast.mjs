@@ -1,6 +1,6 @@
-// mockup.css 의 :root 값을 읽어 토큰 목록과 지정한 조합의 WCAG 대비를 출력한다.
-// 사용(저장소 루트에서): node scripts/design-tokens/contrast.mjs doc/design/mockups/mockup.css scripts/design-tokens/pairs.json
-// 입력은 :root 의 6자리 hex 와 var() 별칭만 읽는다(투명도 값 불가). pairs.json 의 use 칸은 DESIGN.md 2.2 표용 설명이다.
+// CSS의 :root 값을 읽어 토큰 목록과 지정한 조합의 WCAG 대비를 출력한다.
+// 사용: node scripts/design-tokens/contrast.mjs src/app/globals.css scripts/design-tokens/pairs.json
+// 입력은 :root의 6자리 hex와 var() 별칭만 읽는다. pairs.json의 use는 조합을 쓰는 위치다.
 // pairs.json: [{ "role": "본문", "fg": "--text", "bg": "--bg-page", "min": 4.5 }]
 import { readFileSync } from "node:fs"
 
