@@ -12,7 +12,7 @@
 | 두 커밋 사이의 차이 | [이전 SHA 생략] 부터 [이전 SHA 생략](첫 제출 커밋)까지는 문서만 바꿨다. 앱 코드, 데이터, 테스트, 설정 변경 0건(`git diff --stat [이전 SHA 생략] [이전 SHA 생략] -- src data tests scripts package.json pnpm-lock.yaml next.config.ts vercel.json .github` 결과가 비어 있음) |
 | 제출 후 보완 | [이전 SHA 생략] 뒤의 보완은 앱 코드를 바꿨다(`src/lib` 데이터 로더 정리, 화면 반경 토큰). 데이터 로더 정리는 변경 전후 서버를 같은 방식으로 띄워 API 21건, 페이지 17개, sitemap, robots 응답이 같음을 로컬에서 확인했다. 이 보완을 커밋하면 재배포한 뒤 `e2e-prod.txt`, `geo-prod.md` 를 다시 만들어야 한다 |
 
-배포본 검증은 세 번 했습니다: 지도 추가 전([이전 SHA 생략]), 지도 추가 후([이전 SHA 생략]), 최종 검토 수정 후([이전 SHA 생략]). 최종 배포 [이전 SHA 생략] 에서 `e2e-prod.txt`(82 통과), `geo-prod.md`(31/31), `manual-checks.md`(S7, S8, 결과 없음), `f3-manual-qa.md`(키보드와 지도 흐름), `llm-body-check.md`(5/5) 를 모두 다시 실행했습니다. `geo-answers.md` 는 데이터와 URL 이 바뀌지 않아 그대로 유효합니다. `schema-validator.md` 는 [이전 SHA 생략] 과 [이전 SHA 생략] 재검사 때 검사기가 Google 자동화 확인(302)으로 막혀 [이전 SHA 생략] 결과가 남아 있고, 그 사이 JSON-LD 무변경 근거(diff, `geo-prod.md` 31/31)와 한계를 그 파일에 적었습니다. 제출 뒤 2026-12-09 00:14-00:15 KST 에 제출 커밋 배포([이전 SHA 생략])에서 두 가지를 더 했습니다: DATA_GUIDE 가 요구하는 모델 기록을 채우려고 `llm-body-check.md` 를 모델 ID 와 함께 다시 실행했고(5/5), 빠져 있던 로딩 상태 확인을 `manual-checks.md` 에 더했습니다. 같은 시각 스키마 검사기 재시도는 또 302 로 막혔습니다.
+배포본 검증은 세 번 했습니다: 지도 추가 전([이전 SHA 생략]), 지도 추가 후([이전 SHA 생략]), 최종 검토 수정 후([이전 SHA 생략]). 최종 배포 [이전 SHA 생략] 에서 `e2e-prod.txt`(82 통과), `geo-prod.md`(31/31), `manual-checks.md`(S7, S8, 결과 없음), `f3-manual-qa.md`(키보드와 지도 흐름), `llm-body-check.md`(5/5) 를 모두 다시 실행했습니다. `geo-answers.md` 는 데이터와 URL 이 바뀌지 않아 그대로 유효합니다. `schema-validator.md` 는 [이전 SHA 생략] 과 [이전 SHA 생략] 재검사 때 검사기가 Google 자동화 확인(302)으로 막혀 [이전 SHA 생략] 결과가 남아 있고, 그 사이 JSON-LD 무변경 근거(diff, `geo-prod.md` 31/31)와 한계를 그 파일에 적었습니다. 제출 뒤 2026-12-09 00:14-00:15 KST 에 제출 커밋 배포([이전 SHA 생략])에서 두 가지를 더 했습니다: DATA_GUIDE 가 요구하는 모델 기록을 채우려고 `llm-body-check.md` 를 모델 ID 와 함께 다시 실행했고(5/5), 빠져 있던 로딩 상태 확인을 `manual-checks.md` 에 더했습니다. 2026-12-09 11:57 KST 에는 배포 [이전 SHA 생략] 에서 LLM 확인을 질문당 3회씩 다시 돌렸습니다(15회 중 15회 일치). 같은 시각 스키마 검사기 재시도는 또 302 로 막혔습니다.
 
 ## 요약 표: 공통 사례 S1-S8
 
@@ -31,15 +31,15 @@ S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 12건), S7과 S8은 자�
 
 ## 요약 표: GEO 질문 G1-G5
 
-기준: 답과 근거 URL 은 데이터 기준(배포와 무관), LLM 확인은 제출 커밋 배포 [이전 SHA 생략] 에서 모델 ID 를 기록하며 재실행(2026-12-09 00:14 KST). 답, 근거 URL, 페이지에서 찾을 위치는 `geo-answers.md`, 페이지 본문만 모델에 준 확인은 `llm-body-check.md`.
+기준: 답과 근거 URL 은 데이터 기준(배포와 무관), LLM 확인은 배포 [이전 SHA 생략] 에서 질문당 3회 반복(2026-12-09 11:57 KST, 회차마다 모델 ID 기록). 생성형 모델의 답은 실행마다 달라질 수 있어 결과를 빈도로 적는다. 답, 근거 URL, 페이지에서 찾을 위치는 `geo-answers.md`, 페이지 본문만 모델에 준 확인은 `llm-body-check.md`.
 
 | ID | 질문 | 기대 사실 | 근거 URL(프로덕션) | 본문만 준 LLM 확인 |
 |---|---|---|---|---|
-| G1 | 강남점 평일 운영시간 | 09:00-18:00 | https://upfall-clinic-finder-ebon.vercel.app/clinics/c01 | 기대 사실 일치, 인용이 본문에 있음, 오류 없음 |
-| G2 | 역삼점 토요일 운영 여부 | 토요일 운영하지 않음 | https://upfall-clinic-finder-ebon.vercel.app/clinics/c02 | 일치, 인용 있음, 오류 없음 |
-| G3 | 선릉점 주차 | 주차 가능 | https://upfall-clinic-finder-ebon.vercel.app/clinics/c03 | 일치, 인용 있음, 오류 없음 |
-| G4 | 삼성점 진료과 | 치과 | https://upfall-clinic-finder-ebon.vercel.app/clinics/c04 | 일치, 인용 있음, 오류 없음 |
-| G5 | 서울역점 지역 | 서울특별시 중구, 과제용 가상 주소 | https://upfall-clinic-finder-ebon.vercel.app/clinics/c08 | 일치, 인용 있음, 오류 없음 |
+| G1 | 강남점 평일 운영시간 | 09:00-18:00 | https://upfall-clinic-finder-ebon.vercel.app/clinics/c01 | 3회 중 3회 기대 사실 일치, 인용이 본문에 있음, 오류 0회 |
+| G2 | 역삼점 토요일 운영 여부 | 토요일 운영하지 않음 | https://upfall-clinic-finder-ebon.vercel.app/clinics/c02 | 3회 중 3회 기대 사실 일치, 인용이 본문에 있음, 오류 0회 |
+| G3 | 선릉점 주차 | 주차 가능 | https://upfall-clinic-finder-ebon.vercel.app/clinics/c03 | 3회 중 3회 기대 사실 일치, 인용이 본문에 있음, 오류 0회 |
+| G4 | 삼성점 진료과 | 치과 | https://upfall-clinic-finder-ebon.vercel.app/clinics/c04 | 3회 중 3회 기대 사실 일치, 인용이 본문에 있음, 오류 0회 |
+| G5 | 서울역점 지역 | 서울특별시 중구, 과제용 가상 주소 | https://upfall-clinic-finder-ebon.vercel.app/clinics/c08 | 3회 중 3회 기대 사실 일치, 인용이 본문에 있음, 오류 0회 |
 
 모델: `anthropic/claude-opus-5-5`(OMP `eval` 의 `completion` 헬퍼가 호출마다 돌려준 실제 응답 모델). 한계: 본문 기반 답변 확인이며 검색엔진 색인이나 실제 AI 노출 검증이 아닙니다.
 
@@ -73,7 +73,7 @@ S1-S6 은 자동 테스트(`tests/api/clinics.test.ts`, 12건), S7과 S8은 자�
 | `e2e-prod.txt` | 배포본 Playwright 82 통과, 4 건너뜀 | 배포 [이전 SHA 생략] |
 | `schema-validator.md` | validator.schema.org 10페이지 결과 | 배포 [이전 SHA 생략] (최종 배포 재검사 시도 기록 포함) |
 | `geo-answers.md` | G1-G5 답과 근거 URL | 데이터 기준 (모든 배포에서 같음) |
-| `llm-body-check.md` | 페이지 본문만 준 LLM 확인, 모델 ID, 프롬프트와 한계 | 배포 [이전 SHA 생략](앱 코드는 [이전 SHA 생략] 와 같음). 이전 배포 [이전 SHA 생략], [이전 SHA 생략], [이전 SHA 생략] 에서도 5/5 |
+| `llm-body-check.md` | 페이지 본문만 준 LLM 확인을 질문당 3회 반복한 결과(15회 중 15회 일치), 회차별 모델 ID와 답, 프롬프트와 한계 | 배포 [이전 SHA 생략](상세 페이지 코드는 [이전 SHA 생략] 와 같음). 이전 1회 실행([이전 SHA 생략], [이전 SHA 생략], [이전 SHA 생략], [이전 SHA 생략])도 모두 5/5 |
 | `manual-checks.md` | S7, S8, 결과 없음, 로딩 상태의 에이전트 브라우저 확인과 스크립트 원문(사람 수동 확인 아님) | [이전 SHA 생략], [이전 SHA 생략], [이전 SHA 생략]. 로딩 상태는 [이전 SHA 생략] |
 | `manual/` | 위 확인 스크린샷 8장(`s3-empty`, `s7-denied`, `s8-error`, `loading`, 390과 1440) | 같음 |
 | `screenshots/` | E2E 가 찍은 화면 8장(home, results, clinics, clinic-c01, 390과 1440) | 로컬 |

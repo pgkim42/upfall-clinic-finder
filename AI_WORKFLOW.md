@@ -8,7 +8,7 @@
 |---|---|
 | 하니스 | OMP (대화형 코딩 에이전트 하니스). 계획, 실행, 검토를 하나의 세션에서 진행 |
 | 모델 | 리드: `claude-opus-5-5`. 구현, 계획 검토, 문서 하위 에이전트: `claude-sonnet-5-5`. 최종 검토 하위 에이전트(F1, F2, F4): `claude-opus-5-5`. 디자인 토큰 연구 세션도 리드 `claude-opus-5-5`, 조사 워커 `claude-sonnet-5-5`. 값은 OMP 세션 기록에 도구 호출마다 남은 모델 필드에서 확인했음 |
-| LLM 본문 확인 | OMP `eval` 의 `completion` 헬퍼, default 등급. 응답 모델 `anthropic/claude-opus-5-5`(헬퍼의 `attempts()` 가 호출마다 돌려준 값, `doc/verification/llm-body-check.md`) |
+| LLM 본문 확인 | OMP `eval` 의 `completion` 헬퍼, default 등급. 응답 모델 `anthropic/claude-opus-5-5`(헬퍼의 `attempts()` 가 호출마다 돌려준 값). 질문 5개를 3회씩, 모두 15회 호출(`doc/verification/llm-body-check.md`) |
 | CLI | `gh`(저장소 생성과 푸시), `vercel`(배포, 환경변수, 로그, 롤백), `pnpm`, Playwright(E2E, 스크린샷, 수동 확인 스크립트) |
 | 검증 도구 | html-validate, validator.schema.org 의 검사 엔드포인트, 직접 만든 `scripts/verify-geo.mjs` 와 `scripts/extract-main-text.mjs` |
 | 외부 참고 | getdesign.md 의 디자인 시스템 문서(Perplexity, NerdWallet), schema.org, OpenStreetMap 타일 정책 |
