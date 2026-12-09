@@ -17,8 +17,18 @@ type Props = {
 };
 
 export function SearchExperience({ presets, specialties, initialForm, initial, intro }: Props) {
-  const { form, setForm, state, busy, search, retry, summaryRef, noticeTitleRef, firstPresetRef } =
-    useClinicSearch(initial, initialForm, presets);
+  const {
+    form,
+    changeForm,
+    state,
+    busy,
+    search,
+    retry,
+    announcement,
+    summaryRef,
+    noticeTitleRef,
+    firstPresetRef,
+  } = useClinicSearch(initial, initialForm, presets);
 
   const locationNotice =
     state.kind === 'locationDenied' ? (
@@ -57,7 +67,7 @@ export function SearchExperience({ presets, specialties, initialForm, initial, i
             locating={state.kind === 'locating'}
             locationNotice={locationNotice}
             firstPresetRef={firstPresetRef}
-            onChange={(patch) => setForm((current) => ({ ...current, ...patch }))}
+            onChange={changeForm}
             onSubmit={() => search(form)}
           />
         </div>
@@ -70,6 +80,9 @@ export function SearchExperience({ presets, specialties, initialForm, initial, i
         onSearch={search}
         onRetry={retry}
       />
+      <p className="sr-only" role="status" data-testid="search-announcement">
+        {announcement}
+      </p>
     </>
   );
 }

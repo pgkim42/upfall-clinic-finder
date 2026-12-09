@@ -13,6 +13,10 @@ export const RADIUS_OPTIONS = [1, 3, 5, 10] as const;
 export type RadiusKm = (typeof RADIUS_OPTIONS)[number];
 export const DEFAULT_RADIUS_KM: RadiusKm = 3;
 
+// 결과를 한 번 본 뒤 조건을 바꾸면 입력이 이만큼 멈춘 다음 다시 조회한다.
+// 방향키로 기준 위치 라디오를 지나가는 동안에는 요청하지 않게 하려는 값이다.
+export const AUTO_SEARCH_DELAY_MS = 400;
+
 export type FormState = {
   origin: OriginChoice;
   radiusKm: RadiusKm;
