@@ -35,7 +35,7 @@ function SearchSession({ presets, specialties, initialQuery, initialForm, initia
     params.sort();
     if (params.toString() === initialQuery) return { form: initialForm, initial };
 
-    // 뒤로 갈 때 주소가 갱신되기 전의 서버 화면이 복원될 수 있다.
+    // On back navigation, the restored server props can predate the current URL.
     const form = formFromSearchParams(params, presets, specialties);
     return {
       form,
