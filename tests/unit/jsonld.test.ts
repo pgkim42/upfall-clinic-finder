@@ -10,7 +10,7 @@ describe('buildClinicJsonLd', () => {
   });
 
   describe.each(getClinics().map((c) => [c.id, c] as const))('%s', (_id, clinic) => {
-    const ld = buildClinicJsonLd(clinic);
+    const ld = buildClinicJsonLd(clinic, 'ko');
 
     it('matches the source record', () => {
       expect(ld['@type']).toBe('MedicalClinic');
@@ -50,6 +50,25 @@ describe('buildClinicJsonLd', () => {
         expect((ld as { medicalSpecialty?: string }).medicalSpecialty).toBe(expected[clinic.specialty]);
       }
     });
+  });
+
+  it('uses the English URL and visible address without changing the clinic identity or facts', () => {
+    const clinic = getClinics().find(({ id }) => id === 'C08')!;
+    const ko = buildClinicJsonLd(clinic, 'ko');
+    const en = buildClinicJsonLd(clinic, 'en');
+    expect(new URL(en.url).pathname).toBe('/en/clinics/c08');
+    expect(en['@id']).toBe(ko['@id']);
+    expect(en.name).toBe('Upfall Demo Clinic - Seoul Station (Fictional)');
+    expect(en.address).toEqual({
+      '@type': 'PostalAddress',
+      streetAddress: 'Seoul Station fictional branch C08, Jung-gu, Seoul (not a real address)',
+      addressLocality: 'Jung-gu',
+      addressRegion: 'Seoul',
+      addressCountry: 'KR',
+    });
+    expect(en.geo).toEqual(ko.geo);
+    expect(en.openingHoursSpecification).toEqual(ko.openingHoursSpecification);
+    expect(en.amenityFeature[0]).toMatchObject({ name: 'Parking', value: false });
   });
 });
 

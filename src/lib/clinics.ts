@@ -76,6 +76,10 @@ export function getNotice(): string {
   return data.notice;
 }
 
+export function getDatasetVersion(): string {
+  return data.version;
+}
+
 export function getClinics(): readonly Clinic[] {
   return data.clinics;
 }

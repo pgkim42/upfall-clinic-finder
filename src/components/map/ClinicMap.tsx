@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import Link from 'next/link';
 import { useEffect, useMemo } from 'react';
+import type { Locale } from '@/lib/locale';
 import {
   Circle,
   CircleMarker,
@@ -29,7 +30,13 @@ export type ClinicMapProps = {
   radiusKm?: number;
   markers: ClinicMapMarker[];
   ariaLabel: string;
+  locale: Locale;
 };
+
+const MAP_TEXT = {
+  ko: { zoomIn: '확대', zoomOut: '축소', origin: '기준점' },
+  en: { zoomIn: 'Zoom in', zoomOut: 'Zoom out', origin: 'Starting point' },
+} satisfies Record<Locale, Record<string, string>>;
 
 const TILE_URL = process.env.NEXT_PUBLIC_MAP_TILE_URL || 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const ATTRIBUTION =
@@ -56,7 +63,8 @@ function FitBounds({ center, radiusKm, markers }: Pick<ClinicMapProps, 'center' 
   return null;
 }
 
-export default function ClinicMap({ center, radiusKm, markers, ariaLabel }: ClinicMapProps) {
+export default function ClinicMap({ center, radiusKm, markers, ariaLabel, locale }: ClinicMapProps) {
+  const text = MAP_TEXT[locale];
   const originPosition = useMemo<[number, number]>(() => [center.lat, center.lng], [center.lat, center.lng]);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -78,7 +86,7 @@ export default function ClinicMap({ center, radiusKm, markers, ariaLabel }: Clin
         style={{ height: '100%', width: '100%' }}
       >
         <TileLayer url={TILE_URL} attribution={ATTRIBUTION} />
-        <ZoomControl position="topleft" zoomInTitle="확대" zoomOutTitle="축소" />
+        <ZoomControl position="topleft" zoomInTitle={text.zoomIn} zoomOutTitle={text.zoomOut} />
         {radiusKm ? (
           <>
             <Circle
@@ -88,7 +96,7 @@ export default function ClinicMap({ center, radiusKm, markers, ariaLabel }: Clin
               interactive={false}
             />
             <CircleMarker center={originPosition} radius={9} className="clinic-map__origin">
-              <Popup>기준점: {center.label}</Popup>
+              <Popup>{text.origin}: {center.label}</Popup>
             </CircleMarker>
           </>
         ) : null}

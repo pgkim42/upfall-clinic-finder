@@ -10,6 +10,7 @@
 | 최신 운영 모바일 검증 | 커밋 `37ab9ef9c8195b36c4c73c1cef294f74097d9b8b`, Vercel 배포 `dpl_GmP5Jg4ardR2fB2HwCL74sNVa77Q`. [뒤로가기와 드롭다운 회귀 테스트 4건 통과](manual-checks.md#운영-배포-모바일-회귀-검증) |
 | 지원자 직접 확인 | 이전 커밋 `d306e30`, Vercel 배포 `dpl_3mLP8FTQCJbcboqMkfXmUdbJWJ8A`. [지원자 직접 확인 5건](manual-checks.md#지원자-직접-확인) |
 | 이전 전체 E2E 및 GEO | Vercel 배포 `dpl_HfdwCMrgiyTeemZUXqTsZMdJjT85`. [전체 E2E 96건 통과, 4건 제외](e2e-prod.txt), [GEO 검사 31건 통과](geo-prod.md). `37ab9ef`에서 전체 E2E와 GEO를 다시 실행한 기록은 아님 |
+| 영문 추가 로컬 검증 | [두 언어의 브라우저 회귀와 GEO](english-local.md). `73981f8` 위 로컬 변경을 빌드해 실행했으며 Vercel 배포 기록이 아님 |
 | 제출 커밋 | 이 파일을 담은 `main`의 마지막 커밋. SHA는 제출 메일에 기재하며 `git log -1 --format=%H origin/main`으로 확인합니다 |
 
 2026-12-09에는 데이터 로더, 혼합형 검색, 글꼴, 결과 화면을 보완했고, 15:48 KST에 이전 전체 E2E와 GEO 검사를 재실행했습니다. 그 배포에서 위치 거절, API 오류, 키보드와 지도 흐름은 자동 E2E로 확인했습니다. 에이전트 브라우저 확인(`manual-checks.md`, `f3-manual-qa.md`), LLM 본문 확인(`llm-body-check.md`)과 스키마 검사(`schema-validator.md`)의 실행 배포와 제한은 각 파일에 따로 기록했습니다.
@@ -43,7 +44,9 @@ S1~S6은 자동 테스트(`tests/api/clinics.test.ts`, 12건)가 다룹니다. S
 
 모델: `anthropic/claude-opus-5-5`(OMP `eval` 의 `completion` 헬퍼가 호출마다 돌려준 실제 응답 모델). 한계: 본문 기반 답변 확인이며 검색엔진 색인이나 실제 AI 노출 검증이 아닙니다.
 
-## 요약 표: HTML 과 스키마
+## 요약 표: 이전 배포의 HTML과 스키마
+
+아래 표의 12개 URL은 한국어만 있던 버전의 기록입니다. [현재 로컬 GEO 보고서](english-local/geo.md)는 24개 URL을 다룹니다.
 
 | 검증 | 결과 | 근거 파일 |
 |---|---|---|

@@ -1,7 +1,9 @@
 'use client';
 
 import type { FormEvent, ReactNode, Ref } from 'react';
+import { presetText, specialtyText } from '@/lib/clinic-copy';
 import type { Specialty } from '@/lib/clinics';
+import { clinicPaths, type Locale } from '@/lib/locale';
 import {
   DEFAULT_RADIUS_KM,
   RADIUS_OPTIONS,
@@ -9,8 +11,10 @@ import {
   type PresetOption,
   type RadiusKm,
 } from '@/lib/search-url';
+import { searchCopy } from './search-copy';
 
 type Props = {
+  locale: Locale;
   presets: readonly PresetOption[];
   specialties: readonly Specialty[];
   form: FormState;
@@ -29,6 +33,7 @@ const CHEVRON = (
 );
 
 export function SearchForm({
+  locale,
   presets,
   specialties,
   form,
@@ -39,6 +44,8 @@ export function SearchForm({
   onChange,
   onSubmit,
 }: Props) {
+  const copy = searchCopy[locale];
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
@@ -46,10 +53,10 @@ export function SearchForm({
   }
 
   return (
-    <form className="composer" id="search-form" role="search" aria-label="지점 검색" action="/" method="get" onSubmit={handleSubmit}>
+    <form className="composer" id="search-form" role="search" aria-label={copy.formLabel} action={clinicPaths(locale).search} method="get" onSubmit={handleSubmit}>
       <div className="composer__main">
         <fieldset aria-describedby={locationNotice ? undefined : 'preset-help'}>
-          <legend className="composer__label">기준 위치</legend>
+          <legend className="composer__label">{copy.origin}</legend>
           <div className="pill-row">
             {presets.map((preset, index) => (
               <label className="pill" key={preset.id}>
@@ -62,7 +69,7 @@ export function SearchForm({
                   ref={index === 0 ? firstPresetRef : undefined}
                   onChange={() => onChange({ origin: preset.id })}
                 />
-                <span className="pill__face">{preset.label}</span>
+                <span className="pill__face">{presetText(locale, preset.id, preset.label)}</span>
               </label>
             ))}
             <label className="pill">
@@ -80,25 +87,25 @@ export function SearchForm({
                   <circle cx="12" cy="12" r="2.5" />
                   <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
                 </svg>
-                현재 위치 사용
+                {copy.useCurrent}
               </span>
             </label>
           </div>
           {locationNotice ? null : (
             <p className="muted composer__help" id="preset-help">
-              현재 위치를 쓰면 검색할 때 브라우저가 위치 권한을 물어봅니다.
+              {copy.currentHelp}
             </p>
           )}
         </fieldset>
         {locationNotice}
       </div>
-      <div className="composer__filters" role="group" aria-label="검색 조건">
+      <div className="composer__filters" role="group" aria-label={copy.filters}>
         <div
           className={form.radiusKm === DEFAULT_RADIUS_KM ? 'pill-select' : 'pill-select is-active'}
           data-detect-ignore="nested-cards"
         >
           <label className="pill-select__name" htmlFor="radius">
-            반경
+            {copy.radius}
           </label>
           <select
             id="radius"
@@ -119,7 +126,7 @@ export function SearchForm({
           data-detect-ignore="nested-cards"
         >
           <label className="pill-select__name" htmlFor="specialty">
-            진료과
+            {copy.specialty}
           </label>
           <select
             id="specialty"
@@ -129,10 +136,10 @@ export function SearchForm({
               onChange({ specialty: specialties.find((s) => s === event.target.value) ?? null })
             }
           >
-            <option value="">전체</option>
+            <option value="">{copy.all}</option>
             {specialties.map((specialty) => (
               <option key={specialty} value={specialty}>
-                {specialty}
+                {specialtyText(locale, specialty)}
               </option>
             ))}
           </select>
@@ -153,7 +160,7 @@ export function SearchForm({
                 <path d="m5 12.5 4.5 4.5L19 7.5" />
               </svg>
             </span>
-            토요일 운영
+            {copy.saturday}
           </span>
         </label>
       </div>
@@ -164,7 +171,7 @@ export function SearchForm({
         aria-busy={busy || undefined}
       >
         <span className="btn__spinner" aria-hidden="true" />
-        <span className="btn__label">{locating ? '위치 확인 중' : busy ? '검색 중' : '검색'}</span>
+        <span className="btn__label">{locating ? copy.locating : busy ? copy.searching : copy.search}</span>
       </button>
     </form>
   );

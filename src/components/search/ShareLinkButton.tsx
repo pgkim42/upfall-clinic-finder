@@ -1,12 +1,15 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import type { Locale } from '@/lib/locale';
+import { searchCopy } from './search-copy';
 import styles from './ShareLinkButton.module.css';
 
 type CopyState = { kind: 'idle' } | { kind: 'copied' } | { kind: 'failed'; url: string };
 
-// path 는 좌표가 없는 공유 경로(예: /?preset=gangnam&radiusKm=3)다.
-export function ShareLinkButton({ path }: { path: string }) {
+// path 는 좌표가 없는 공유 경로(예: /en?preset=gangnam&radiusKm=3)다.
+export function ShareLinkButton({ path, locale }: { path: string; locale: Locale }) {
+  const copyText = searchCopy[locale];
   const [copy, setCopy] = useState<CopyState>({ kind: 'idle' });
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -31,7 +34,7 @@ export function ShareLinkButton({ path }: { path: string }) {
           <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" />
           <path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
         </svg>
-        검색 조건 링크 복사
+        {copyText.copyLink}
       </button>
       <p
         className={copy.kind === 'copied' ? `share__status ${styles.copied}` : 'share__status'}
@@ -39,9 +42,9 @@ export function ShareLinkButton({ path }: { path: string }) {
         aria-live="polite"
       >
         {copy.kind === 'copied'
-          ? '링크를 복사했습니다'
+          ? copyText.copied
           : copy.kind === 'failed'
-            ? '복사하지 못했습니다. 아래 주소를 직접 복사하세요.'
+            ? copyText.copyFailed
             : ''}
       </p>
       {copy.kind === 'failed' ? (
@@ -51,7 +54,7 @@ export function ShareLinkButton({ path }: { path: string }) {
           type="text"
           readOnly
           value={copy.url}
-          aria-label="검색 조건 링크 주소"
+          aria-label={copyText.copyInput}
           onFocus={(event) => event.currentTarget.select()}
         />
       ) : null}

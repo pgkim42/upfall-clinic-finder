@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { PresetId } from '@/lib/clinics';
+import type { Locale } from '@/lib/locale';
 import {
   AUTO_SEARCH_DELAY_MS,
   defaultForm,
@@ -12,6 +13,7 @@ import {
   type PresetOption,
   type SearchDto,
 } from '@/lib/search-url';
+import { searchCopy } from './search-copy';
 
 // 서버가 계산해 넘기는 첫 상태. 이후 결과는 오직 /api/clinics 응답에서 온다.
 export type InitialSearch =
@@ -76,6 +78,7 @@ export function useClinicSearch(
   initial: SearchStart,
   initialForm: FormState,
   presets: readonly PresetOption[],
+  locale: Locale,
 ) {
   const [form, setForm] = useState<FormState>(initialForm);
   const [state, setState] = useState<SearchState>(() => initialState(initial, initialForm));
@@ -181,11 +184,9 @@ export function useClinicSearch(
       return;
     }
 
-    window.history.replaceState(null, '', formToShareQuery(request.form));
+    window.history.replaceState(null, '', formToShareQuery(request.form, locale));
     if (trigger === 'auto') {
-      setAnnouncement(
-        body.count === 0 ? '조건에 맞는 지점이 없습니다.' : `조건에 맞는 지점 ${body.count}곳을 찾았습니다.`,
-      );
+      setAnnouncement(searchCopy[locale].found(body.count));
     }
     const result = body.count === 0
       ? ({ kind: 'empty', form: request.form, data: body } as const)
@@ -193,7 +194,7 @@ export function useClinicSearch(
     lastResult.current = result;
     focusIfSubmitted(result.kind === 'empty' ? 'notice' : 'summary');
     setState(result);
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
     if (initial.kind === 'restorePreset') {

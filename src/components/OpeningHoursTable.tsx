@@ -1,23 +1,25 @@
+import { clinicCopy, hoursText } from '@/lib/clinic-copy';
 import type { Clinic } from '@/lib/clinics';
-import { formatHours } from '@/lib/format';
+import type { Locale } from '@/lib/locale';
 
-export function OpeningHoursTable({ hours }: { hours: Clinic['openingHours'] }) {
+export function OpeningHoursTable({ hours, locale }: { hours: Clinic['openingHours']; locale: Locale }) {
+  const copy = clinicCopy[locale];
   return (
-    <section className="section" aria-label="운영시간">
+    <section className="section" aria-label={copy.hours}>
       <table className="hours-table" data-testid="opening-hours">
-        <caption>운영시간</caption>
+        <caption>{copy.hours}</caption>
         <tbody>
           <tr>
-            <th scope="row">평일 (월~금)</th>
-            <td>{formatHours(hours.weekdays)}</td>
+            <th scope="row">{copy.weekdaysFull}</th>
+            <td>{hoursText(locale, hours.weekdays)}</td>
           </tr>
           <tr>
-            <th scope="row">토요일</th>
-            <td>{formatHours(hours.saturday)}</td>
+            <th scope="row">{copy.saturday}</th>
+            <td>{hoursText(locale, hours.saturday)}</td>
           </tr>
           <tr>
-            <th scope="row">일요일</th>
-            <td>{formatHours(hours.sunday)}</td>
+            <th scope="row">{copy.sunday}</th>
+            <td>{hoursText(locale, hours.sunday)}</td>
           </tr>
         </tbody>
       </table>

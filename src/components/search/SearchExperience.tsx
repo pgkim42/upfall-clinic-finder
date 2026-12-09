@@ -2,14 +2,18 @@
 
 import { useSearchParams } from 'next/navigation';
 import { useState, type ReactNode } from 'react';
+import { presetText } from '@/lib/clinic-copy';
 import type { Specialty } from '@/lib/clinics';
+import type { Locale } from '@/lib/locale';
 import { formFromSearchParams, type FormState, type PresetOption } from '@/lib/search-url';
+import { searchCopy } from './search-copy';
 import { SearchForm } from './SearchForm';
 import { SearchResults } from './SearchResults';
 import { StatusNotice } from './StatusNotice';
 import { useClinicSearch, type InitialSearch } from './useClinicSearch';
 
 type Props = {
+  locale: Locale;
   presets: readonly PresetOption[];
   specialties: readonly Specialty[];
   initialQuery: string;
@@ -29,7 +33,7 @@ export function SearchExperience(props: Props) {
   return <SearchSession key={entry.revision} {...props} query={query} />;
 }
 
-function SearchSession({ presets, specialties, initialQuery, initialForm, initial, intro, query }: Props & { query: string }) {
+function SearchSession({ locale, presets, specialties, initialQuery, initialForm, initial, intro, query }: Props & { query: string }) {
   const [start] = useState(() => {
     const params = new URLSearchParams(query);
     params.sort();
@@ -53,14 +57,15 @@ function SearchSession({ presets, specialties, initialQuery, initialForm, initia
     summaryRef,
     noticeTitleRef,
     firstPresetRef,
-  } = useClinicSearch(start.initial, start.form, presets);
+  } = useClinicSearch(start.initial, start.form, presets, locale);
+  const copy = searchCopy[locale];
 
   const locationNotice =
     state.kind === 'locationDenied' ? (
       <StatusNotice
         variant="info"
         role="alert"
-        title="현재 위치를 사용할 수 없습니다"
+        title={copy.deniedTitle}
         testId="location-denied"
         actions={presets.map((preset) => (
           <button
@@ -69,12 +74,12 @@ function SearchSession({ presets, specialties, initialQuery, initialForm, initia
             type="button"
             onClick={() => search({ ...form, origin: preset.id })}
           >
-            {preset.label}으로 검색
+            {copy.searchFrom(presetText(locale, preset.id, preset.label))}
           </button>
         ))}
       >
         <p className="notice__text">
-          아래 기준 위치 중 하나를 선택해 검색하세요. 반경과 진료과 조건은 그대로 남아 있습니다.
+          {copy.deniedText}
         </p>
       </StatusNotice>
     ) : null;
@@ -86,6 +91,7 @@ function SearchSession({ presets, specialties, initialQuery, initialForm, initia
         <div className="container hero__inner">
           {intro}
           <SearchForm
+            locale={locale}
             presets={presets}
             specialties={specialties}
             form={form}
@@ -99,6 +105,7 @@ function SearchSession({ presets, specialties, initialQuery, initialForm, initia
         </div>
       </section>
       <SearchResults
+        locale={locale}
         state={state}
         presets={presets}
         summaryRef={summaryRef}

@@ -1,9 +1,11 @@
+import { clinicCopy } from '@/lib/clinic-copy';
 import type { Clinic } from '@/lib/clinics';
+import type { Locale } from '@/lib/locale';
 
-export function FaqList({ faq }: { faq: Clinic['faq'] }) {
+export function FaqList({ faq, locale }: { faq: Clinic['faq']; locale: Locale }) {
   return (
     <section className="section" aria-labelledby="faq-h">
-      <h2 id="faq-h">자주 묻는 질문</h2>
+      <h2 id="faq-h">{clinicCopy[locale].faq}</h2>
       <div className="faq" data-testid="faq-list">
         {faq.map((item) => (
           <div className="faq__item" key={item.question}>

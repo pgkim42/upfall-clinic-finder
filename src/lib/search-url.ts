@@ -1,5 +1,6 @@
 import type { Clinic, Preset, PresetId, Specialty } from '@/lib/clinics';
 import type { ResolvedOrigin, SearchResult } from '@/lib/search';
+import { clinicPaths, type Locale } from '@/lib/locale';
 import type { SearchQuery } from '@/lib/search-query';
 
 // 서버 페이지와 클라이언트가 함께 쓰는 순수 함수 모음이다.
@@ -110,10 +111,10 @@ function sharedFilters(form: FormState): string[] {
   return parts;
 }
 
-// 공유 링크 경로. 좌표는 절대 넣지 않는다.
-export function formToShareQuery(form: FormState): string {
+// 공유 링크 경로. 언어별 검색 경로를 쓰고 좌표는 절대 넣지 않는다.
+export function formToShareQuery(form: FormState, locale: Locale): string {
   const origin = form.origin === 'current' ? 'origin=current' : `preset=${form.origin}`;
-  return `/?${[origin, ...sharedFilters(form)].join('&')}`;
+  return `${clinicPaths(locale).search}?${[origin, ...sharedFilters(form)].join('&')}`;
 }
 
 // /api/clinics 요청 파라미터. 현재 위치는 좌표가 있을 때만 lat/lng 로 보낸다.

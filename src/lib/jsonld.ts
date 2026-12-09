@@ -1,6 +1,8 @@
+import { clinicCopy, clinicText, hoursText, specialtyText } from '@/lib/clinic-copy';
 import type { Clinic } from '@/lib/clinics';
-import { absoluteUrl } from '@/lib/site';
 import { formatHours, parkingLabel, saturdayLabel } from '@/lib/format';
+import { clinicPaths, type Locale } from '@/lib/locale';
+import { absoluteUrl } from '@/lib/site';
 
 // 데이터에 새 진료과가 생겨도 여기 없는 값은 medicalSpecialty 를 생략한다(내과와 같은 처리).
 const SPECIALTY_SCHEMA_URLS: Partial<Record<string, string>> = {
@@ -10,23 +12,29 @@ const SPECIALTY_SCHEMA_URLS: Partial<Record<string, string>> = {
 
 const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
 
-export function buildClinicJsonLd(clinic: Clinic) {
-  const url = absoluteUrl(`/clinics/${clinic.slug}`);
+export function buildClinicJsonLd(clinic: Clinic, locale: Locale) {
+  const url = absoluteUrl(clinicPaths(locale).detail(clinic.slug));
+  const { name, address } = clinicText(locale, clinic);
+  const copy = clinicCopy[locale];
   const { weekdays, saturday } = clinic.openingHours;
   const specialtyUrl = SPECIALTY_SCHEMA_URLS[clinic.specialty];
+  const parking = clinic.parking ? copy.available : copy.unavailable;
+  const description = locale === 'en'
+    ? `${copy.specialty}: ${specialtyText(locale, clinic.specialty)}. ${copy.weekdays}: ${hoursText(locale, weekdays)}. ${copy.saturday}: ${hoursText(locale, saturday)}. ${copy.parking}: ${parking}. Fictional clinic.`
+    : `진료과: ${clinic.specialty}. 평일 ${formatHours(weekdays)}, ${saturdayLabel(clinic)}, ${parkingLabel(clinic.parking)}. 과제용 가상 의료기관입니다.`;
 
   return {
     '@context': 'https://schema.org',
     '@type': 'MedicalClinic',
-    '@id': `${url}#clinic`,
-    name: clinic.name,
+    '@id': `${absoluteUrl(clinicPaths('ko').detail(clinic.slug))}#clinic`,
+    name,
     url,
-    description: `진료과: ${clinic.specialty}. 평일 ${formatHours(weekdays)}, ${saturdayLabel(clinic)}, ${parkingLabel(clinic.parking)}. 과제용 가상 의료기관입니다.`,
+    description,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: clinic.address.display,
-      addressLocality: clinic.address.district,
-      addressRegion: clinic.address.city,
+      streetAddress: address.display,
+      addressLocality: address.district,
+      addressRegion: address.city,
       addressCountry: clinic.address.country,
     },
     geo: {
@@ -54,7 +62,7 @@ export function buildClinicJsonLd(clinic: Clinic) {
     ],
     ...(specialtyUrl ? { medicalSpecialty: specialtyUrl } : {}),
     amenityFeature: [
-      { '@type': 'LocationFeatureSpecification', name: '주차', value: clinic.parking },
+      { '@type': 'LocationFeatureSpecification', name: copy.parking, value: clinic.parking },
     ],
   };
 }

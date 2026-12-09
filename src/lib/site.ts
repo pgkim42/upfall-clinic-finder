@@ -1,4 +1,5 @@
-import { getClinics } from '@/lib/clinics';
+import { getClinics, getDatasetVersion } from '@/lib/clinics';
+import type { Locale } from '@/lib/locale';
 
 export const SITE_NAME = '업폴 데모클리닉 (가상)';
 
@@ -21,3 +22,7 @@ export function absoluteUrl(path: string): string {
 }
 
 export const DATA_SOURCE: string = getClinics()[0].source;
+
+export function sourceText(locale: Locale, source = DATA_SOURCE): string {
+  return locale === 'en' ? `Upfall hiring assignment dataset v${getDatasetVersion()}` : source;
+}

@@ -1,0 +1,34 @@
+{
+  "branches": {
+    "C01": "Gangnam",
+    "C02": "Yeoksam",
+    "C03": "Seolleung",
+    "C04": "Samseong",
+    "C05": "Jamsil",
+    "C06": "Seocho",
+    "C07": "Gyodae",
+    "C08": "Seoul Station",
+    "C09": "Hongdae",
+    "C10": "Hapjeong"
+  },
+  "districts": {
+    "강남구": "Gangnam-gu",
+    "송파구": "Songpa-gu",
+    "서초구": "Seocho-gu",
+    "중구": "Jung-gu",
+    "마포구": "Mapo-gu"
+  },
+  "cities": {
+    "서울특별시": "Seoul"
+  },
+  "specialties": {
+    "내과": "Internal medicine",
+    "치과": "Dentistry",
+    "피부과": "Dermatology"
+  },
+  "presets": {
+    "gangnam": "Gangnam",
+    "seoul-station": "Seoul Station",
+    "hongdae": "Hongdae"
+  }
+}
