@@ -48,6 +48,9 @@ next-env.d.ts
 # scratch
 /tmp
 
+# assignment originals from the company (kept locally, not published)
+/assignment/
+
 # research scratch binaries (Pretendard woff2 measured in font-cost research; not shipped)
 doc/super-research/**/*.woff2
 # research captures excluded from evidence (file and screen mismatched; see the run's expansion-log.md)
