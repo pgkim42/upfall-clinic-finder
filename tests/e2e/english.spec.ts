@@ -65,7 +65,11 @@ test('the English directory links to all 10 details and the switch keeps the dir
     links.map((link) => link.getAttribute('href')).sort(),
   );
   expect(hrefs).toEqual(clinicsData.clinics.map(({ slug }) => `/en/clinics/${slug}`).sort());
-  await expect(page.getByRole('link', { name: '한국어', exact: true })).toHaveAttribute('href', '/clinics');
+  const languageLink = page.getByRole('link', { name: '한국어', exact: true });
+  await expect(languageLink).toHaveAttribute('href', '/clinics');
+  const touchTarget = await languageLink.boundingBox();
+  expect(touchTarget?.width).toBeGreaterThanOrEqual(44);
+  expect(touchTarget?.height).toBeGreaterThanOrEqual(44);
 });
 
 test('a preset link shows the first English result in the initial viewport', async ({ page }) => {

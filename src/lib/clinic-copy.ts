@@ -43,12 +43,12 @@ export function clinicFaq(locale: Locale, clinic: Pick<Clinic, 'faq' | 'openingH
   return [
     {
       question: 'What are the weekday hours?',
-      answer: `The clinic is open Monday to Friday from ${weekdays.opens} to ${weekdays.closes}.`,
+      answer: `The clinic is open Monday to Friday from ${weekdays.opens} to\u00a0${weekdays.closes}.`,
     },
     {
       question: 'Is the clinic open on Saturdays?',
       answer: saturday
-        ? `The clinic is open on Saturdays from ${saturday.opens} to ${saturday.closes}.`
+        ? `The clinic is open on Saturdays from ${saturday.opens} to\u00a0${saturday.closes}.`
         : 'The clinic is closed on Saturdays.',
     },
     {

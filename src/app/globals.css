@@ -331,6 +331,11 @@ a:hover {
   text-underline-offset: 0.4em;
 }
 
+.site-nav a[hreflang] {
+  justify-content: center;
+  min-inline-size: var(--touch-min);
+}
+
 .site-nav a:not([aria-current="page"]):hover {
   color: var(--link-hover);
 }
@@ -618,16 +623,25 @@ a:hover {
 
 /* 알약 select: 이름 라벨과 select 가 한 알약 안에 있다 */
 .pill-select {
+  --filter-label-width: 2em;
   position: relative;
   display: inline-flex;
   align-items: center;
   max-width: 100%;
   min-width: 0;
   min-height: var(--control-h);
-  padding-left: var(--space-4);
   background: var(--bg-surface);
   border: 1px solid var(--border-control);
   border-radius: var(--radius-button);
+}
+
+.pill-select:has(#specialty),
+:lang(en) .pill-select {
+  --filter-label-width: 3em;
+}
+
+:lang(en) .pill-select:has(#specialty) {
+  --filter-label-width: 4.25em;
 }
 
 .pill-select:hover {
@@ -640,18 +654,22 @@ a:hover {
 }
 
 .pill-select__name {
-  margin-right: var(--space-2);
+  position: absolute;
+  inset-inline-start: calc(var(--space-4) - 1px);
   color: var(--text-secondary);
-  min-width: 0;
+  pointer-events: none;
 }
 
 .pill-select select {
   appearance: none;
-  flex: none;
-  /* 알약 테두리(1px) 안쪽까지 덮어 실제 select 터치 영역이 컨트롤 높이(44px) 전체가 되게 한다 */
-  height: var(--control-h);
-  margin: -1px 0;
-  padding: 0 calc(var(--space-4) + var(--icon) + var(--space-1)) 0 0;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  block-size: var(--control-h);
+  /* 테두리까지 select로 덮고, 왼쪽에는 두 언어의 라벨 자리를 남긴다. */
+  margin: -1px;
+  padding-block: 0;
+  padding-inline: calc(var(--space-4) + var(--filter-label-width) + var(--space-2))
+    calc(var(--space-4) + var(--icon) + var(--space-1));
   background: transparent;
   border: 0;
   border-radius: var(--radius-button);
@@ -1661,6 +1679,10 @@ ul.notice__text {
 @media (min-width: 48rem) {
   .hours-table th {
     width: calc(9rem + var(--space-4));
+  }
+
+  :lang(en) .hours-table th {
+    width: calc(9rem + var(--space-5));
   }
 }
 

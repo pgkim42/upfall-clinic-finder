@@ -112,12 +112,20 @@ test('폼을 Tab 으로 순회할 때 모든 포커스 요소에 2px 이상의 �
   expect(visited).toEqual(expect.arrayContaining(['select#radius', 'select#specialty']));
 });
 
-test('반경과 진료과 메뉴는 각 필터에 붙어 열리고 선택한 값으로 검색한다', async ({ page }) => {
+test('반경과 진료과의 라벨 위치를 눌러 메뉴를 열고 선택한 값으로 검색한다', async ({ page, isMobile }) => {
   await gotoHome(page);
 
   for (const [label, choice] of [['반경', '1km'], ['진료과', '피부과']]) {
     const select = page.getByRole('combobox', { name: label });
-    await select.click();
+    const name = page.locator('.pill-select__name').filter({ hasText: label });
+    await name.scrollIntoViewIfNeeded();
+    const box = await name.boundingBox();
+    if (!box) throw new Error(`${label} 라벨이 보이지 않습니다`);
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    if (isMobile) await page.touchscreen.tap(x, y);
+    else await page.mouse.click(x, y);
+    await expect(select.and(page.locator(':open'))).toBeVisible({ timeout: 1500 });
 
     const options = select.locator('option');
     const rows = await options.evaluateAll((elements) =>
