@@ -1,0 +1,212 @@
+[
+ {
+  "kind": "quote",
+  "block": "“연구 축 5개” [S706]",
+  "value": "연구 축 5개",
+  "source": "S706",
+  "excerpt": "연구 축 5개"
+ },
+ {
+  "kind": "quote",
+  "block": "“파동 4회” [S706]",
+  "value": "파동 4회",
+  "source": "S706",
+  "excerpt": "파동 4회"
+ },
+ {
+  "kind": "quote",
+  "block": "“수집과 반박 워커 10명” [S706]",
+  "value": "수집과 반박 워커 10명",
+  "source": "S706",
+  "excerpt": "수집과 반박 워커 10명"
+ },
+ {
+  "kind": "quote",
+  "block": "“곁가지 조사 1회” [S706]",
+  "value": "곁가지 조사 1회",
+  "source": "S706",
+  "excerpt": "곁가지 조사 1회"
+ },
+ {
+  "kind": "quote",
+  "block": "“출처 101개 (웹 도메인 41개, 로컬 파일과 화면 캡처 16개)” [S706]",
+  "value": "출처 101개 (웹 도메인 41개, 로컬 파일과 화면 캡처 16개)",
+  "source": "S706",
+  "excerpt": "출처 101개 (웹 도메인 41개, 로컬 파일과 화면 캡처 16개)"
+ },
+ {
+  "kind": "quote",
+  "block": "“로컬 측정 2건” [S706]",
+  "value": "로컬 측정 2건",
+  "source": "S706",
+  "excerpt": "로컬 측정 2건"
+ },
+ {
+  "kind": "quote",
+  "block": "“토론 9라운드” [S706]",
+  "value": "토론 9라운드",
+  "source": "S706",
+  "excerpt": "토론 9라운드"
+ },
+ {
+  "kind": "quote",
+  "block": "“보고서 작성 시점까지 경과 21분” [S706]",
+  "value": "보고서 작성 시점까지 경과 21분",
+  "source": "S706",
+  "excerpt": "보고서 작성 시점까지 경과 21분"
+ },
+ {
+  "kind": "quote",
+  "block": "생성형 화면의 인상은 한 요소가 아니라 묶음에서 나옵니다. 표본 측정 글은 “What gives a page away is the stack: 57 of the 120 pages showed six signs or more.” 라고 씁니다 [S210].",
+  "value": "What gives a page away is the stack: 57 of the 120 pages showed six signs or more.",
+  "source": "S210",
+  "excerpt": "What gives a page away is the stack: 57 of the 120 pages showed six signs or more."
+ },
+ {
+  "kind": "quote",
+  "block": "Anthropic 지침이 첫째로 지목하는 묶음은 “the SaaS-card kit: content chopped into identical rounded cards, one border-radius on everything regardless of hierarchy” 입니다 [S201].",
+  "value": "the SaaS-card kit: content chopped into identical rounded cards, one border-radius on everything regardless of hierarchy",
+  "source": "S201",
+  "excerpt": "the SaaS-card kit: content chopped into identical rounded cards, one border-radius on everything regardless of hierarchy"
+ },
+ {
+  "kind": "quote",
+  "block": "impeccable 지침은 상자에 대해 “Cards are the lazy container; nested cards are always wrong” 라고 씁니다 [S205].",
+  "value": "Cards are the lazy container; nested cards are always wrong",
+  "source": "S205",
+  "excerpt": "Cards are the lazy container; nested cards are always wrong"
+ },
+ {
+  "kind": "quote",
+  "block": "같은 지침은 큰 숫자 묶음도 따로 지목합니다. “hero-metric template: big number, small label, supporting stats, accent” [S205]",
+  "value": "hero-metric template: big number, small label, supporting stats, accent",
+  "source": "S205",
+  "excerpt": "hero-metric template: big number, small label, supporting stats, accent"
+ },
+ {
+  "kind": "quote",
+  "block": "테두리 상자: “\"boxes\":16” [S701]",
+  "value": "\"boxes\":16",
+  "source": "S701",
+  "excerpt": "\"boxes\":16"
+ },
+ {
+  "kind": "quote",
+  "block": "굵은 글자 비율: “\"boldShare\":\"28%\"” [S701]",
+  "value": "\"boldShare\":\"28%\"",
+  "source": "S701",
+  "excerpt": "\"boldShare\":\"28%\""
+ },
+ {
+  "kind": "quote",
+  "block": "민트나 청록 같은 색 자체를 특징으로 지목한 원 출처 지침은 이번 조사 범위에서 찾지 못했습니다(부재는 검색 범위 안에서만 유효). 가장 가까운 문장은 외부 업체 글의 “Pick a color for a reason” 입니다 [S213].",
+  "value": "Pick a color for a reason",
+  "source": "S213",
+  "excerpt": "Pick a color for a reason"
+ },
+ {
+  "kind": "quote",
+  "block": "또 하나 기억할 사실이 있습니다. 지원자는 첫 시안을 “내부 관리 도구처럼 보여 병원 사이트로 신뢰가 가지 않고” 라는 이유로 기각했습니다 [S866]. 현재 민트 방향은 그 대안으로 고른 것입니다. 그래서 장식을 걷어 내더라도 환영과 목적을 설명하는 문장은 남겨야 합니다.",
+  "value": "내부 관리 도구처럼 보여 병원 사이트로 신뢰가 가지 않고",
+  "source": "S866",
+  "excerpt": "내부 관리 도구처럼 보여 병원 사이트로 신뢰가 가지 않고"
+ },
+ {
+  "kind": "quote",
+  "block": "굿닥의 거리 표기: “14px, weight 600” 입니다 [S835].",
+  "value": "14px, weight 600",
+  "source": "S835",
+  "excerpt": "14px, weight 600"
+ },
+ {
+  "kind": "quote",
+  "block": "NHS의 거리 표기: 거리를 “Within 0.5 miles” 같은 구간 소제목으로 묶습니다 [S602].",
+  "value": "Within 0.5 miles",
+  "source": "S602",
+  "excerpt": "Within 0.5 miles"
+ },
+ {
+  "kind": "quote",
+  "block": "NHS 색 지침: “dark text on a light, but not white, background” 를 권합니다 [S861].",
+  "value": "dark text on a light, but not white, background",
+  "source": "S861",
+  "excerpt": "dark text on a light, but not white, background"
+ },
+ {
+  "kind": "quote",
+  "block": "훑어보기 근거: NN/g는 같은 종류 항목을 비교하는 목록에 대해 “Card layouts are less scannable than lists” 라고 씁니다 [S304].",
+  "value": "Card layouts are less scannable than lists",
+  "source": "S304",
+  "excerpt": "Card layouts are less scannable than lists"
+ },
+ {
+  "kind": "quote",
+  "block": "순위 신호: 같은 기관은 카드가 순위를 “typically deemphasize the ranking of content” 한다고도 씁니다 [S507].",
+  "value": "typically deemphasize the ranking of content",
+  "source": "S507",
+  "excerpt": "typically deemphasize the ranking of content"
+ },
+ {
+  "kind": "quote",
+  "block": "테두리 판단 기준: 테두리를 더하기 전에 물을 질문으로 NN/g는 “are they necessary to understand the grouping?” 을 제시합니다 [S501].",
+  "value": "are they necessary to understand the grouping?",
+  "source": "S501",
+  "excerpt": "are they necessary to understand the grouping?"
+ },
+ {
+  "kind": "quote",
+  "block": "결과 링크로 연 모바일 화면에서는 히어로가 첫 화면을 거의 다 차지해 결과가 보이지 않습니다. 측정값은 “\"cardsVisibleInFirstViewport\": 0” 입니다 [S705].",
+  "value": "\"cardsVisibleInFirstViewport\": 0",
+  "source": "S705",
+  "excerpt": "\"cardsVisibleInFirstViewport\": 0"
+ },
+ {
+  "kind": "quote",
+  "block": "관찰한 국내 서비스 중 거리를 큰 숫자로 키운 곳은 없었습니다. 굿닥의 거리 표기가 “14px, weight 600” 입니다 [S835].",
+  "value": "14px, weight 600",
+  "source": "S835",
+  "excerpt": "14px, weight 600"
+ },
+ {
+  "kind": "quote",
+  "block": "주의: 세 속성을 꾸밈 없는 문장 하나로 이어 붙이지는 않습니다. Baymard는 그런 나열이 비교에 불리하다고 봅니다. 원문은 “single sentence without any styling variations” 입니다 [S833].",
+  "value": "single sentence without any styling variations",
+  "source": "S833",
+  "excerpt": "single sentence without any styling variations"
+ },
+ {
+  "kind": "quote",
+  "block": "민트의 쓰임: 민트는 안내 알림과 가상 기관 배지처럼 뜻이 있는 작은 곳에만 남습니다. impeccable도 강조색을 “Accent color used for primary actions, current selection, and state indicators only, not decoration” 으로 제한합니다 [S206].",
+  "value": "Accent color used for primary actions, current selection, and state indicators only, not decoration",
+  "source": "S206",
+  "excerpt": "Accent color used for primary actions, current selection, and state indicators only, not decoration"
+ },
+ {
+  "kind": "quote",
+  "block": "새 유행 팔레트로 갈아타기: Anthropic 문서는 일반 지시가 “a different fixed palette rather than producing variety” 로 이어질 뿐이라고 씁니다 [S533]. 같은 문서는 자기 기본 스타일이 의료 등에 “a poor fit for dashboards, dev tools, fintech, healthcare, or enterprise apps” 라고도 씁니다 [S533]. 방향 이름(어느 서비스처럼)이 아니라 위 다섯 가지처럼 구체 명세로 고칩니다.",
+  "value": "a different fixed palette rather than producing variety",
+  "source": "S533",
+  "excerpt": "a different fixed palette rather than producing variety"
+ },
+ {
+  "kind": "quote",
+  "block": "새 유행 팔레트로 갈아타기: Anthropic 문서는 일반 지시가 “a different fixed palette rather than producing variety” 로 이어질 뿐이라고 씁니다 [S533]. 같은 문서는 자기 기본 스타일이 의료 등에 “a poor fit for dashboards, dev tools, fintech, healthcare, or enterprise apps” 라고도 씁니다 [S533]. 방향 이름(어느 서비스처럼)이 아니라 위 다섯 가지처럼 구체 명세로 고칩니다.",
+  "value": "a poor fit for dashboards, dev tools, fintech, healthcare, or enterprise apps",
+  "source": "S533",
+  "excerpt": "a poor fit for dashboards, dev tools, fintech, healthcare, or enterprise apps"
+ },
+ {
+  "kind": "quote",
+  "block": "KRDS는 “이상적인 텍스트 두께: regular(400), medium(500), bold(700)” 를 듭니다 [S309].",
+  "value": "이상적인 텍스트 두께: regular(400), medium(500), bold(700)",
+  "source": "S309",
+  "excerpt": "이상적인 텍스트 두께: regular(400), medium(500), bold(700)"
+ },
+ {
+  "kind": "quote",
+  "block": "다만 효과는 작고, NHS는 “Use bold sparingly” 라고 합니다 [S892]. 위 다섯 가지 뒤에, 시간이 남으면 합니다.",
+  "value": "Use bold sparingly",
+  "source": "S892",
+  "excerpt": "Use bold sparingly"
+ }
+]

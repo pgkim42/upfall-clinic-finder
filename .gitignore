@@ -50,3 +50,5 @@ next-env.d.ts
 
 # research scratch binaries (Pretendard woff2 measured in font-cost research; not shipped)
 doc/super-research/**/*.woff2
+# research captures excluded from evidence (file and screen mismatched; see the run's expansion-log.md)
+doc/super-research/**/screens/invalid/
