@@ -7,8 +7,8 @@ Upfall 개발자 채용 과제 제출물입니다. 공통 데이터의 가상 �
 | 접속 URL | https://upfall-clinic-finder-ebon.vercel.app |
 | GitHub 저장소 | https://github.com/pgkim42/upfall-clinic-finder |
 | 제출 커밋 | 제출 메일에 전체 SHA를 적습니다. 제출 직전에 `git ls-remote origin refs/heads/main`으로 원격 `main`의 SHA를 확인합니다 |
-| 마지막으로 확인한 CI | `aba7918`: [타입 검사, 린트, 단위 및 API 테스트 102건, 빌드 통과](https://github.com/pgkim42/upfall-clinic-finder/actions/runs/48367315051) |
-| 배포본 검증 | `aba7918`: [모바일 테스트 14건, GEO 검사 45건 통과](#운영-배포-검증) |
+| 마지막으로 확인한 CI | `eb5e0e6`: [타입 검사, 린트, 단위 및 API 테스트, 빌드 통과](https://github.com/pgkim42/upfall-clinic-finder/actions/runs/48371308387) |
+| 마지막으로 검증한 운영 배포 | `eb5e0e6`: [모바일과 PC 브라우저 회귀 42건, GEO 검사 45건 통과](#운영-배포-검증) |
 | 영문 페이지 | [영문 검색](https://upfall-clinic-finder-ebon.vercel.app/en)에서 검색, 전체 목록, 지점 상세 10개를 이용할 수 있습니다 |
 
 GitHub 저장소는 제출 준비 중에는 비공개로 두고 제출 시 공개합니다. 운영 사이트는 저장소 열람 권한 없이 접속할 수 있습니다. 과거 전체 커밋 이력의 비밀값 패턴 검사 결과는 [저장소 검증 기록](doc/verification/repo.md)에 있습니다. 2026-12-09에는 과제 원문과 연구용 외부 사이트 사본을 저장소 이력에서 제거했습니다.
@@ -61,26 +61,27 @@ node scripts/verify-geo.mjs https://upfall-clinic-finder-ebon.vercel.app --out r
 4. 롤백: `vercel rollback <이전 배포 URL>` 로 이전 프로덕션 배포로 되돌리고, 복구는 `vercel promote <최신 배포 URL>`. 2026-12-08 20:52 KST 리허설에서 롤백 후 `/clinics/c01` 이 404(그 배포에는 상세 페이지가 없음)가 되고 promote 후 200 으로 돌아온 것을 확인했습니다. Hobby 요금제는 직전 프로덕션 배포로만 롤백할 수 있고, 롤백 뒤에는 git 푸시의 프로덕션 자동 배정이 멈추므로 `vercel promote` 로 되돌려야 합니다.
 5. 익명 HTTPS 접근: `curl -I` 로 `HTTP/2 200`, `strict-transport-security`, `x-robots-tag: noindex, nofollow` 를 확인했습니다(`doc/verification/deploy.md`).
 
-[GitHub Actions CI](.github/workflows/ci.yml)는 푸시와 PR에서 잠금 파일 기준 의존성 설치, 타입 검사, 린트, 단위 및 API 테스트, 빌드를 실행합니다. 운영 브라우저 E2E와 GEO 검사는 별도 실행이며, 어느 배포에서 확인했는지는 [검증 증거 색인](doc/verification/README.md)에서 확인할 수 있습니다.
+[GitHub Actions CI](.github/workflows/ci.yml)는 푸시와 PR에서 잠금 파일 기준 의존성 설치, 타입 검사, 린트, 단위 및 API 테스트, 빌드를 실행합니다. 운영 브라우저 및 GEO 검사는 CI와 별개입니다. 최신 결과는 아래에, 이전 배포 기록은 [검증 증거 색인](doc/verification/README.md)에 있습니다.
 
 ### 운영 배포 검증
 
-2026-12-10 KST에 에이전트가 커밋 `aba7918460c69cedaaaf8301e5fa67e99de67a91`의 Vercel 운영 배포 `dpl_HgnjBcDKouTm4Tazg6HytqzM6Vea`를 확인했습니다. 운영 `/en`은 HTTPS 200으로 응답했고 `X-Robots-Tag: noindex, nofollow`를 유지했습니다.
+2026-12-10 KST에 에이전트가 공개 운영 URL의 배포 ID `dpl_CU69ncZkYPupw6wDmiMxta28kdeQ`를 커밋 `eb5e0e6712a03983c9116bc1ea7141a88d2eb971`과 대조한 뒤 검사했습니다. 운영 `/en`은 HTTPS 200으로 응답했고 HSTS와 `X-Robots-Tag: noindex, nofollow` 헤더를 확인했습니다.
 
 | 검사 | 결과 |
 |---|---|
-| 운영 모바일 | Chromium 터치 에뮬레이션에서 영문 10건과 한국어 회귀 4건 통과. 진료과 메뉴에서 `Internal medicine`을 선택하고, 강남 3km 공유 링크의 첫 결과와 상세 진입 후 뒤로가기를 확인 |
-| 원본 HTTP | GEO 검사 45건 통과. 한국어와 영어 URL 24개가 sitemap과 일치했고 HTML 유효성 검사 오류는 0건 |
+| 브라우저 회귀 | Chromium 모바일 390px과 PC 1440px에서 42건 통과, 프로젝트별 제외 6건. 검색, 상세 진입과 뒤로가기, 언어 전환, 키보드 이동을 확인했습니다. |
+| 드롭다운 | 두 언어에서 라벨을 눌러 반경과 진료과 메뉴를 열었습니다. Chromium의 5개 화면 크기에서 20개 조합 모두 옵션 4개가 보였고 마지막 항목을 선택했습니다. macOS WebKit의 390×600과 1440×900에서도 라벨 클릭과 키보드 선택을 확인했습니다. |
+| 영문 화면 | `한국어` 전환 링크는 44×44px이었습니다. 390px과 1440px의 강남점과 서울역점 상세에서 `Weekdays (Mon-Fri)`가 한 줄에 표시됐고 FAQ 종료 시각만 다음 줄에 남지 않았습니다. |
+| 원본 HTTP | GEO 검사 45건 통과. 한국어와 영어 URL 24개가 sitemap과 일치했고 HTML 유효성 검사 오류는 0건이었습니다. |
 
 ```bash
 export BASE_URL=https://upfall-clinic-finder-ebon.vercel.app
-pnpm exec playwright test english.spec.ts --project=mobile-390 --timeout=13000
-pnpm exec playwright test design.spec.ts site-nav.spec.ts --project=mobile-390 \
-  --grep '메뉴는 각 필터|짧은 모바일|상세에서 뒤로' --timeout=13000
+pnpm exec playwright test design.spec.ts english.spec.ts site-nav.spec.ts \
+  a11y-keyboard.spec.ts --timeout=14000
 pnpm verify:geo "$BASE_URL"
 ```
 
-이 결과는 실기기 검사, 운영 전체 E2E 또는 영문 LLM 검증을 뜻하지 않습니다. 배포 전 검사와 스크린샷은 [로컬 검증 기록](doc/verification/english-local.md)에 있고, 지원자가 직접 확인한 이전 배포는 [별도 기록](doc/verification/manual-checks.md#지원자-직접-확인)에 있습니다.
+이 배포에서 iPhone과 Android 실기기, 운영 전체 E2E, 영문 LLM 검증은 실행하지 않았습니다. [영문 추가 당시 로컬 검증](doc/verification/english-local.md)과 [지원자가 직접 확인한 이전 배포](doc/verification/manual-checks.md#지원자-직접-확인)는 별도 기록입니다.
 
 ## 아키텍처
 
@@ -340,7 +341,7 @@ curl -s "$P/api/clinics/C99"
 
 ## 미완료 항목과 알려진 한계
 
-- 영문 모바일은 [운영 배포](#운영-배포-검증)의 Chromium 에뮬레이션까지 확인했습니다. iPhone 및 Android 실기기는 확인하지 않았습니다. 영문 오류 주소는 HTTP 404를 반환하며, 오류 안내는 JavaScript가 실행된 브라우저에서 확인했습니다.
+- 최신 [운영 배포](#운영-배포-검증)의 모바일은 Chromium 터치 에뮬레이션과 좁은 macOS WebKit 창에서 확인했습니다. iPhone 및 Android 실기기로 확인한 결과는 아닙니다. 영문 오류 주소는 HTTP 404를 반환하며, 오류 안내는 JavaScript가 실행된 브라우저에서 확인했습니다.
 - 지도: 구현했지만 보조 기능입니다. 지도 타일은 외부 서버(OpenStreetMap)에 의존하므로 타일이 막히면 지도 배경이 비고, 이 경우에도 목록과 상세 텍스트는 정상입니다. 증거는 `doc/verification/map.md`(스크린샷 4장 포함)에 있습니다.
 - 수동 확인 범위: [지원자 직접 확인](doc/verification/manual-checks.md#지원자-직접-확인)에 검색과 상세, 위치 거절, 로딩, 오류 후 재시도, 결과 없음의 관찰 결과를 남겼습니다. 화면 폭 390px와 1440px 기록은 별도의 에이전트 Chromium 확인에 해당합니다.
 - 접근성: 자동 검사로 잡지 못한 항목(폼 밖 포커스 윤곽선, 글자 간격, 일부 링크 크기, 상태 메시지 live region 속성)은 `doc/verification/wcag.md` 에 UNVERIFIED 로 남겼습니다. 스크린 리더로 읽어 본 적은 없습니다.
