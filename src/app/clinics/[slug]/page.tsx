@@ -65,27 +65,25 @@ export default async function ClinicDetailPage({ params }: PageProps) {
 
   return (
     <>
-      <div className="band">
-        <div className="container band__inner">
-          <nav className="breadcrumb" aria-label="현재 위치 경로">
-            <ol>
-              <li>
-                <Link href="/">지점 검색</Link>
-              </li>
-              <li>
-                <Link href="/clinics">전체 지점</Link>
-              </li>
-              <li>
-                <span aria-current="page">{clinic.name}</span>
-              </li>
-            </ol>
-          </nav>
-          <div className="detail-head">
-            <h1>{clinic.name}</h1>
-            <div className="detail-head__tags">
-              <span className="badge badge--notice">가상 기관</span>
-              <span className="badge">{clinic.specialty}</span>
-            </div>
+      <div className="container page-head">
+        <nav className="breadcrumb" aria-label="현재 위치 경로">
+          <ol>
+            <li>
+              <Link href="/">지점 검색</Link>
+            </li>
+            <li>
+              <Link href="/clinics">전체 지점</Link>
+            </li>
+            <li>
+              <span aria-current="page">{clinic.name}</span>
+            </li>
+          </ol>
+        </nav>
+        <div className="detail-head">
+          <h1>{clinic.name}</h1>
+          <div className="detail-head__tags">
+            <span className="badge badge--notice">가상 기관</span>
+            <span className="badge">{clinic.specialty}</span>
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { formatHours } from '@/lib/format';
 
 export function OpeningHoursTable({ hours }: { hours: Clinic['openingHours'] }) {
   return (
-    <section className="card section section--panel" aria-label="운영시간">
+    <section className="section" aria-label="운영시간">
       <table className="hours-table" data-testid="opening-hours">
         <caption>운영시간</caption>
         <tbody>

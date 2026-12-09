@@ -64,13 +64,38 @@ test('로딩 상태: 요청이 끝나기 전까지 진행 표시가 보이고 �
     await expect(button).toHaveAttribute('aria-busy', 'true');
     await expect(button).toHaveAttribute('aria-disabled', 'true');
     await expect(button).toHaveText('검색 중');
-    expect(await button.boundingBox()).toEqual(idleBox);
+    // 첫 검색에서는 히어로가 줄어 버튼 위치가 한 번 올라간다(DESIGN.md G14). 크기만 같아야 한다.
+    const loadingBox = await button.boundingBox();
+    expect({ width: loadingBox!.width, height: loadingBox!.height }).toEqual({
+      width: idleBox!.width,
+      height: idleBox!.height,
+    });
   } finally {
     deferred.release();
   }
   await waitForResults(page);
   expect(await cardIds(page)).toEqual(s1.expectedIds);
   await expect(region(page)).toHaveAttribute('aria-busy', 'false');
+});
+
+test('결과가 나온 뒤 다시 검색하면 로딩 중에도 검색 버튼의 위치와 크기가 그대로다', async ({ page }) => {
+  await gotoHome(page);
+  await fillSearch(page, optionsOf(s1));
+  await submitSearch(page);
+  await waitForResults(page);
+  const button = searchButton(page);
+  const resultsBox = await button.boundingBox();
+
+  const deferred = await deferApi(page);
+  try {
+    await submitSearch(page);
+    await deferred.requested;
+    await expect(button).toHaveAttribute('aria-busy', 'true');
+    expect(await button.boundingBox()).toEqual(resultsBox);
+  } finally {
+    deferred.release();
+  }
+  await waitForResults(page);
 });
 
 test('400 INVALID_QUERY: 서버가 준 이슈 문구가 안내에 나온다', async ({ page }) => {

@@ -49,6 +49,7 @@
   --bg-page: var(--color-canvas);
   --bg-surface: var(--color-white);
   --bg-hero: var(--color-mint-50);
+  --bg-results: var(--tint-4);
   --bg-active: var(--color-accent-tint);
   --bg-disabled: var(--tint-8);
   --border-control: var(--color-ink-500);

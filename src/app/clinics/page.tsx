@@ -27,24 +27,13 @@ function groupByDistrict(clinics: readonly Clinic[]): { district: string; clinic
   }));
 }
 
-function StatusIcon({ yes }: { yes: boolean }) {
-  return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="10" />
-      <path d={yes ? 'm7.5 12.5 3 3 6-6.5' : 'M8 12h8'} />
-    </svg>
-  );
-}
-
 export default function ClinicsPage() {
   const groups = groupByDistrict(getClinics());
   return (
     <>
-      <div className="band">
-        <div className="container band__inner">
-          <h1>전체 지점</h1>
-          <p className="lead">가상 지점 {getClinics().length}곳을 지역별로 모아 보여 드립니다.</p>
-        </div>
+      <div className="container page-head">
+        <h1>전체 지점</h1>
+        <p className="lead">가상 지점 {getClinics().length}곳을 지역별로 모아 보여 드립니다.</p>
       </div>
       <div className="container page">
         {groups.map((group, index) => (
@@ -52,14 +41,14 @@ export default function ClinicsPage() {
             <h2 id={`d-${index}`}>
               {group.district} ({group.clinics.length}곳)
             </h2>
-            <ul className="clinic-grid">
+            <ul className="result-list">
               {group.clinics.map((clinic) => {
                 const key = clinic.id.toLowerCase();
                 const saturday = clinic.openingHours.saturday;
                 return (
                   <li id={`clinic-${key}`} key={clinic.id}>
                     <article
-                      className="card result"
+                      className="result"
                       aria-labelledby={`${key}-name`}
                       data-clinic-id={clinic.id}
                     >
@@ -72,8 +61,8 @@ export default function ClinicsPage() {
                         </div>
                       </div>
                       <p className="result__address">{clinic.address.display}</p>
-                      <div className="result__body">
-                        <dl className="specs">
+                      <div className="result__body result__body--row">
+                        <dl className="specs specs--row">
                           <div className="spec">
                             <dt>평일</dt>
                             <dd>{formatHours(clinic.openingHours.weekdays)}</dd>
@@ -81,15 +70,13 @@ export default function ClinicsPage() {
                           <div className="spec">
                             <dt>토요일</dt>
                             <dd className={saturday ? 'spec__yes' : 'spec__no'}>
-                              <StatusIcon yes={saturday !== null} />
-                              <span>{saturday ? `${formatHours(saturday)} 운영` : '휴무'}</span>
+                              {saturday ? `${formatHours(saturday)} 운영` : '휴무'}
                             </dd>
                           </div>
                           <div className="spec">
                             <dt>주차</dt>
                             <dd className={clinic.parking ? 'spec__yes' : 'spec__no'}>
-                              <StatusIcon yes={clinic.parking} />
-                              <span>{parkingLabel(clinic.parking).replace('주차 ', '')}</span>
+                              {parkingLabel(clinic.parking).replace('주차 ', '')}
                             </dd>
                           </div>
                         </dl>

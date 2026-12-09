@@ -104,7 +104,7 @@ src/lib/clinics.ts ──► src/lib/search-query.ts ─► src/lib/search.ts (g
 
 | 경로 | 방식 | 근거 |
 |---|---|---|
-| `/` | 동적 SSR(`force-dynamic`). 공유 URL 로 열면 서버가 결과 카드를 HTML 에 그림 | `src/app/page.tsx`, `tests/e2e/share.spec.ts` |
+| `/` | 동적 SSR(`force-dynamic`). 공유 URL 로 열면 서버가 결과 목록을 HTML 에 그림 | `src/app/page.tsx`, `tests/e2e/share.spec.ts` |
 | `/clinics` | 정적(빌드 때 생성) | `src/app/clinics/page.tsx` |
 | `/clinics/[slug]` | SSG(`generateStaticParams`, `dynamicParams = false`). 없는 slug 는 404 | `src/app/clinics/[slug]/page.tsx` |
 | `/api/clinics`, `/api/clinics/{id}` | 동적(`force-dynamic`), `Cache-Control: no-store` | `src/app/api/clinics/route.ts` |

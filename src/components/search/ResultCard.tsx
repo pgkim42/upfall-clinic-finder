@@ -2,26 +2,12 @@ import Link from 'next/link';
 import { formatHours, formatKm } from '@/lib/format';
 import type { ResultDto } from '@/lib/search-url';
 
-const CHECK_ICON = (
-  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <circle cx="12" cy="12" r="10" />
-    <path d="m7.5 12.5 3 3 6-6.5" />
-  </svg>
-);
-
-const MINUS_ICON = (
-  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-    <circle cx="12" cy="12" r="10" />
-    <path d="M8 12h8" />
-  </svg>
-);
-
 export function ResultCard({ result, rank }: { result: ResultDto; rank: number }) {
   const nameId = `result-${result.id}-name`;
   const saturday = result.openingHours.saturday;
   return (
     <li>
-      <article className="card result" aria-labelledby={nameId} data-clinic-id={result.id}>
+      <article className="result" aria-labelledby={nameId} data-clinic-id={result.id}>
         <div className="result__top">
           <span className="result__rank" aria-hidden="true">
             {rank}
@@ -48,15 +34,13 @@ export function ResultCard({ result, rank }: { result: ResultDto; rank: number }
             <div className="spec">
               <dt>토요일</dt>
               <dd className={saturday ? 'spec__yes' : 'spec__no'}>
-                {saturday ? CHECK_ICON : MINUS_ICON}
-                <span>{saturday ? `${formatHours(saturday)} 운영` : '휴무'}</span>
+                {saturday ? `${formatHours(saturday)} 운영` : '휴무'}
               </dd>
             </div>
             <div className="spec">
               <dt>주차</dt>
               <dd className={result.parking ? 'spec__yes' : 'spec__no'}>
-                {result.parking ? CHECK_ICON : MINUS_ICON}
-                <span>{result.parking ? '가능' : '불가'}</span>
+                {result.parking ? '가능' : '불가'}
               </dd>
             </div>
           </dl>

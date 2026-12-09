@@ -56,7 +56,8 @@ export function SearchExperience({ presets, specialties, initialForm, initial, i
 
   return (
     <>
-      <section className="hero" aria-labelledby="hero-h">
+      {/* 검색을 한 번 시작한 뒤(idle 이 아닌 모든 상태)에는 히어로를 줄여 결과가 첫 화면에 보이게 한다 */}
+      <section className={state.kind === 'idle' ? 'hero' : 'hero hero--compact'} aria-labelledby="hero-h">
         <div className="container hero__inner">
           {intro}
           <SearchForm
